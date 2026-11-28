@@ -37,7 +37,7 @@ Alle Dateien: H.264, AAC Stereo 48 kHz
 04_Tables/TABLE
    EN: 3x4
 04_Tables/TABLE2
-   EN: 3x4
+   EN: 3x4, 4x5, 9x16
 04_Tables/TABLES
    DE: 3x4, 4x5, 9x16
    EN: 3x4, 4x5, 9x16
