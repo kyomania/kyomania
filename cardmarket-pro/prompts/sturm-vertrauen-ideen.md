@@ -148,4 +148,4 @@ Auge in Auge = der Moment vor dem Sprung. Der Goldteller = Vertrauen gekittet.
 | 15,5–18,0 | Goldteller | „Wir kitten dein Vertrauen. Mit Gold.“ | – |
 | 18,0–25,0 | Endkarte | „Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“ | „Geld erst bei Ankunft“ · „Jedes Konto geprüft“ · „Derzeit 0 % Provision“ · „Willkommen an Land.“ |
 
-Schärfere Variante für 2,0–4,6: Stimme „Noch an Bord von punkt com? Festklammern rettet dich nicht.“, Einblendung „Noch an Bord von .com?“
+GEWÄHLT (29.11.): ohne .com-Bezug. Regel: .com nie erwähnen.

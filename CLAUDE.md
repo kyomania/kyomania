@@ -52,3 +52,7 @@ deutsch klingen. Die Kostenregel oben gilt trotzdem: vorher Kosten nennen und Ja
 
 ## Claim / Endsatz (IMMER)
 Letzter Satz jeder Vertonung immer in der Sprache der Fassung: EN "We love cards.", DE "Wir lieben Karten.", ES "Amamos las cartas.", FR "On aime les cartes.", IT "Amiamo le carte.", NL "Wij houden van kaarten." Fertige Aufnahmen: cardmarket-pro/audio/claim/claim-<LANG>.mp3
+
+## Mitbewerber (IMMER)
+Nie „.com“, „punkt com“ oder cardmarket.com in Texten, Sprechertexten oder Einblendungen erwähnen.
+Andere Börsen nur allgemein ansprechen (z. B. „deine Kartenbörse“), nie namentlich.
