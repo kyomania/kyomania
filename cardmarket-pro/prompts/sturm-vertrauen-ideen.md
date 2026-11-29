@@ -1,0 +1,40 @@
+# Sturm / Vertrauen – Ideen (hf_20261128_012806, 20 s, 834x1112)
+
+## Szenen im Rohvideo
+- 0–2 s: Schiffsdeck im Regen, Karte liegt auf dem nassen Boden
+- 2–4 s: gehäkelter Oktopus kommt aus der Karte, hält sich am Rettungsring fest
+- 5–6 s: Welle bricht über das Deck, Blitz, Oktopus klammert sich an die Reling
+- 7–9 s: Zen-Garten, Porzellan-Fuchs mit Goldnähten (Kintsugi) steigt aus der Karte
+- 10–12 s: gezeichneter Adler boxt gegen einen Sandsack
+- 13–14 s: Oktopus und Adler Auge in Auge
+- 15 s: Oktopus-Karte klammert sich an die Reling
+- 15,5–18 s: Teller setzt sich mit Goldnähten zusammen, darin das Logo
+- 18–20 s: Logo-Endkarte
+
+Bildsprache: Sturm = Unsicherheit im Kartenhandel, Adler = Angriff auf dein Geld,
+Kintsugi (Fuchs, Teller) = Vertrauen mit Gold gekittet. Der Teller am Ende passt wörtlich zu „Wir kitten dein Vertrauen“.
+
+## Sprechertexte (DE, Arthur, ca. 2,4 Wörter/s, Ende immer mit Claim)
+
+A „Sturmfest“
+„Stürmische Zeiten im Kartenhandel. Halt dich fest. Bei uns wird der Verkäufer erst bezahlt, wenn deine Karte ankommt. Jedes Konto ist persönlich geprüft. Sturmfest handeln. cardmarket punkt pro. Wir lieben Karten.“
+
+B „Mit Gold gekittet“
+„Vertrauen zerbricht schnell. Wir kitten es. Mit Käuferschutz, bis deine Karte da ist. Mit Konten, die wir persönlich prüfen. Was einmal zerbrochen war, hält jetzt fester als vorher. cardmarket punkt pro. Wir lieben Karten.“
+
+C „Angriff auf dein Geld“
+„Erst kommt der Sturm. Dann der Angriff auf dein Geld. Nicht mit uns. Dein Geld geht erst raus, wenn deine Karte angekommen ist. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“
+
+## Einblendungen (Kapseln, nacheinander)
+- 0,5 s: „Stürmische Zeiten im Kartenhandel?“
+- 5,5 s (Blitz): „Halt dich fest.“
+- 8 s (Fuchs): „Vertrauen? Wir kitten es.“
+- 10,5 s (Adler): „Angriff auf dein Geld?“
+- 13,5 s (Auge in Auge): „Nicht bei uns.“
+- 16 s (Teller): „Käuferschutz bis zur Ankunft · Jedes Konto geprüft“
+- Endkarte: Wortmarke + „Wir kitten dein Vertrauen.“
+
+## Hinweis
+Keine anderen Börsen namentlich nennen und keine Behauptungen über sie aufstellen
+(nur „stürmische Zeiten im Kartenhandel“). Belegbare eigene Punkte: Käuferschutz bis zur
+Ankunft, jedes Konto persönlich geprüft, derzeit 0 % Verkaufsprovision, keine Einstellgebühr.
