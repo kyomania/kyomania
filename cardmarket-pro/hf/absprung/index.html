@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=834, height=1112" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-SemiBold.otf);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:834px;height:1112px;overflow:hidden;background:#000}
+body{font-family:"InterL",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glass{position:absolute;border-radius:30px;background:linear-gradient(140deg,rgba(18,44,44,.78),rgba(8,20,22,.72));
+ backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+ box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+ background:linear-gradient(135deg,rgba(94,234,212,.85),rgba(45,212,191,.15) 45%,rgba(94,234,212,.55));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.sheen{position:absolute;top:0;bottom:0;width:40%;left:0;transform:translateX(-150%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent)}
+.ib{position:absolute;width:92px;height:92px;border-radius:24px;background:linear-gradient(145deg,#2dd4bf,#0f766e);
+ color:#04201d;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(45,212,191,.45)}
+.ib svg{width:50px;height:50px;stroke-width:2.2}
+#hold{}
+#facts{position:absolute;left:0;width:834px;top:790px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fact{display:flex;align-items:center;gap:14px;font-family:"InterD";font-weight:700;font-size:30px;color:#0b3b36;white-space:nowrap}
+.fact .ck{width:34px;height:34px;flex:none}
+.fact .ck circle{fill:#0f8f80;stroke:none}
+.fact .ckp{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20}
+#welcome{position:absolute;left:0;width:834px;top:1010px;text-align:center;font-family:"InterD";font-weight:600;font-size:30px;color:#0f8f80}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+.pillrow{position:absolute;left:0;width:100%;display:flex;justify-content:center}
+.pill{position:relative;display:flex;align-items:center;border-radius:999px}
+.pill .ib{position:relative;left:auto;top:auto;flex:none}
+.pn{font-family:"InterD";font-weight:700;white-space:nowrap}
+.ps{color:rgba(224,255,250,.8);white-space:nowrap}
+.pill{gap:16px;padding:14px 36px 14px 14px}
+.pill .ib{width:0px;height:0px;border-radius:999px}.pill .ib svg{width:0px;height:0px}
+.pn{font-size:34px}.ps{font-size:23px;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.26" data-width="834" data-height="1112">
+ <video id="segA" class="clip full" src="raw.mp4" muted playsinline data-start="0" data-duration="20.0" data-media-start="0" data-track-index="0"></video>
+ <img id="hold" class="clip full" src="assets/endhold.png" data-start="20.0" data-duration="9.26" data-track-index="0">
+ <audio id="mus" src="assets/music-NL.wav" data-start="0" data-duration="29.26" data-track-index="5" data-volume="1"></audio>
+<audio id="vo0" src="assets/vo/NL-0.mp3" data-start="0.15" data-duration="2.35" data-track-index="10" data-volume="1"></audio>
+<audio id="vo1" src="assets/vo/NL-1.mp3" data-start="2.62" data-duration="1.80" data-track-index="11" data-volume="1"></audio>
+<audio id="vo2" src="assets/vo/NL-2.mp3" data-start="4.90" data-duration="2.12" data-track-index="12" data-volume="1"></audio>
+<audio id="vo3" src="assets/vo/NL-3.mp3" data-start="7.14" data-duration="2.43" data-track-index="13" data-volume="1"></audio>
+<audio id="vo4" src="assets/vo/NL-4.mp3" data-start="9.90" data-duration="2.27" data-track-index="14" data-volume="1"></audio>
+<audio id="vo5" src="assets/vo/NL-5.mp3" data-start="12.90" data-duration="1.80" data-track-index="15" data-volume="1"></audio>
+<audio id="vo6" src="assets/vo/NL-6.mp3" data-start="15.60" data-duration="2.35" data-track-index="16" data-volume="1"></audio>
+<audio id="vo7" src="assets/vo/NL-7.mp3" data-start="18.40" data-duration="5.80" data-track-index="17" data-volume="1"></audio>
+<audio id="vo8" src="assets/vo/claim-NL.mp3" data-start="24.55" data-duration="3.71" data-track-index="18" data-volume="1"></audio>
+
+ <div id="facts" class="clip" data-start="18.50" data-duration="10.76" data-track-index="3"><div class="fact" id="f0"><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path class="ckp" d="M7 12.5l3.2 3.2L17.2 8.6"/></svg><span>Pas betaald bij aankomst</span></div><div class="fact" id="f1"><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path class="ckp" d="M7 12.5l3.2 3.2L17.2 8.6"/></svg><span>Elk account gecontroleerd</span></div><div class="fact" id="f2"><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path class="ckp" d="M7 12.5l3.2 3.2L17.2 8.6"/></svg><span>Momenteel 0 % provisie</span></div></div>
+ <div id="welcome" class="clip" data-start="24.55" data-duration="4.71" data-track-index="4">Welkom aan land.</div>
+<div id="p0" class="pillrow clip" data-start="0.40" data-duration="2.60" data-track-index="4" style="top:80px"><div class="glass pill"><div class="sheen"></div><div><div class="pn">Je kaartenplatform gaat ten onder?</div><div class="ps"></div></div></div></div>
+<div id="p1" class="pillrow clip" data-start="3.10" data-duration="2.60" data-track-index="4" style="top:80px"><div class="glass pill"><div class="sheen"></div><div><div class="pn">Maak de sprong.</div><div class="ps"></div></div></div></div>
+<div id="p2" class="pillrow clip" data-start="7.20" data-duration="2.60" data-track-index="4" style="top:80px"><div class="glass pill"><div class="sheen"></div><div><div class="pn">Vaste grond.</div><div class="ps"></div></div></div></div>
+<div id="p3" class="pillrow clip" data-start="9.90" data-duration="2.70" data-track-index="4" style="top:80px"><div class="glass pill"><div class="sheen"></div><div><div class="pn">Wij vechten voor je geld.</div><div class="ps"></div></div></div></div>
+<div id="p4" class="pillrow clip" data-start="12.90" data-duration="2.40" data-track-index="4" style="top:80px"><div class="glass pill"><div class="sheen"></div><div><div class="pn">Spring.</div><div class="ps"></div></div></div></div>
+ <div id="fade" class="clip" data-start="28.86" data-duration="0.4" data-track-index="9"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const FT=[18.50,21.30,24.00];
+FT.forEach((t,i)=>{tl.fromTo("#f"+i,{opacity:0,y:22,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power3.out"},t);
+ tl.to("#f"+i+" .ckp",{strokeDashoffset:0,duration:.35,ease:"power2.out"},t+.15);});
+tl.fromTo("#welcome",{opacity:0,y:16},{opacity:1,y:0,duration:.6,ease:"power3.out"},24.55);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.4},28.86);
+tl.fromTo("#p0 .pill",{opacity:0,y:36,scale:.9,filter:"blur(10px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:.55,ease:"back.out(1.6)"},0.40);
+tl.fromTo("#p0 .sheen",{xPercent:-150},{xPercent:330,duration:.9,ease:"power2.inOut"},0.75);
+tl.to("#p0 .pill",{opacity:0,y:-20,scale:.96,filter:"blur(8px)",duration:.3,ease:"power2.in"},2.68);
+tl.fromTo("#p1 .pill",{opacity:0,y:36,scale:.9,filter:"blur(10px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:.55,ease:"back.out(1.6)"},3.10);
+tl.fromTo("#p1 .sheen",{xPercent:-150},{xPercent:330,duration:.9,ease:"power2.inOut"},3.45);
+tl.to("#p1 .pill",{opacity:0,y:-20,scale:.96,filter:"blur(8px)",duration:.3,ease:"power2.in"},5.38);
+tl.fromTo("#p2 .pill",{opacity:0,y:36,scale:.9,filter:"blur(10px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:.55,ease:"back.out(1.6)"},7.20);
+tl.fromTo("#p2 .sheen",{xPercent:-150},{xPercent:330,duration:.9,ease:"power2.inOut"},7.55);
+tl.to("#p2 .pill",{opacity:0,y:-20,scale:.96,filter:"blur(8px)",duration:.3,ease:"power2.in"},9.48);
+tl.fromTo("#p3 .pill",{opacity:0,y:36,scale:.9,filter:"blur(10px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:.55,ease:"back.out(1.6)"},9.90);
+tl.fromTo("#p3 .sheen",{xPercent:-150},{xPercent:330,duration:.9,ease:"power2.inOut"},10.25);
+tl.to("#p3 .pill",{opacity:0,y:-20,scale:.96,filter:"blur(8px)",duration:.3,ease:"power2.in"},12.28);
+tl.fromTo("#p4 .pill",{opacity:0,y:36,scale:.9,filter:"blur(10px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:.55,ease:"back.out(1.6)"},12.90);
+tl.fromTo("#p4 .sheen",{xPercent:-150},{xPercent:330,duration:.9,ease:"power2.inOut"},13.25);
+tl.to("#p4 .pill",{opacity:0,y:-20,scale:.96,filter:"blur(8px)",duration:.3,ease:"power2.in"},14.98);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
