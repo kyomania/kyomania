@@ -68,17 +68,23 @@ def smooth(Ws,rect):
         if v[max(0,i-1):i+2].max()<1.5:
             a,b=max(0,i-3),min(len(C),i+4);S[i]=C[a:b].mean(0)
     return [cv2.getPerspectiveTransform(pts.reshape(4,2),s.reshape(4,2).astype(np.float32)) for s in S],S
-def apply(frames,Ws,ref,P,M,occ=35):
+def apply(frames,Ws,ref,P,M,occ=35,adapt=False):
     D=P-ref.astype(np.float32);out=[];h,w=ref.shape[:2]
     for f,W in zip(frames,Ws):
         Dw=cv2.warpPerspective(D,W,(w,h),flags=cv2.INTER_LINEAR);Mw=cv2.warpPerspective(M,W,(w,h))
         Rw=cv2.warpPerspective(ref.astype(np.float32),W,(w,h))
+        Pw0=None
+        if adapt:
+            sel=Mw>0.5
+            if sel.sum()>20:
+                dl=np.median((f.astype(np.float32)-Rw)[sel],axis=0);Rw=Rw+dl;Pw0=dl
         fl=cv2.cvtColor(f,cv2.COLOR_BGR2LAB).astype(np.float32);rl=cv2.cvtColor(np.clip(Rw,0,255).astype(np.uint8),cv2.COLOR_BGR2LAB).astype(np.float32)
         ch=np.abs(fl[:,:,1:]-rl[:,:,1:]).max(2);lu=cv2.blur(np.abs(fl[:,:,0]-rl[:,:,0]),(21,21))
         o=np.clip((cv2.blur(ch,(15,15))-8)/6,0,1);o=np.maximum(o,np.clip((lu-40)/15,0,1))
         o=cv2.dilate(o,np.ones((5,5)));o=cv2.GaussianBlur(o,(7,7),2)
         a=(Mw*(1-o))[:,:,None]
         Pw=cv2.warpPerspective(P,W,(w,h),flags=cv2.INTER_LINEAR)
+        if Pw0 is not None: Pw=Pw+Pw0
         L=cv2.GaussianBlur(f.astype(np.float32)-Rw,(0,0),8)
         new=Pw+L
         TD=globals().get('TRANSLUCENT',0.0)
