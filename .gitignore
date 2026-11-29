@@ -5,3 +5,4 @@ cardmarket-pro/hf/*/.hyperframes/
 cardmarket-pro/hf/*/node_modules/
 cardmarket-pro/videos/*.zip
 cardmarket-pro/hf/*/raw_en.mp4
+cardmarket-pro/hf/*/assets/music-*.wav

@@ -1,7 +1,72 @@
-{"t":[0.15,2.1,4.9,7.1,9.9,12.9,15.6,18.4],
-"DE":["Deine Kartenbörse geht unter?","Festklammern rettet dich nicht.","Das Wasser steht dir bis zum Hals.","Drüben ist festes Land.","Und jemand, der für dein Geld kämpft.","Also: Spring.","Wir kitten dein Vertrauen. Mit Gold.","Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft."],
-"EN":["Your card marketplace going under?","Holding on won't save you.","The water's up to your neck.","Over there, there's solid ground.","And someone who fights for your money.","So: jump.","We mend your trust. With gold.","Your money only goes out once your card arrives. Every account personally verified."],
-"ES":["¿Tu plataforma de cartas se hunde?","Aferrarte no te salvará.","El agua te llega al cuello.","Al otro lado hay tierra firme.","Y alguien que lucha por tu dinero.","Así que: salta.","Reparamos tu confianza. Con oro.","Tu dinero solo sale cuando tu carta llega. Cada cuenta verificada en persona."],
-"FR":["Ta plateforme de cartes coule ?","T'accrocher ne te sauvera pas.","Tu as de l'eau jusqu'au cou.","En face, la terre ferme.","Et quelqu'un qui se bat pour ton argent.","Alors : saute.","Nous réparons ta confiance. Avec de l'or.","Ton argent ne part qu'à l'arrivée de ta carte. Chaque compte vérifié personnellement."],
-"IT":["La tua piattaforma di carte sta affondando?","Restare aggrappato non ti salverà.","Hai l'acqua alla gola.","Di là c'è la terraferma.","E qualcuno che lotta per i tuoi soldi.","Allora: salta.","Ripariamo la tua fiducia. Con l'oro.","I tuoi soldi partono solo quando la carta arriva. Ogni account verificato di persona."],
-"NL":["Je kaartenplatform gaat ten onder?","Vastklampen redt je niet.","Het water staat je aan de lippen.","Aan de overkant is vaste grond.","En iemand die voor je geld vecht.","Dus: spring.","Wij lijmen je vertrouwen. Met goud.","Je geld gaat pas weg als je kaart binnen is. Elk account persoonlijk gecontroleerd."]}
+{
+ "t": [
+  0.15,
+  2.1,
+  4.9,
+  7.1,
+  9.9,
+  12.9,
+  15.6,
+  18.4
+ ],
+ "DE": [
+  "Deine Kartenbörse geht unter?",
+  "Festklammern rettet dich nicht.",
+  "Das Wasser steht dir bis zum Hals.",
+  "Drüben ist festes Land.",
+  "Und jemand, der für dein Geld kämpft.",
+  "Also: Spring.",
+  "Hier setzt sich Vertrauen neu zusammen.",
+  "Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft."
+ ],
+ "EN": [
+  "Your card marketplace going under?",
+  "Holding on won't save you.",
+  "The water's up to your neck.",
+  "Over there, there's solid ground.",
+  "And someone who fights for your money.",
+  "So: jump.",
+  "This is where trust comes back together.",
+  "Your money only goes out once your card arrives. Every account personally verified."
+ ],
+ "ES": [
+  "¿Tu plataforma de cartas se hunde?",
+  "Aferrarte no te salvará.",
+  "El agua te llega al cuello.",
+  "Al otro lado hay tierra firme.",
+  "Y alguien que lucha por tu dinero.",
+  "Así que: salta.",
+  "Aquí la confianza se recompone.",
+  "Tu dinero solo sale cuando tu carta llega. Cada cuenta verificada en persona."
+ ],
+ "FR": [
+  "Ta plateforme de cartes coule ?",
+  "T'accrocher ne te sauvera pas.",
+  "Tu as de l'eau jusqu'au cou.",
+  "En face, la terre ferme.",
+  "Et quelqu'un qui se bat pour ton argent.",
+  "Alors : saute.",
+  "Ici, la confiance se reconstruit.",
+  "Ton argent ne part qu'à l'arrivée de ta carte. Chaque compte vérifié personnellement."
+ ],
+ "IT": [
+  "La tua piattaforma di carte sta affondando?",
+  "Restare aggrappato non ti salverà.",
+  "Hai l'acqua alla gola.",
+  "Di là c'è la terraferma.",
+  "E qualcuno che lotta per i tuoi soldi.",
+  "Allora: salta.",
+  "Qui la fiducia si ricompone.",
+  "I tuoi soldi partono solo quando la carta arriva. Ogni account verificato di persona."
+ ],
+ "NL": [
+  "Je kaartenplatform gaat ten onder?",
+  "Vastklampen redt je niet.",
+  "Het water staat je aan de lippen.",
+  "Aan de overkant is vaste grond.",
+  "En iemand die voor je geld vecht.",
+  "Dus: spring.",
+  "Hier valt vertrouwen weer op zijn plek.",
+  "Je geld gaat pas weg als je kaart binnen is. Elk account persoonlijk gecontroleerd."
+ ]
+}
