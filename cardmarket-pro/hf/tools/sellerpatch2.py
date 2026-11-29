@@ -27,14 +27,14 @@ def button(seg,Wk,ref,text,rect=(298,718,492,759),rot=3,size=9.5,SS=6):
     for f0,Wm in zip(seg,Wk):
         fr=f0.astype(np.float32);Rm=cv2.warpPerspective(RM,Wm,(w,h));Ta=cv2.warpPerspective(TA,Wm,(w,h))
         lab=cv2.cvtColor(f0,cv2.COLOR_BGR2LAB).astype(np.float32)
-        teal=(lab[...,1]<118)&(Rm>0.5)                     # tuerkise Pixel im Button (ohne Finger/Weiss)
+        teal=(lab[...,1]<123)&(Rm>0.5)                     # tuerkise Pixel im Button (ohne Finger/Weiss)
         if teal.sum()<50: out.append(f0);continue
         col=np.median(fr[teal],axis=0)
         # Button-Flaeche = alles im Rechteck, das nicht Finger ist (Finger: rotlich, a>135)
         finger=cv2.dilate(((lab[...,1]>134)).astype(np.uint8),np.ones((5,5),np.uint8)).astype(np.float32)
         finger=cv2.GaussianBlur(finger,(0,0),1.5)
         zone=cv2.dilate((Rm>0.05).astype(np.uint8),np.ones((9,9),np.uint8))
-        tl=((lab[...,1]<118)&(zone>0)).astype(np.uint8)
+        tl=((lab[...,1]<123)&(zone>0)).astype(np.uint8)
         pill=cv2.morphologyEx(tl,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8))&zone
         pill=cv2.erode(pill,np.ones((3,3),np.uint8)).astype(np.float32)   # Kante des Buttons unberuehrt lassen
         pill=cv2.GaussianBlur(pill,(0,0),0.8)
