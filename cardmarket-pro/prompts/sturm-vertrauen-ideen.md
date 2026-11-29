@@ -105,3 +105,29 @@ Endkarte wird auf ca. 25 s verlängert (Logo-Bild halten), damit die Fakten lesb
 Ganzer Text am Stück:
 „Sturm auf dem Kartenmarkt. Und du klammerst dich immer noch an punkt com? Die Wellen werden höher. Vertrauen bekommt Risse. Und dein Geld steckt die Schläge ein. Zeit, sich zu wehren. Wir kitten, was zerbrochen ist. Mit Gold. Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“
 (59 Wörter, mit Pausen an den Bildwechseln ca. 24 s)
+
+## Runde 5: zwei weitere schlüssige Ideen (gleiche Bildfolge, Endkarte bis ca. 25 s)
+
+### Idee „Acht Arme“ (Humor über den Oktopus)
+| Zeit | Bild | Stimme | Einblendung |
+|---|---|---|---|
+| 0,0–2,0 | Karte im Regen | „Kartenhandel im Sturm.“ | „Kartenhandel im Sturm.“ |
+| 2,0–4,6 | Oktopus klammert sich fest | „Auf punkt com brauchst du acht Arme zum Festhalten.“ | „8 Arme für .com?“ |
+| 4,8–6,8 | Welle, Blitz | „Für Karten, Geld und Nerven.“ | – |
+| 7,0–9,6 | Kintsugi-Fuchs | „Vertrauen? Längst gesprungen.“ | „Vertrauen? Gesprungen.“ |
+| 9,8–12,6 | Adler boxt | „Und jeder Schlag trifft dein Konto.“ | – |
+| 12,8–15,2 | Auge in Auge | „Genug festgeklammert.“ | „Genug festgeklammert.“ |
+| 15,5–18,0 | Goldteller | „Wir kitten das. Mit Gold.“ | – |
+| 18,0–25,0 | Endkarte | „Bei uns geht dein Geld erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“ | „Geld erst bei Ankunft“ · „Jedes Konto geprüft“ · „Derzeit 0 % Provision“ · „Zwei Hände reichen.“ |
+
+### Idee „Kurswechsel“ (das Deck als Schiff)
+| Zeit | Bild | Stimme | Einblendung |
+|---|---|---|---|
+| 0,0–2,0 | Karte im Regen | „Dein Kartenhandel. Ein Schiff im Sturm.“ | – |
+| 2,0–4,6 | Oktopus an Rettungsring und Reling | „Und du hältst dich noch an der Reling von punkt com fest?“ | „Noch an Bord von .com?“ |
+| 4,8–6,8 | Welle, Blitz | „Jede Welle kostet.“ | „Jede Welle kostet.“ |
+| 7,0–9,6 | Kintsugi-Fuchs | „Vertrauen geht zu Bruch.“ | – |
+| 9,8–12,6 | Adler boxt | „Dein Geld muss einstecken.“ | – |
+| 12,8–15,2 | Auge in Auge | „Zeit für einen Kurswechsel.“ | „Kurswechsel.“ |
+| 15,5–18,0 | Goldteller | „Wir kitten das Vertrauen. Mit Gold.“ | – |
+| 18,0–25,0 | Endkarte | „Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“ | „Neuer Kurs: .pro“ · „Geld erst bei Ankunft“ · „Jedes Konto geprüft“ |
