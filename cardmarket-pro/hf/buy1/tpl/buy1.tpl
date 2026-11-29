@@ -69,15 +69,15 @@ body{font-family:"InterL",sans-serif;color:#fff;-webkit-font-smoothing:antialias
  <div id="chip1" class="glass chip clip" data-start="10.6" data-duration="2.45" data-track-index="2"><div class="ib">%%ICC%%</div>%%chip1%%</div>
  <div id="chip2" class="glass chip clip" data-start="10.6" data-duration="2.45" data-track-index="3"><div class="ib">%%ICP%%</div>%%chip2%%</div>
  <div id="chip3" class="glass chip clip" data-start="10.6" data-duration="2.45" data-track-index="4"><div class="ib">%%ICB%%</div>%%chip3%%</div>
- <div id="prot" class="glass card2 clip" data-start="13.4" data-duration="2.5" data-track-index="1"><div class="sheen"></div>
+ <div id="prot" class="glass card2 clip" data-start="13.4" data-duration="3.65" data-track-index="1"><div class="sheen"></div>
   <div class="ib">%%ICSH%%</div><div class="t">%%prot_t%%</div><div class="b">%%prot_b1%%<br>%%prot_b2%%</div></div>
- <div id="coll" class="glass card2 clip" data-start="16.1" data-duration="1.8" data-track-index="1"><div class="sheen"></div>
+ <div id="coll" class="glass card2 clip" data-start="16.1" data-duration="2.7" data-track-index="1"><div class="sheen"></div>
   <div class="ib">%%ICCO%%</div><div class="t">%%coll_t%%</div><div class="b">%%coll_b%%</div>
   <svg id="spark" viewBox="0 0 300 50"><path id="sp" d="M2 40 C40 38 60 30 90 32 S140 18 170 22 S230 6 296 6" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-dasharray="330" stroke-dashoffset="330"/></svg></div>
  <div id="panel" class="glass clip" data-start="18.05" data-duration="4.6" data-track-index="1"><div class="sheen"></div>
   <div id="ptitle">%%panel_t%%</div><div id="pline"></div><ul id="plist">%%ITEMS%%</ul></div>
  <img id="wm" class="clip" src="assets/wordmark.png" data-start="24.7" data-duration="2.3" data-track-index="2" style="mix-blend-mode:screen">
- <div id="ctag" class="clip" data-start="25.0" data-duration="2.0" data-track-index="3">Collector</div>
+ <div id="ctag" class="clip" data-start="24.8" data-duration="2.2" data-track-index="3">Collector</div>
  <div id="fade" class="clip" data-start="26.6" data-duration="0.4" data-track-index="9"></div>
 </div>
 <script>
@@ -96,9 +96,9 @@ out("#count",6.5);
 ["#chip1","#chip2","#chip3"].forEach((s,i)=>{tl.fromTo(s,{opacity:0,x:120,filter:"blur(10px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.5,ease:"back.out(1.5)"},10.6+i*.3);});
 tl.to(["#chip1","#chip2","#chip3"],{opacity:0,x:60,duration:.3,stagger:.05,ease:"power2.in"},12.7);
 // protection
-inn("#prot",13.4); sheen("#prot",13.9); out("#prot",15.5);
+inn("#prot",13.4); sheen("#prot",13.9); out("#prot",16.7);
 // collector
-inn("#coll",16.1); tl.to("#sp",{strokeDashoffset:0,duration:.9,ease:"power2.out"},16.4); out("#coll",17.55);
+inn("#coll",16.1); tl.to("#sp",{strokeDashoffset:0,duration:.9,ease:"power2.out"},16.4); out("#coll",18.45);
 // freeze + panel
 tl.fromTo("#freeze",{opacity:0},{opacity:1,duration:.25},17.9);
 tl.fromTo("#panel",{opacity:0,y:60,scale:.92},{opacity:1,y:0,scale:1,duration:.6,ease:"back.out(1.4)"},18.05);
@@ -111,7 +111,7 @@ tl.to("#panel",{opacity:0,scale:1.04,filter:"blur(10px)",duration:.35,ease:"powe
 tl.to("#freeze",{opacity:0,duration:.2},22.55);
 // end
 tl.fromTo("#wm",{opacity:0,y:30,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},24.7);
-tl.fromTo("#ctag",{opacity:0,y:20,scale:1.15},{opacity:1,y:0,scale:1,duration:.7,ease:"power3.out"},25.0);
+tl.fromTo("#ctag",{opacity:0,y:20,scale:1.15},{opacity:1,y:0,scale:1,duration:.7,ease:"power3.out"},24.8);
 tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.4},26.6);
 window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
 </script>

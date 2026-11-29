@@ -63,7 +63,7 @@ tl.fromTo("#title",{opacity:0,y:40,filter:"blur(12px)"},{opacity:1,y:0,filter:"b
  tl.fromTo("#t"+i,{opacity:0,y:50,scale:.9,rotationX:-25,filter:"blur(10px)"},{opacity:1,y:0,scale:1,rotationX:0,filter:"blur(0px)",duration:.55,ease:"back.out(1.6)"},t-.1);
  tl.fromTo("#t"+i+" .sheen",{xPercent:-150},{xPercent:330,duration:.9,ease:"power2.inOut"},t+.2);
  tl.fromTo("#t"+i+" .ib",{scale:.5},{scale:1,duration:.5,ease:"back.out(2.5)"},t);});
-tl.fromTo("#foot",{opacity:0},{opacity:1,duration:.5},20.6);
+tl.fromTo("#foot",{opacity:0},{opacity:1,duration:.5},19.7);
 tl.to(["#title","#grid","#foot"],{opacity:0,scale:1.03,filter:"blur(10px)",duration:.4,ease:"power2.in"},22.1);
 tl.to("#freeze",{opacity:0,duration:.25},22.5);
 tl.fromTo("#wm",{opacity:0,y:30,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},25.3);

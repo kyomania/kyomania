@@ -27,7 +27,7 @@ F=sys.argv[2] if len(sys.argv)>2 else '9x16'
 if F=='4x5':
   h=open('index.html').read()
   for a,b in [('height=1920','height=1350'),('data-height="1920"','data-height="1350"'),('height:1920px','height:1350px'),('assets/freeze.png','assets/freeze45.png'),('assets/rawend.png','assets/rawend45.png')]: h=h.replace(a,b)
-  h=h.replace('</style>','''#count{top:690px}#chip1{top:190px}#chip2{top:305px}#chip3{top:420px}#prot{top:700px}#coll{top:150px}
+  h=h.replace('</style>','''#count{top:690px}#chip1{top:190px}#chip2{top:305px}#chip3{top:420px}#prot{top:700px}#coll{top:80px}
 #panel{top:325px}#wm{left:240px;top:910px;width:600px}#ctag{top:1010px;font-size:46px}
 </style>''')
   open('index.html','w').write(h)
