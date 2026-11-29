@@ -23,7 +23,7 @@ Alle Dateien: H.264, AAC Stereo 48 kHz
    FR: 4x5, 9x16
    IT: 4x5, 9x16
    NL: 4x5, 9x16
-03_Verkaufen_Seller-Center/SELLER_CENTER_1
+03_Verkaufen_Seller-Center/SELLER_CENTER_1   (Dateien: SEL-001_SPRACHE_FORMAT_v1.mp4)
    DE: 4x5, 9x16
    EN: 4x5, 9x16
    ES: 4x5, 9x16
