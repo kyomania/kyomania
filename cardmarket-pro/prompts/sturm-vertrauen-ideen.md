@@ -63,3 +63,24 @@ Rechtlich: Vergleichende Werbung mit Namensnennung ist in der EU erlaubt, aber n
 wahren, belegbaren Aussagen und ohne Herabsetzung. Über cardmarket.com selbst wird darum
 nichts behauptet; „Gebühren. Warten. Funkstille.“ beschreibt den Markt allgemein.
 0 % immer mit „derzeit“. Wegen der Namensähnlichkeit vor Veröffentlichung juristisch prüfen lassen.
+
+## Runde 3: D noch provokanter
+
+D1 „Ernsthaft?“
+„Stürmischer Kartenmarkt. Und du bist noch auf punkt com? Ernsthaft? Bei uns geht dein Geld erst raus, wenn deine Karte ankommt. Derzeit null Prozent Provision. Jedes Konto persönlich geprüft. Com war gestern. cardmarket punkt pro. Wir lieben Karten.“
+
+D2 „Warum eigentlich?“
+„Noch auf punkt com? Noch Provision zahlen? Warum eigentlich? Hier zahlst du derzeit null Prozent. Hier geht dein Geld erst raus, wenn die Karte da ist. Hier ist jedes Konto geprüft. Zeit für das Upgrade. cardmarket punkt pro. Wir lieben Karten.“
+
+D3 „Drei Buchstaben“
+„Drei Buchstaben trennen dich von besserem Kartenhandel. C, O, M raus. P, R, O rein. Dein Geld geht erst raus, wenn deine Karte ankommt. Derzeit null Prozent Provision. Jedes Konto persönlich geprüft. Mach das Upgrade. cardmarket punkt pro. Wir lieben Karten.“
+
+Einblendungen (D3):
+- 0,5 s: „cardmarket.com“ in Weiß, Regen läuft darüber
+- 3 s (Oktopus packt zu): „.com“ wird durchgestrichen
+- 5,5 s (Welle): „.com“ wird weggespült
+- 8 s (Kintsugi-Fuchs): „Upgrade dein Vertrauen.“
+- 10,5 s (Adler boxt): „0 % Provision. Derzeit.“
+- 13,5 s (Auge in Auge): „Geld erst bei Ankunft.“
+- 16 s (Teller): Gold füllt die Risse, „.pro“ setzt sich zusammen
+- Endkarte: Wortmarke + „C-O-M raus. P-R-O rein.“
