@@ -38,3 +38,28 @@ C „Angriff auf dein Geld“
 Keine anderen Börsen namentlich nennen und keine Behauptungen über sie aufstellen
 (nur „stürmische Zeiten im Kartenhandel“). Belegbare eigene Punkte: Käuferschutz bis zur
 Ankunft, jedes Konto persönlich geprüft, derzeit 0 % Verkaufsprovision, keine Einstellgebühr.
+
+## Runde 2: provokativer, mit Bezug auf cardmarket.com
+
+D „Aus com wird pro“
+„Stürmische Zeiten auf dem Kartenmarkt. Du handelst noch auf punkt com? Zeit für ein Upgrade. Dein Geld geht erst raus, wenn deine Karte ankommt. Derzeit null Prozent Provision. Jedes Konto persönlich geprüft. Aus com wird pro. cardmarket punkt pro. Wir lieben Karten.“
+
+E „Punkt com war gestern“
+„Gebühren. Warten. Funkstille. Der Kartenmarkt steckt im Sturm, und dein Geld steht im Regen. Wir haben das Vertrauen neu gekittet. Mit Gold. Käuferschutz bis zur Ankunft, jedes Konto persönlich geprüft. Punkt com war gestern. cardmarket punkt pro. Wir lieben Karten.“
+
+F „Gleicher Name. Neue Regeln.“
+„Fast der gleiche Name. Ganz andere Regeln. Hier wird der Verkäufer erst bezahlt, wenn deine Karte da ist. Hier prüfen wir jedes Konto persönlich. Und hier zahlst du derzeit null Prozent Provision. Nicht punkt com. Punkt pro. cardmarket punkt pro. Wir lieben Karten.“
+
+Einblendungen dazu:
+- 0,5 s: „Stürmische Zeiten auf dem Kartenmarkt.“
+- 5,5 s (Welle): „Noch auf .com?“
+- 8 s (Kintsugi-Fuchs): „Vertrauen, mit Gold gekittet.“
+- 10,5 s (Adler boxt): „Gebühren. Warten. Funkstille.“
+- 13,5 s (Auge in Auge): „Nicht bei uns.“
+- 16 s (Teller): „.com“ bekommt einen Riss, Gold läuft hinein, daraus wird „.pro“
+- Endkarte: Wortmarke + „Aus com wird pro.“
+
+Rechtlich: Vergleichende Werbung mit Namensnennung ist in der EU erlaubt, aber nur mit
+wahren, belegbaren Aussagen und ohne Herabsetzung. Über cardmarket.com selbst wird darum
+nichts behauptet; „Gebühren. Warten. Funkstille.“ beschreibt den Markt allgemein.
+0 % immer mit „derzeit“. Wegen der Namensähnlichkeit vor Veröffentlichung juristisch prüfen lassen.
