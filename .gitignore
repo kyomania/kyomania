@@ -7,3 +7,6 @@ cardmarket-pro/videos/*.zip
 cardmarket-pro/hf/*/raw_en.mp4
 cardmarket-pro/hf/*/assets/music-*.wav
 cardmarket-pro/hf/abenteuer/raw.mp4
+cardmarket-pro/hf/abenteuer/out_*.mp4
+cardmarket-pro/hf/abenteuer/assets/clips/
+cardmarket-pro/hf/abenteuer/assets/*.wav

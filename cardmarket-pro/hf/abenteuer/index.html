@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-Bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+body{font-family:"InterL",sans-serif;color:#fff}
+.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam{position:absolute;inset:0;overflow:hidden;filter:contrast(1.05) saturate(1.06)}
+.fx{position:absolute;inset:0;pointer-events:none}
+#gold{background:radial-gradient(circle at 50% 50%,#fff6d8 0%,#ffd36b 35%,#c98a1a 75%,#5a3200 100%);opacity:0}
+#teal{background:radial-gradient(circle at 50% 20%,#d9fff8 0%,#38e0c9 40%,rgba(8,60,60,0) 85%);opacity:0;mix-blend-mode:screen}
+#white{background:#fff;opacity:0}
+#black{background:#000;opacity:0}
+#grain{background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.10}
+#dustA{left:-900px;top:-120px;width:1800px;height:1600px;background:url(assets/dust.png) center/cover;opacity:0}
+#gdust{left:0;top:0;width:1080px;height:2000px;background:url(assets/golddust.png);mix-blend-mode:screen;opacity:0}
+#vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:16px 30px 16px 18px;border-radius:999px;
+ background:linear-gradient(140deg,rgba(14,44,42,.84),rgba(6,20,22,.8));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 0 2px rgba(94,234,212,.55);font-family:"InterD";font-weight:700;font-size:38px;white-space:nowrap;opacity:0}
+.chip .ic{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#2dd4bf,#0f766e);display:grid;place-items:center;flex:none}
+.chip .ic svg{width:34px;height:34px;fill:none;stroke:#04201d;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chip small{display:block;font-family:"InterL";font-weight:500;font-size:28px;color:rgba(224,255,250,.8);margin-top:2px}
+.top{left:50%;top:120px}
+#scan{position:absolute;left:477px;top:806px;width:120px;height:150px;opacity:0}
+#scan i{position:absolute;width:30px;height:30px;border:4px solid #5eead4;filter:drop-shadow(0 0 6px #2dd4bf)}
+#scan i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}#scan i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+#scan i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#scan i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+#scanline{position:absolute;left:4px;right:4px;top:0;height:3px;background:#a7fff1;box-shadow:0 0 12px #2dd4bf}
+.tag{position:absolute;padding:10px 22px;border-radius:14px;background:rgba(8,24,24,.82);
+ box-shadow:inset 0 0 0 2px rgba(255,211,107,.7),0 10px 24px rgba(0,0,0,.5);font-family:"InterD";font-weight:700;font-size:36px;color:#ffe3a3;opacity:0;white-space:nowrap}
+#tagM{box-shadow:inset 0 0 0 3px #5eead4,0 0 30px rgba(45,212,191,.6);color:#fff}
+#best{position:absolute;left:540px;top:330px;padding:8px 20px;border-radius:999px;background:linear-gradient(145deg,#2dd4bf,#0f766e);
+ font-family:"InterD";font-weight:700;font-size:30px;color:#03211e;opacity:0;white-space:nowrap}
+.strike{position:absolute;left:8%;right:8%;top:50%;height:4px;background:#ff6b5e;transform-origin:left}
+#compass{position:absolute;inset:36px;opacity:0}
+#compass svg{position:absolute;width:150px;height:150px}
+#compass .c1{left:0;top:0}#compass .c2{right:0;top:0;transform:scaleX(-1)}#compass .c3{left:0;bottom:0;transform:scaleY(-1)}#compass .c4{right:0;bottom:0;transform:scale(-1,-1)}
+#val{font-variant-numeric:tabular-nums}
+#end{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#0f4a4f 0%,#06262a 60%,#03161a 100%);opacity:0}
+#emb{position:absolute;left:390px;top:330px;width:300px}
+#wm{position:absolute;left:180px;top:760px;width:720px;opacity:0}
+#claimline{position:absolute;left:0;width:1080px;top:900px;text-align:center;font-family:"InterD";font-weight:700;font-size:46px;color:#5eead4;opacity:0}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1350">
+ <div id="cam">
+  <video id="sA" class="v clip" src="raw.mp4" muted playsinline data-start="0" data-duration="2.30" data-media-start="0" data-track-index="0"></video>
+  <video id="sB" class="v clip" src="raw.mp4" muted playsinline data-start="2.30" data-duration="0.88" data-media-start="3.04" data-track-index="1"></video>
+  <video id="sC" class="v clip" src="assets/clips/C_fixed.mp4" muted playsinline data-start="3.18" data-duration="4.24" data-media-start="0" data-track-index="0"></video>
+  <video id="sD" class="v clip" src="raw.mp4" muted playsinline data-start="7.42" data-duration="2.96" data-media-start="8.16" data-track-index="1"></video>
+  <video id="sE" class="v clip" src="assets/clips/corridor_slow.mp4" muted playsinline data-start="10.38" data-duration="4.96" data-media-start="0" data-track-index="0"></video>
+  <video id="sF" class="v clip" src="assets/clips/F_slow.mp4" muted playsinline data-start="15.34" data-duration="3.32" data-media-start="0" data-track-index="1"></video>
+  <video id="sG" class="v clip" src="assets/clips/G_slow.mp4" muted playsinline data-start="18.66" data-duration="3.92" data-media-start="0" data-track-index="0"></video>
+  <video id="sH" class="v clip" src="raw.mp4" muted playsinline data-start="22.58" data-duration="3.40" data-media-start="20.00" data-track-index="1"></video>
+  <video id="sI" class="v clip" src="raw.mp4" muted playsinline data-start="25.98" data-duration="0.44" data-media-start="23.40" data-track-index="0"></video>
+  <video id="sJ" class="v clip" src="raw.mp4" muted playsinline data-start="26.42" data-duration="3.04" data-media-start="23.84" data-track-index="1"></video>
+  <video id="sK" class="v clip" src="assets/clips/cardback_fixed.mp4" muted playsinline data-start="29.46" data-duration="2.40" data-media-start="0" data-track-index="0"></video>
+  <div id="gdust" class="fx clip" data-start="3.4" data-duration="22.6" data-track-index="2"></div>
+  <div id="vig" class="fx clip" data-start="0" data-duration="35" data-track-index="3"></div>
+ </div>
+ <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="35" data-track-index="20" data-volume="1"></audio>
+
+ <div id="dustA" class="fx clip" data-start="6.9" data-duration="1.2" data-track-index="4"></div>
+ <div id="compass" class="clip" data-start="3.9" data-duration="3.5" data-track-index="5">
+  <svg class="c1" viewBox="0 0 150 150"><path d="M4 70V4h66" stroke="#e7c27a" stroke-width="3" fill="none"/><path d="M14 46V14h32" stroke="#5eead4" stroke-width="2" fill="none"/><circle cx="4" cy="4" r="6" fill="#e7c27a"/><path d="M4 100v12M100 4h12" stroke="#e7c27a" stroke-width="3"/></svg>
+  <svg class="c2" viewBox="0 0 150 150"><path d="M4 70V4h66" stroke="#e7c27a" stroke-width="3" fill="none"/><path d="M14 46V14h32" stroke="#5eead4" stroke-width="2" fill="none"/><circle cx="4" cy="4" r="6" fill="#e7c27a"/><path d="M4 100v12M100 4h12" stroke="#e7c27a" stroke-width="3"/></svg>
+  <svg class="c3" viewBox="0 0 150 150"><path d="M4 70V4h66" stroke="#e7c27a" stroke-width="3" fill="none"/><path d="M14 46V14h32" stroke="#5eead4" stroke-width="2" fill="none"/><circle cx="4" cy="4" r="6" fill="#e7c27a"/><path d="M4 100v12M100 4h12" stroke="#e7c27a" stroke-width="3"/></svg>
+  <svg class="c4" viewBox="0 0 150 150"><path d="M4 70V4h66" stroke="#e7c27a" stroke-width="3" fill="none"/><path d="M14 46V14h32" stroke="#5eead4" stroke-width="2" fill="none"/><circle cx="4" cy="4" r="6" fill="#e7c27a"/><path d="M4 100v12M100 4h12" stroke="#e7c27a" stroke-width="3"/></svg>
+ </div>
+ <div id="scan" class="clip" data-start="8.0" data-duration="2.3" data-track-index="6"><i></i><i></i><i></i><i></i><div id="scanline"></div></div>
+ <div id="c1" class="chip top clip" data-start="8.5" data-duration="2.6" data-track-index="7"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/></svg></div><div>Karte erkannt<small>Set · Sprache · Zustand</small></div></div>
+ <div id="c2" class="chip top clip" data-start="12.3" data-duration="3.0" data-track-index="7"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg></div><div>Jedes Konto geprüft</div></div>
+ <div id="tagL" class="tag clip" style="left:166px;top:395px" data-start="16.1" data-duration="2.5" data-track-index="8">12,90 €<div class="strike"></div></div>
+ <div id="tagM" class="tag clip" style="left:540px;top:395px" data-start="16.25" data-duration="2.35" data-track-index="9">7,40 €</div>
+ <div id="tagR" class="tag clip" style="left:914px;top:395px" data-start="16.4" data-duration="2.2" data-track-index="10">9,80 €<div class="strike"></div></div>
+ <div id="best" class="clip" data-start="17.3" data-duration="1.3" data-track-index="11">Bester Preis</div>
+ <div id="c3" class="chip top clip" data-start="19.6" data-duration="2.9" data-track-index="7"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/></svg></div><div id="c3t">Käuferschutz aktiv</div></div>
+ <div id="c4" class="chip top clip" data-start="23.0" data-duration="2.9" data-track-index="7"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M6.5 16l3.5-4 3 2.5 4.5-5.5"/></svg></div><div>Collector<small>Sammlungswert <span id="val">1.248 €</span></small></div></div>
+
+ <div id="teal" class="fx clip" data-start="10.0" data-duration="0.9" data-track-index="12"></div>
+ <div id="white" class="fx clip" data-start="10.8" data-duration="3.3" data-track-index="13"></div>
+ <div id="black" class="fx clip" data-start="18.3" data-duration="0.8" data-track-index="14"></div>
+ <div id="gold" class="fx clip" data-start="2.0" data-duration="24.6" data-track-index="15"></div>
+
+ <div id="end" class="clip" data-start="31.6" data-duration="3.4" data-track-index="16">
+  <img id="emb" src="assets/icon-c-clean.png">
+  <img id="wm" src="assets/wordmark.png">
+  <div id="claimline">Wir lieben Karten.</div>
+ </div>
+ <div id="grain" class="fx clip" data-start="0" data-duration="35" data-track-index="17"></div>
+ <div id="fade" class="fx clip" data-start="34.5" data-duration="0.5" data-track-index="18"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+gsap.set([".top",".tag","#best"],{xPercent:-50});gsap.set(".strike",{scaleX:0});
+// 1) Goldblitz Fund -> Kartennahaufnahme
+tl.fromTo("#gold",{opacity:0},{opacity:.95,duration:.14,ease:"power2.in"},2.16).to("#gold",{opacity:0,duration:.3,ease:"power2.out"},2.30);
+tl.fromTo("#sB",{scale:1.12},{scale:1,duration:.6,ease:"power3.out"},2.30);
+// 2) Zoom-Wisch Karte -> Laufen
+tl.to("#sB",{scale:1.45,filter:"blur(10px)",duration:.2,ease:"power2.in"},2.98);
+tl.fromTo("#sC",{scale:1.3,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.35,ease:"power3.out"},3.18);
+// Kompass-Rahmen
+tl.fromTo("#compass",{opacity:0,scale:1.06},{opacity:.9,scale:1,duration:.6,ease:"power2.out"},3.9).to("#compass",{opacity:0,duration:.4},7.0);
+// Goldstaub driftet
+tl.fromTo("#gdust",{opacity:0,y:0},{opacity:.55,y:-160,duration:2,ease:"none"},3.4);
+tl.to("#gdust",{y:-650,duration:20,ease:"none"},5.4);
+tl.to("#gdust",{opacity:0,duration:.4},25.6);
+// 3) Staubwolke ueber dem Schnitt 7,42
+tl.fromTo("#dustA",{x:-200,opacity:0},{x:900,duration:1.2,ease:"power1.inOut"},6.9);
+tl.to("#dustA",{opacity:1,duration:.45,ease:"power2.out"},6.9).to("#dustA",{opacity:0,duration:.6,ease:"power2.in"},7.55);
+tl.fromTo("#sD",{scale:1.1},{scale:1,duration:1.2,ease:"power2.out"},7.42);
+// Scan
+tl.fromTo("#scan",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},8.0);
+tl.fromTo("#scanline",{y:0},{y:144,duration:.6,ease:"none",repeat:2,yoyo:true},8.3);
+tl.to("#scan",{opacity:0,duration:.3},9.95);
+// 4) Tuerkiser Lichtstrahl in den Gang
+tl.fromTo("#teal",{opacity:0},{opacity:.95,duration:.32,ease:"power2.in"},10.06).to("#teal",{opacity:0,duration:.45,ease:"power2.out"},10.38);
+tl.fromTo("#sE",{scale:1.15},{scale:1,duration:.8,ease:"power3.out"},10.38);
+// 5) Kamera-Wackler an den Spruengen im Gang
+const shake=(t)=>{[[14,-8],[-12,10],[9,6],[-6,-5],[3,3],[0,0]].forEach((p,i)=>tl.to("#cam",{x:p[0],y:p[1],duration:.05,ease:"none"},t+i*.05));};
+shake(10.93);shake(13.77);
+tl.fromTo("#white",{opacity:0},{opacity:.55,duration:.06},10.93).to("#white",{opacity:0,duration:.25},10.99);
+tl.to("#white",{opacity:.6,duration:.06},13.77).to("#white",{opacity:0,duration:.3},13.83);
+// Preisschilder
+["#tagL","#tagM","#tagR"].forEach((s,i)=>tl.fromTo(s,{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"back.out(1.8)"},16.1+i*.15));
+tl.fromTo("#best",{opacity:0,y:12,scale:.8},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(2)"},17.3);
+tl.fromTo(["#tagL .strike","#tagR .strike"],{scaleX:0},{scaleX:1,duration:.3,ease:"power2.out"},17.5);
+tl.to(["#tagL","#tagR"],{opacity:0,y:40,duration:.4,ease:"power2.in"},18.0);
+tl.to(["#tagM","#best"],{opacity:0,duration:.25},18.35);
+// 6) Abblende ins Dunkle -> Bruecke
+tl.fromTo("#black",{opacity:0},{opacity:.92,duration:.32,ease:"power2.in"},18.34).to("#black",{opacity:0,duration:.4,ease:"power2.out"},18.66);
+// Kaeuferschutz -> Zahlung freigegeben
+tl.call(()=>{},null,19.6);
+tl.set("#c3t",{textContent:"Käuferschutz aktiv"},19.59);
+tl.set("#c3t",{textContent:"Zahlung freigegeben"},21.6);
+tl.fromTo("#c3 .ic",{scale:1},{scale:1.25,duration:.18,yoyo:true,repeat:1},21.6);
+// 7) Truhe -> Halle: in das Gold der Truhe fahren
+tl.to("#sG",{scale:2.1,filter:"blur(6px)",transformOrigin:"78.5% 46%",duration:.62,ease:"power2.in"},21.96);
+tl.to("#gold",{opacity:1,duration:.36,ease:"power2.in"},22.22).to("#gold",{opacity:0,duration:.55,ease:"power2.out"},22.62);
+tl.fromTo("#sH",{scale:1.2,filter:"blur(6px)"},{scale:1,filter:"blur(0px)",duration:.8,ease:"power3.out"},22.58);
+// Sammlungswert zaehlt hoch
+const v={n:1248};tl.to(v,{n:1312,duration:1.6,ease:"power2.out",onUpdate:()=>{document.getElementById("val").textContent=Math.round(v.n).toLocaleString("de-DE")+" €"}},23.6);
+tl.set("#val",{textContent:"1.312 €"},25.25);
+// Kapseln ein/aus
+[["#c1",8.5,10.95],["#c2",12.3,15.15],["#c3",19.6,22.35],["#c4",23.0,25.75]].forEach(([s,a,b])=>{
+ tl.fromTo(s,{opacity:0,y:-24,scale:.94},{opacity:1,y:0,scale:1,duration:.45,ease:"back.out(1.7)"},a);
+ tl.to(s,{opacity:0,y:-16,duration:.3,ease:"power2.in"},b);});
+// 8) Lichtblitz verstaerkt
+tl.to("#gold",{opacity:.7,duration:.15},25.98).to("#gold",{opacity:0,duration:.3},26.25);
+// 9) Kartenrueckseite: Zoom ins Emblem -> Endkarte
+tl.to("#sK",{scale:4.2,transformOrigin:"50.5% 46.6%",duration:.75,ease:"power3.in"},30.9);
+tl.fromTo("#end",{opacity:0},{opacity:1,duration:.3},31.6);
+tl.fromTo("#emb",{scale:2.6,y:40},{scale:1,y:0,duration:.9,ease:"power3.out"},31.6);
+tl.fromTo("#wm",{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:"power3.out"},32.3);
+tl.fromTo("#claimline",{opacity:0,y:20},{opacity:1,y:0,duration:.6,ease:"power3.out"},32.6);
+// Filmkorn bewegt sich
+for(let i=0;i<175;i++) tl.set("#grain",{backgroundPosition:`${(i*137)%540}px ${(i*251)%675}px`},i*.2);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.5},34.5);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
