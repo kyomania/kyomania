@@ -1,12 +1,12 @@
 import json,sys,subprocess
 L=sys.argv[1]
 d=json.load(open('../../prompts/absprung-vo.json'))
-O={'DE':(["Deine Kartenbörse geht unter?","Schaff den Absprung.","Festes Land.","Wir kämpfen für dein Geld.","Spring."],["Geld erst bei Ankunft","Jedes Konto geprüft","Derzeit 0 % Provision"],"Willkommen an Land."),
+O={'DE':(["Deine Kartenbörse geht unter?","Schaff den Absprung.","Festes Land.","Wir kämpfen für dein Geld.","Spring rüber!"],["Geld erst bei Ankunft","Jedes Konto geprüft","Derzeit 0 % Provision"],"Willkommen an Land."),
 'EN':(["Your card marketplace going under?","Make the jump.","Solid ground.","We fight for your money.","Jump."],["Paid only on arrival","Every account verified","0 % commission, currently"],"Welcome ashore."),
 'ES':(["¿Tu plataforma de cartas se hunde?","Da el salto.","Tierra firme.","Luchamos por tu dinero.","Salta."],["Pago solo a la llegada","Cada cuenta verificada","0 % de comisión, por ahora"],"Bienvenido a tierra firme."),
 'FR':(["Ta plateforme de cartes coule ?","Fais le saut.","La terre ferme.","On se bat pour ton argent.","Saute."],["Payé seulement à l'arrivée","Chaque compte vérifié","0 % de commission, actuellement"],"Bienvenue à terre."),
 'IT':(["La tua piattaforma di carte affonda?","Fai il salto.","Terraferma.","Lottiamo per i tuoi soldi.","Salta."],["Pagamento solo all'arrivo","Ogni account verificato","0 % di commissione, per ora"],"Benvenuto a terra."),
-'NL':(["Je kaartenplatform gaat ten onder?","Maak de sprong.","Vaste grond.","Wij vechten voor je geld.","Spring."],["Pas betaald bij aankomst","Elk account gecontroleerd","Momenteel 0 % provisie"],"Welkom aan land.")}
+'NL':(["Je kaartenplatform gaat ten onder?","Maak de sprong.","Vaste grond.","Wij vechten voor je geld.","Waag de sprong."],["Pas betaald bij aankomst","Elk account gecontroleerd","Momenteel 0 % provisie"],"Welkom aan land.")}
 pills,facts,welcome=O[L]
 dur=lambda f:float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
 vo=[];e=0
