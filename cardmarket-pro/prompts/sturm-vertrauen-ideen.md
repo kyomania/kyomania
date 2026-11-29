@@ -131,3 +131,21 @@ Ganzer Text am Stück:
 | 12,8–15,2 | Auge in Auge | „Zeit für einen Kurswechsel.“ | „Kurswechsel.“ |
 | 15,5–18,0 | Goldteller | „Wir kitten das Vertrauen. Mit Gold.“ | – |
 | 18,0–25,0 | Endkarte | „Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“ | „Neuer Kurs: .pro“ · „Geld erst bei Ankunft“ · „Jedes Konto geprüft“ |
+
+## Runde 6: „Deine Kartenbörse geht unter? Schaff den Absprung.“
+Geschichte: Das Deck ist die alte Börse, die sinkt. Der Oktopus (du) klammert sich fest.
+Der Zen-Garten mit dem Kintsugi-Fuchs ist das feste Land drüben. Der Adler kämpft dort für dein Geld.
+Auge in Auge = der Moment vor dem Sprung. Der Goldteller = Vertrauen gekittet.
+
+| Zeit | Bild | Stimme | Einblendung |
+|---|---|---|---|
+| 0,0–2,0 | Karte im Regen auf dem Deck | „Deine Kartenbörse geht unter?“ | „Deine Kartenbörse geht unter?“ |
+| 2,0–4,6 | Oktopus klammert sich an den Rettungsring | „Festklammern rettet dich nicht.“ | „Schaff den Absprung.“ |
+| 4,8–6,8 | Welle, Blitz | „Das Wasser steht dir bis zum Hals.“ | – |
+| 7,0–9,6 | Zen-Garten, Kintsugi-Fuchs | „Drüben ist festes Land.“ | „Festes Land.“ |
+| 9,8–12,6 | Adler boxt | „Und jemand, der für dein Geld kämpft.“ | „Wir kämpfen für dein Geld.“ |
+| 12,8–15,2 | Oktopus und Adler Auge in Auge | „Also: Spring.“ | „Spring.“ |
+| 15,5–18,0 | Goldteller | „Wir kitten dein Vertrauen. Mit Gold.“ | – |
+| 18,0–25,0 | Endkarte | „Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“ | „Geld erst bei Ankunft“ · „Jedes Konto geprüft“ · „Derzeit 0 % Provision“ · „Willkommen an Land.“ |
+
+Schärfere Variante für 2,0–4,6: Stimme „Noch an Bord von punkt com? Festklammern rettet dich nicht.“, Einblendung „Noch an Bord von .com?“
