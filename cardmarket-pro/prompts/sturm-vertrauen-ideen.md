@@ -84,3 +84,24 @@ Einblendungen (D3):
 - 13,5 s (Auge in Auge): „Geld erst bei Ankunft.“
 - 16 s (Teller): Gold füllt die Risse, „.pro“ setzt sich zusammen
 - Endkarte: Wortmarke + „C-O-M raus. P-R-O rein.“
+
+## Runde 4: provokant UND schlüssig zum Bild (Empfehlung)
+
+Geschichte: Sturm auf dem Markt → du klammerst dich fest → Wellen → Vertrauen bekommt Risse →
+dein Geld steckt Schläge ein → du stellst dich → wir kitten mit Gold → Fakten auf der Endkarte.
+Endkarte wird auf ca. 25 s verlängert (Logo-Bild halten), damit die Fakten lesbar sind.
+
+| Zeit | Bild | Stimme | Einblendung |
+|---|---|---|---|
+| 0,0–2,0 | Karte liegt im Regen auf dem Deck | „Sturm auf dem Kartenmarkt.“ | „Sturm auf dem Kartenmarkt.“ |
+| 2,0–4,6 | Oktopus kommt aus der Karte, klammert sich an den Rettungsring | „Und du klammerst dich immer noch an punkt com?“ | „Immer noch .com?“ |
+| 4,8–6,8 | Welle bricht übers Deck, Blitz | „Die Wellen werden höher.“ | – (Bild wirken lassen) |
+| 7,0–9,6 | Kintsugi-Fuchs steigt aus der Karte | „Vertrauen bekommt Risse.“ | „Vertrauen mit Rissen.“ |
+| 9,8–12,6 | Adler boxt den Sandsack | „Und dein Geld steckt die Schläge ein.“ | – |
+| 12,8–15,2 | Oktopus und Adler Auge in Auge | „Zeit, sich zu wehren.“ | „Zeit, sich zu wehren.“ |
+| 15,5–18,0 | Teller setzt sich mit Gold zusammen, Logo erscheint | „Wir kitten, was zerbrochen ist. Mit Gold.“ | – (Teller spricht für sich) |
+| 18,0–25,0 | Logo-Endkarte (gehalten) | „Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“ | unter dem Logo nacheinander, je mit Stimme: „Geld erst bei Ankunft“ · „Jedes Konto geprüft“ · „Derzeit 0 % Provision“ |
+
+Ganzer Text am Stück:
+„Sturm auf dem Kartenmarkt. Und du klammerst dich immer noch an punkt com? Die Wellen werden höher. Vertrauen bekommt Risse. Und dein Geld steckt die Schläge ein. Zeit, sich zu wehren. Wir kitten, was zerbrochen ist. Mit Gold. Dein Geld geht erst raus, wenn deine Karte ankommt. Jedes Konto persönlich geprüft. cardmarket punkt pro. Wir lieben Karten.“
+(59 Wörter, mit Pausen an den Bildwechseln ca. 24 s)
