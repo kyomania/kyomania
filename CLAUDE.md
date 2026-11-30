@@ -56,3 +56,8 @@ Letzter Satz jeder Vertonung immer in der Sprache der Fassung: EN "We love cards
 ## Mitbewerber (IMMER)
 Nie „.com“, „punkt com“ oder cardmarket.com in Texten, Sprechertexten oder Einblendungen erwähnen.
 Andere Börsen nur allgemein ansprechen (z. B. „deine Kartenbörse“), nie namentlich.
+
+## Prompts (IMMER)
+Prompts immer vollständig in einem Stück liefern, fertig zum Kopieren. Nie nur geänderte Absätze
+oder „ersetze X durch Y“ – der Nutzer will nichts selbst zusammensuchen.
+Bei Video-Analysen immer Hände, Finger und Gliedmaßen zählen und prüfen.
