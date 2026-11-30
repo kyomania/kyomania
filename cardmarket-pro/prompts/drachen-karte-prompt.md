@@ -110,3 +110,13 @@ References: the boy is exactly the real boy from image 1 in every shot (shoulder
 
 17–20 s — The white door swings open, warm hallway light floods in. The mother from image 4 stands in the doorway, one hand on the handle, one eyebrow raised, puzzled. The boy sits on the rug, breathless, hair wild, picks up the card, grins and turns it over: close-up of the card back from image 3 in his hands. Hold the last second still on the card back, no camera movement, emblem clearly visible in the centre of the frame.
 ```
+
+## Analyse Clip hf_20261130_120030 (Fassung 2, 20,24 s)
+Besser als vorher: Ich-Perspektive (3–4,6 s), Hineinziehen mit Strudel + Papier-Reißen in den Himmel (5–7 s), Flügelschläge sichtbar, Kralle im Wasser mit Gischt und Tropfen auf der Linse (11–13 s), Echtzeit.
+Fehler:
+- 1,5–2,5 s und 5,0–5,6 s: Karte zeigt die Rückseite mit Logo zur Kamera (verrät das Ende) → in der Nachbearbeitung Emblem ausblenden.
+- 5,6–6,2 s: riesige gemalte Karte schwebt im Zimmer statt Kamerafahrt in die Karte am Boden → vertretbar, kaschierbar mit Lichtblitz.
+- 13,5–15 s: Drache landet frontal, Junge bleibt sitzen, kein Wurf über den Kopf; Körper-Wischer von hinten statt auf die Kamera zu.
+- ca. 15,1 s: schwarze Bilder im Übergang → mit Blitz/Wischer überdecken.
+- 15,3–16,5 s: keine saubere Rolle, landet auf dem Rücken mit Beinen in der Luft, dann Gesicht nach unten.
+- 19,5 s: Logo als weißes C → wird ersetzt.
