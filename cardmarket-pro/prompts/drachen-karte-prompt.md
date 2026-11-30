@@ -120,3 +120,6 @@ Fehler:
 - ca. 15,1 s: schwarze Bilder im Übergang → mit Blitz/Wischer überdecken.
 - 15,3–16,5 s: keine saubere Rolle, landet auf dem Rücken mit Beinen in der Luft, dann Gesicht nach unten.
 - 19,5 s: Logo als weißes C → wird ersetzt.
+- 3,0–4,6 s (übersehen, vom Nutzer gemeldet): DREI Hände – beide Hände halten die Karte, eine dritte Hand tippt von unten. Nicht nachträglich reparierbar → neu erzeugen.
+  Neuer Absatz 3–5 s:
+  Point-of-view shot through the boy's own eyes, looking down: he holds the card from image 2 in his LEFT hand only, thumb on the left edge of the card. His RIGHT hand comes in from the lower right and his right index finger touches the painted dragon. Exactly two hands in the frame, his left hand holding and his right hand touching, both clearly attached to his arms from the bottom of the frame, five fingers each. The paint ripples like liquid, iridescent turquoise and violet colours lift off the card and swirl up toward the lens as glowing particles.
