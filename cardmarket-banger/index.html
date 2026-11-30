@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1350" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">{"imports":{"three":"./lib/three/three.module.js"}}</script>
+    <script>window.__BT = { ph: 0.038, P: 60 / 128 };</script>
     <style>
       /*
-        cardmarket.pro — "Die Karte" v6
+        cardmarket.pro — "Die Karte" v7
         One holo card is the protagonist. Every scene grows out of the one before, a slow virtual
         camera never stops (scene push-ins, background words drift, foreground dust drifts faster),
         and every hit sits on the measured beat grid of the track (128 BPM, first beat 0.038 s).
@@ -33,7 +35,8 @@
 
       .wipe { position: absolute; inset: 0; z-index: 3; }
       .iris { position: absolute; z-index: 3; border-radius: 50%; }
-      .scene { position: absolute; inset: 0; z-index: 5; transform-origin: 50% 50%; }
+      .scene { position: absolute; inset: 0; z-index: 6; transform-origin: 50% 50%; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; z-index: 5; }
 
       /* holo foil, shared by every card */
       .holo { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: color-dodge; opacity: .85; pointer-events: none; border-radius: inherit; }
@@ -42,39 +45,14 @@
       .foil { position: absolute; inset: 0; mix-blend-mode: overlay; pointer-events: none; border-radius: inherit;
         background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, rgba(255,255,255,0) 2px 7px); }
 
-      /* hero card */
-      #stage3d { position: absolute; left: 540px; top: 675px; width: 0; height: 0; perspective: 1600px; }
-      #card { position: absolute; left: -180px; top: -252px; width: 360px; height: 504px; transform-style: preserve-3d; }
-      .face { position: absolute; inset: 0; border-radius: 30px; backface-visibility: hidden; overflow: hidden; }
-      #front { background: linear-gradient(160deg, #10302c 0%, #07090b 75%); border: 4px solid var(--mint);
-        box-shadow: 0 50px 90px rgba(0,0,0,.55), 0 0 80px rgba(94,224,210,.25); }
-      .art { position: absolute; left: 18px; right: 18px; top: 18px; height: 300px; border-radius: 18px; overflow: hidden;
-        background: radial-gradient(120% 90% at 30% 20%, #1f7a70 0%, #0d2d2a 55%, #07090b 100%); border: 1px solid rgba(94,224,210,.4); }
-      .art .gl { position: absolute; inset: 0; background-image: linear-gradient(rgba(94,224,210,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(94,224,210,.12) 1px, transparent 1px); background-size: 26px 26px; }
-      .art img { position: absolute; left: 83px; top: 58px; width: 150px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
-      #front .nm { position: absolute; left: 24px; top: 334px; font-weight: 800; font-size: 32px; letter-spacing: -0.03em; color: var(--paper); }
-      #front .rar { position: absolute; right: 24px; top: 334px; font-size: 30px; color: var(--mint); }
-      #front .meta { position: absolute; left: 24px; top: 382px; font-size: 14px; color: var(--mint); }
-      #front .bot { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: rgba(241,244,243,.5); }
-      #back { transform: rotateY(180deg); background: var(--mint); }
-      #sheen { position: absolute; inset: -60%; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); }
 
       /* type */
       .line { position: absolute; left: var(--m); right: var(--m); overflow: hidden; padding-bottom: 72px; }
       .line .ch { display: inline-block; will-change: transform; }
       .display { font-weight: 900; letter-spacing: -0.055em; line-height: .86; white-space: nowrap; }
 
-      /* the card that flies through the words */
-      #fly { position: absolute; left: 0; top: 0; width: 220px; height: 308px; border-radius: 20px; overflow: hidden; z-index: 5;
-        background: linear-gradient(160deg, #10302c, #07090b 75%); border: 3px solid #07090b; box-shadow: 0 40px 70px rgba(7,9,11,.45); }
-      #fly .art { left: 12px; right: 12px; top: 12px; height: 190px; border-radius: 12px; }
-      #fly .art img { left: 55px; top: 40px; width: 86px; }
-      #fly .mono { position: absolute; left: 16px; bottom: 18px; font-size: 12px; color: var(--mint); }
 
       /* catalogue */
-      #wall { position: absolute; left: 540px; top: 675px; width: 0; height: 0; }
-      .tile { position: absolute; width: 90px; height: 126px; border-radius: 9px; border: 1px solid rgba(94,224,210,.35); background: linear-gradient(160deg, #12302d, #07090b 80%); }
-      .tile.m { background: linear-gradient(160deg, #5ee0d2, #2a8f85); border-color: transparent; }
       #odo { position: absolute; left: var(--m); top: 470px; display: flex; font-weight: 900; font-size: 168px; line-height: 1; letter-spacing: -0.04em; color: var(--paper); text-shadow: 0 10px 40px rgba(0,0,0,.6); }
       #odo .col { height: 1em; overflow: hidden; }
       #odo .reel { display: flex; flex-direction: column; }
@@ -118,16 +96,6 @@
       #tags { position: absolute; inset: 0; z-index: 4; }
       .tag { position: absolute; padding: 8px 14px; border-radius: 24px; background: rgba(94,224,210,.14); border: 1px solid rgba(94,224,210,.7); color: var(--mint); font-size: 16px; white-space: nowrap; }
 
-      /* trade · track · collect */
-      .mini { position: absolute; top: 675px; width: 0; height: 0; perspective: 1400px; }
-      .mini .c { position: absolute; left: -140px; top: -196px; width: 280px; height: 392px; transform-style: preserve-3d; }
-      .mini .f { position: absolute; inset: 0; border-radius: 24px; backface-visibility: hidden; overflow: hidden; }
-      .mini .f.a { background: linear-gradient(160deg, #10302c, #07090b 75%); border: 3px solid var(--mint); box-shadow: 0 40px 70px rgba(0,0,0,.45); }
-      .mini .f.a .art { left: 14px; right: 14px; top: 14px; height: 250px; border-radius: 14px; }
-      .mini .f.a .art img { left: 70px; top: 55px; width: 110px; }
-      .mini .f.a .mono { position: absolute; left: 18px; bottom: 22px; font-size: 13px; color: var(--mint); }
-      .mini .f.b { transform: rotateY(180deg); background: var(--mint); color: var(--ink); font-weight: 900; font-size: 58px; letter-spacing: -0.05em;
-        display: flex; align-items: flex-end; padding: 26px; box-shadow: 0 40px 70px rgba(0,0,0,.45); }
 
       /* end */
       #endcard { position: absolute; inset: 0; z-index: 7; transform-origin: 50% 50%; }
@@ -162,7 +130,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="16.4" data-width="1080" data-height="1350">
       <!-- sound: music ducked under the four big hits, effects on the beat grid -->
-      <audio id="music" class="clip" src="assets/music_duck.mp3" data-start="0" data-duration="16.4" data-track-index="40" data-volume="0.85"></audio>
+      <audio id="music" class="clip" src="assets/music_v7.mp3" data-start="0" data-duration="16.4" data-track-index="40" data-volume="0.85"></audio>
       <audio id="sx-w0" class="clip" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="1.54" data-track-index="41" data-volume="0.4"></audio>
       <audio id="sx-r0" class="clip" src="assets/sfx/riser.mp3" data-start="0" data-duration="1.91" data-track-index="42" data-volume="0.3"></audio>
       <audio id="sx-f0" class="clip" src="assets/sfx/flip.mp3" data-start="1.42" data-duration="0.62" data-track-index="43" data-volume="0.8"></audio>
@@ -190,9 +158,9 @@
       <audio id="sx-bm" class="clip" src="assets/sfx/boom.mp3" data-start="12.694" data-duration="3.03" data-track-index="65" data-volume="0.9"></audio>
       <audio id="sx-w8" class="clip" src="assets/sfx/whoosh_rl.mp3" data-start="13.13" data-duration="1.54" data-track-index="66" data-volume="0.5"></audio>
       <audio id="sx-p6" class="clip" src="assets/sfx/pop.mp3" data-start="13.5" data-duration="0.52" data-track-index="67" data-volume="0.6"></audio>
-      <audio id="sx-r1" class="clip" src="assets/sfx/riser.mp3" data-start="13.105" data-duration="1.93" data-track-index="68" data-volume="0.28"></audio>
+      <audio id="sx-r1" class="clip" src="assets/sfx/riser.mp3" data-start="12.76" data-duration="1.93" data-track-index="68" data-volume="0.28"></audio>
       <audio id="sx-s0" class="clip" src="assets/sfx/shimmer.mp3" data-start="14.2" data-duration="2.2" data-track-index="69" data-volume="0.4"></audio>
-      <audio id="sx-i2" class="clip" src="assets/sfx/impact.mp3" data-start="15.038" data-duration="1.36" data-track-index="70" data-volume="0.55"></audio>
+      <audio id="sx-i2" class="clip" src="assets/sfx/impact.mp3" data-start="14.69" data-duration="1.7" data-track-index="70" data-volume="0.35"></audio>
 
       <!-- ground + far layer -->
       <div id="field" class="clip" data-start="0" data-duration="16.4" data-track-index="0"></div>
@@ -209,35 +177,21 @@
       <div id="iris2" class="iris clip" data-start="10.84" data-duration="0.47" data-track-index="33" style="left:-292px;top:-576px;width:2600px;height:2600px;background:#0e3d39"></div>
       <div id="iris3" class="iris clip" data-start="12.28" data-duration="0.43" data-track-index="34" style="left:-360px;top:-225px;width:1800px;height:1800px;background:#07090b"></div>
 
-      <!-- 0 hook: the holo card, already spinning on frame one -->
-      <div id="sc0" class="scene clip" data-start="0" data-duration="2.2" data-track-index="2">
-        <div id="stage3d">
-          <div id="card">
-            <div class="face" id="front">
-              <div class="art"><div class="gl"></div><img src="assets/icon.png" alt="" /></div>
-              <div class="nm">Lieblingskarte</div><div class="rar">★</div>
-              <div class="meta mono">Nº 001 · Holo</div>
-              <div class="bot mono"><span>TCG · Sports</span><span>2026</span></div>
-              <div class="holo"><div class="hb"></div></div><div class="foil"></div>
-              <div id="sheen"></div>
-            </div>
-            <div class="face" id="back"></div>
-          </div>
-        </div>
-      </div>
+      <!-- the 3D layer: holo cards, the catalogue wall, Trade · Track · Collect (scene3d.js) -->
+      <canvas id="gl" class="clip" data-start="0" data-duration="16.4" data-track-index="2" width="1080" height="1350"></canvas>
 
       <!-- 1 message: a card flies through the words, behind the top lines and in front of the bottom ones -->
-      <div id="sc1" class="scene clip" data-start="1.913" data-duration="2.35" data-track-index="3">
-        <div id="l1" class="line" style="top:330px;z-index:6"><span class="split" style="font-weight:600;font-size:76px;letter-spacing:-0.03em;color:#07090b">Deine nächste</span></div>
-        <div id="l2" class="line" style="top:430px;z-index:6"><span class="split display" style="font-size:212px;color:#07090b">Lieblings</span></div>
-        <div id="fly"><div class="art"><div class="gl"></div><img src="assets/icon.png" alt="" /></div><span class="mono">Nº 002</span><div class="holo"><div class="hb"></div></div></div>
-        <div id="l3" class="line" style="top:620px;z-index:4"><span class="split display" style="font-size:212px;color:#07090b">karte</span></div>
-        <div id="l4" class="line" style="top:812px;z-index:4"><span class="split display" style="font-size:212px;color:#0e3d39">wartet.</span></div>
+      <div id="sc1a" class="scene clip" data-start="1.913" data-duration="2.35" data-track-index="3">
+        <div id="l1" class="line" style="top:330px"><span class="split" style="font-weight:600;font-size:76px;letter-spacing:-0.03em;color:#07090b">Deine nächste</span></div>
+        <div id="l2" class="line" style="top:430px"><span class="split display" style="font-size:212px;color:#07090b">Lieblings</span></div>
+      </div>
+      <div id="sc1b" class="scene clip" data-start="1.913" data-duration="2.35" data-track-index="3" style="z-index:4">
+        <div id="l3" class="line" style="top:620px"><span class="split display" style="font-size:212px;color:#07090b">karte</span></div>
+        <div id="l4" class="line" style="top:812px"><span class="split display" style="font-size:212px;color:#0e3d39">wartet.</span></div>
       </div>
 
-      <!-- 2 catalogue: a wall of cards zooms out behind the counter -->
+      <!-- 2 catalogue: the 3D wall of cards pulls back behind the counter -->
       <div id="sc2" class="scene clip" data-start="4.2" data-duration="2.3" data-track-index="4">
-        <div id="wall"></div>
         <div id="d-kick" class="mono" style="position:absolute;left:72px;top:400px;font-size:22px;color:#5ee0d2">● Katalog · live</div>
         <div id="odo"></div>
         <div id="rule"></div>
@@ -277,13 +231,6 @@
       <div id="sc4" class="scene clip" data-start="9.413" data-duration="1.85" data-track-index="6">
         <div id="z1" class="line" style="top:390px"><span class="display" style="font-size:420px;color:#f1f4f3"><span class="split">0</span><span id="pct">%</span></span></div>
         <div id="z2" class="line" style="top:790px"><span class="split" style="font-weight:700;font-size:64px;letter-spacing:-0.025em;color:#f1f4f3">Verkaufsprovision.</span></div>
-      </div>
-
-      <!-- 5 trade · track · collect -->
-      <div id="sc5" class="scene clip" data-start="11.2" data-duration="1.55" data-track-index="7">
-        <div id="m1" class="mini" style="left:228px"><div class="c"><div class="f a"><div class="art"><div class="gl"></div><img src="assets/icon.png" alt="" /></div><span class="mono">Nº 003</span><div class="holo"><div class="hb"></div></div></div><div class="f b">Trade.</div></div></div>
-        <div id="m2" class="mini" style="left:540px"><div class="c"><div class="f a"><div class="art"><div class="gl"></div><img src="assets/icon.png" alt="" /></div><span class="mono">Nº 004</span><div class="holo"><div class="hb"></div></div></div><div class="f b">Track.</div></div></div>
-        <div id="m3" class="mini" style="left:852px"><div class="c"><div class="f a"><div class="art"><div class="gl"></div><img src="assets/icon.png" alt="" /></div><span class="mono">Nº 005</span><div class="holo"><div class="hb"></div></div></div><div class="f b">Collect.</div></div></div>
       </div>
 
       <!-- 6 the card becomes the logo -->
@@ -334,12 +281,6 @@
           for (let k = 0; k <= 19; k++) { const n = document.createElement("div"); n.textContent = k % 10; reel.appendChild(n); }
           col.appendChild(reel); odo.appendChild(col);
         });
-        // wall of cards for the catalogue scene
-        const wall = document.getElementById("wall");
-        for (let r = 0; r < 10; r++) for (let c = 0; c < 14; c++) {
-          const t = document.createElement("div"); t.className = "tile" + ((r * 14 + c) % 9 === 4 ? " m" : "");
-          t.style.left = (c - 7) * 104 + 7 + "px"; t.style.top = (r - 5) * 140 + 7 + "px"; wall.appendChild(t);
-        }
         // price index
         const pts = []; for (let i = 0; i <= 24; i++) { const x = 72 + i * 39; const y = 1180 - i * 14 - Math.sin(i * 1.3) * 36 - (i > 16 ? (i - 16) * 16 : 0); pts.push([x, y]); }
         document.getElementById("cpath").setAttribute("d", "M" + pts.map((p) => p.join(" ")).join(" L"));
@@ -392,28 +333,21 @@
       // 0 Hook: the card is already mid-spin on frame one, motion-blurred, holo foil catching light
       tl.fromTo("#glow", { scale: 0.8 }, { scale: 1.05, duration: 1.9, ease: "sine.out" }, 0);
       tl.fromTo("#g1", { x: 60 }, { x: -260, duration: 1.95, ease: "none" }, 0);
-      tl.fromTo("#card", { z: -900, rotationY: -372, rotationX: 14, rotationZ: -18 }, { z: 0, rotationY: 0, rotationX: 0, rotationZ: -6, duration: 1.0, ease: IN }, 0);
-      tl.fromTo("#stage3d", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.6, ease: IN }, 0);
-      holo("#front .hb", 0, 1.0, -34, 22);
-      holo("#front .hb", 1.0, 0.45, 22, -8);
-      tl.fromTo("#sheen", { xPercent: -60 }, { xPercent: 60, duration: 0.9, ease: "power2.inOut" }, 0.55);
-      tl.to("#card", { rotationZ: 0, rotationY: -12, duration: 0.45, ease: "sine.inOut" }, 1.0);
+      // the 3D card spins in sharp-blurred, then motion blur and a chromatic split on the dive
+      tl.fromTo("#gl", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.6, ease: IN }, 0);
       flash(0.94, 0.18);
-      tl.to("#card", { rotationY: 180, duration: 0.36, ease: "power3.inOut" }, bt(3));
-      tl.to("#card", { scale: 4.4, duration: 0.31, ease: "expo.in" }, 1.6);
-      tl.to("#stage3d", { filter: "blur(6px)", duration: 0.31, ease: "expo.in" }, 1.6);
-      ca("#sc0", 1.8);
+      tl.to("#gl", { filter: "blur(5px)", duration: 0.31, ease: "expo.in" }, 1.6);
+      tl.set("#gl", { filter: "blur(0px)" }, bt(4));
+      ca("#sc1a", bt(4));
       tl.set("#glow", { opacity: 0 }, bt(4));
       field(bt(4), "#5ee0d2"); hud(bt(4), "#07090b", "01", "Die Karte");
       tl.set("#dust", { opacity: 0.5 }, bt(4));
 
       // 1 Message: masked letters land on the beat, a holo card flies through the words
-      push("#sc1", bt(4), 4.26);
+      push("#sc1a, #sc1b", bt(4), 4.26);
       rise("#l1", bt(4)); rise("#l2", bt(4.5)); rise("#l3", bt(5)); rise("#l4", bt(5.5));
       tl.fromTo("#l2 .split", { x: 0 }, { x: -24, duration: 2.2, ease: "none" }, 2.0);
       tl.fromTo("#l4 .split", { x: 0 }, { x: 24, duration: 2.2, ease: "none" }, 2.0);
-      tl.fromTo("#fly", { x: 1150, y: 1060, rotation: 28, scale: 1.1 }, { x: -440, y: 70, rotation: -22, scale: 0.95, duration: 1.25, ease: "power1.inOut" }, 2.6);
-      holo("#fly .hb", 2.6, 1.25, -30, 30);
       ["#l1", "#l2", "#l3", "#l4"].forEach((s, i) => sink(s, bt(8) + i * 0.03));
 
       // 1→2: the mint field folds into the rule line
@@ -425,8 +359,6 @@
       // 2 Catalogue: a wall of cards zooms out behind the counter, the camera keeps pushing in
       push("#sc2", 4.2, 6.5, 1.06);
       tl.fromTo("#g2", { x: 80 }, { x: -200, duration: 2.5, ease: "none" }, 4.0);
-      tl.fromTo("#wall", { scale: 2.8, rotation: -10, opacity: 0 }, { scale: 0.8, rotation: -4, opacity: 0.3, duration: 1.5, ease: "power2.out" }, 4.3);
-      tl.to("#wall", { opacity: 0, scale: 0.7, duration: 0.25, ease: OUT }, 5.85);
       tl.set("#rule, #rule-tick", { opacity: 0 }, 4.2);
       tl.set("#rule", { opacity: 1 }, 4.41);
       tl.fromTo("#rule-tick", { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: IN, immediateRender: false }, 4.45);
@@ -501,24 +433,13 @@
       tl.fromTo("#iris2", { scale: 0 }, { scale: 1, duration: 0.44, ease: "power3.in" }, 10.85);
       field(bt(24), "#0e3d39"); hud(11.25, "#f1f4f3", "05", "Trade · Track · Collect");
 
-      // 5 Three holo cards flip on the half beats, then merge into one
-      push("#sc5", 11.2, 12.75, 1.04);
+      // 5 Three 3D holo cards flip on the half beats, then merge into one (scene3d.js)
       tl.fromTo("#g5", { x: 80 }, { x: -140, duration: 1.7, ease: "none" }, 10.9);
-      ["#m1", "#m2", "#m3"].forEach((id, i) => {
-        tl.fromTo(id + " .c", { y: 520, rotationZ: (i - 1) * 10, opacity: 0 }, { y: 0, rotationZ: 0, opacity: 1, duration: 0.5, ease: IN }, bt(24) + i * 0.06);
-        tl.fromTo(id, { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.45, ease: IN }, bt(24) + i * 0.06);
-        holo(id + " .hb", bt(24), 0.5, -34, 20);
-        tl.to(id + " .c", { rotationY: 180, duration: 0.32, ease: "power3.inOut" }, bt(24.5 + i * 0.5));
-      });
-      tl.to("#m1 .c", { x: 312, rotationZ: -8, duration: 0.3, ease: OUT }, bt(26));
-      tl.to("#m3 .c", { x: -312, rotationZ: -8, duration: 0.3, ease: OUT }, bt(26));
-      tl.to("#m2 .c", { rotationZ: -8, scale: 0.8, duration: 0.3, ease: OUT }, bt(26));
+      tl.fromTo("#gl", { filter: "blur(8px)" }, { filter: "blur(0px)", duration: 0.45, ease: IN, immediateRender: false }, bt(24));
 
       // 5→6: an ink iris opens behind the merged card; the card turns into the icon in place
       tl.fromTo("#iris3", { scale: 0 }, { scale: 1, duration: 0.41, ease: "power3.in" }, 12.29);
       field(bt(27), "#07090b");
-      tl.to(".mini .c", { scale: 0.7, duration: 0.18, ease: "power2.in" }, 12.56);
-      tl.to(".mini", { opacity: 0, duration: 0.18, ease: "power2.in" }, 12.56);
       tl.set("#ie1, #ie2", { y: 124, opacity: 0 }, 12.52);
       tl.fromTo("#logo-icon", { y: 124, scale: 1.25, rotation: -8, opacity: 0, filter: "blur(6px)" },
         { y: 124, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: IN }, 12.56);
@@ -547,13 +468,14 @@
       tl.fromTo("#wm-sheen .bar", { x: -260 }, { x: 800, duration: 0.9, ease: "power2.inOut" }, 14.25);
       // the music breathes out, the riser pulls in, the call to action lands on the last big hit
       tl.set("#cta span", { opacity: 0 }, 12.52);
-      tl.fromTo("#cta span", { scale: 0.55, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(2.2)", immediateRender: false }, bt(32));
-      flash(bt(32), 0.1);
-      tl.fromTo("#glow", { opacity: 1.0 }, { opacity: 0.7, duration: 1.2, ease: "power2.out", immediateRender: false }, bt(32));
+      tl.fromTo("#cta span", { scale: 0.55, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(2.2)", immediateRender: false }, 14.69);
+      flash(14.69, 0.1);
+      tl.fromTo("#glow", { opacity: 1.0 }, { opacity: 0.7, duration: 1.2, ease: "power2.out", immediateRender: false }, 14.69);
       tl.fromTo("#endcard", { scale: 1 }, { scale: 1.04, duration: 2.9, ease: "sine.inOut" }, 13.5);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
+    <script type="module" src="scene3d.js"></script>
   </body>
 </html>
