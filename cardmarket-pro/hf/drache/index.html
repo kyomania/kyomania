@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-Bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+body{font-family:"InterL",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam{position:absolute;inset:0;overflow:hidden}
+.fx{position:absolute;inset:0;pointer-events:none}
+#grain{background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.07}
+#vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.38) 100%)}
+#flash{background:radial-gradient(circle at 50% 50%,#ffffff 0%,#d9fff8 35%,#5eead4 75%,#0f766e 100%);opacity:0}
+#tealf{background:radial-gradient(circle at 51.9% 48%,#ffffff 0%,#a7fff1 25%,#2dd4bf 55%,#04201d 100%);opacity:0}
+/* moderne Glasflaeche */
+.g{position:absolute;border-radius:28px;background:linear-gradient(150deg,rgba(10,30,32,.62),rgba(4,14,16,.55));
+ backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+ box-shadow:0 30px 70px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.14);opacity:0;overflow:hidden}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+ background:linear-gradient(135deg,rgba(94,234,212,.95),rgba(94,234,212,.08) 40%,rgba(255,255,255,.05) 60%,rgba(94,234,212,.6));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.eb{position:absolute;font-family:"InterL";font-weight:600;font-size:24px;letter-spacing:4.5px;text-transform:uppercase;color:#5eead4}
+.eb i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 12px #2dd4bf;margin-right:12px;vertical-align:2px}
+.big{position:absolute;font-family:"InterD";font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1}
+.sub{position:absolute;font-family:"InterL";font-weight:500;font-size:28px;color:rgba(226,255,250,.72)}
+/* Scanner */
+#scan{position:absolute;left:190px;top:280px;width:680px;height:830px;opacity:0}
+#scan b{position:absolute;width:86px;height:86px;border:5px solid #5eead4;filter:drop-shadow(0 0 10px rgba(45,212,191,.9))}
+#scan b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:26px}
+#scan b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:26px}
+#scan b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:26px}
+#scan b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:26px}
+#sweep{position:absolute;left:14px;right:14px;top:0;height:140px;background:linear-gradient(180deg,rgba(94,234,212,0),rgba(94,234,212,.28) 85%,#c9fff6 100%);border-bottom:2px solid #c9fff6}
+#spct{position:absolute;left:4px;top:-50px;font-family:"InterL";font-weight:600;font-size:22px;letter-spacing:4px;color:#5eead4}
+#chip{left:50%;top:96px;height:104px;border-radius:52px;padding:0 44px 0 112px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+#chip .ok{position:absolute;left:16px;top:16px;width:72px;height:72px;border-radius:36px;background:linear-gradient(145deg,#5eead4,#0f766e);display:grid;place-items:center;box-shadow:0 0 26px rgba(45,212,191,.6)}
+#chip .ok svg{width:38px;height:38px}
+#chip .t{font-family:"InterD";font-weight:700;font-size:38px;letter-spacing:-.4px}
+#chip .s{font-size:24px;color:rgba(226,255,250,.7);margin-top:2px}
+/* Katalog / Preise (gleiche Flaeche, wechselt Inhalt) */
+#dock{left:60px;top:1030px;width:960px;height:262px}
+#cat{position:absolute;inset:0}
+#cat .eb{left:44px;top:50px}
+#num{left:42px;top:94px;font-size:96px}
+#cat .sub{left:46px;top:198px;font-size:28px}
+#cat .unit{position:absolute;right:44px;top:64px;width:132px;height:132px;border-radius:50%;border:1.5px solid rgba(94,234,212,.5);display:grid;place-items:center}
+#cat .unit svg{width:60px;height:60px}
+#prices{position:absolute;inset:0;opacity:0}
+#prices .eb{left:44px;top:34px}
+.row{position:absolute;left:44px;right:44px;height:46px;display:flex;align-items:center;font-size:28px;font-weight:500;color:rgba(226,255,250,.75)}
+.row .p{margin-left:auto;font-family:"InterD";font-weight:600;font-size:34px;color:#fff;position:relative;font-variant-numeric:tabular-nums}
+.row .p s{position:absolute;left:-6px;right:-6px;top:50%;height:3px;background:#ff8a7a;transform-origin:left;transform:scaleX(0)}
+#r2{background:linear-gradient(90deg,rgba(45,212,191,.22),rgba(45,212,191,.04));border-radius:14px;margin:0 -16px;padding:0 16px;left:44px;right:44px}
+#r2 .p{color:#5eead4}
+#bestp{margin-left:18px;padding:5px 14px;border-radius:999px;background:#2dd4bf;color:#04201d;font-family:"InterD";font-weight:700;font-size:20px;letter-spacing:.5px;opacity:0}
+/* Collector */
+#coll{left:60px;top:1048px;width:960px;height:240px}
+#coll .eb{left:40px;top:32px}
+#cval{left:38px;top:70px;font-size:80px}
+#cdelta{position:absolute;left:44px;top:166px;padding:6px 16px;border-radius:999px;background:rgba(45,212,191,.18);color:#5eead4;font-family:"InterD";font-weight:700;font-size:26px}
+#chart{position:absolute;left:400px;top:28px;width:520px;height:184px}
+/* Kaeuferschutz */
+#prot{left:56px;top:70px;width:560px;height:228px}
+#prot .eb{left:36px;top:30px}
+#ptitle{position:absolute;left:36px;top:66px;font-family:"InterD";font-weight:700;font-size:40px;letter-spacing:-.6px;white-space:nowrap}
+#track{position:absolute;left:36px;right:36px;top:140px;height:70px}
+#track .base{position:absolute;left:14px;right:14px;top:13px;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+#track .fill{position:absolute;left:14px;right:14px;top:13px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2dd4bf,#a7fff1);transform-origin:left;box-shadow:0 0 12px #2dd4bf}
+.dot{position:absolute;top:0;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#0b2a2b;border:3px solid rgba(255,255,255,.3)}
+.dot.on{background:#2dd4bf;border-color:#c9fff6;box-shadow:0 0 14px #2dd4bf}
+.lbl{position:absolute;top:40px;font-size:24px;font-weight:600;letter-spacing:1px;color:rgba(226,255,250,.65);transform:translateX(-50%);white-space:nowrap}
+#d3ok{position:absolute;top:-6px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:linear-gradient(145deg,#5eead4,#0f766e);display:grid;place-items:center;box-shadow:0 0 24px #2dd4bf;opacity:0}
+#d3ok svg{width:24px;height:24px}
+/* App-Leiste */
+#apps{position:absolute;left:50%;top:92px;display:flex;gap:14px}
+.ap{height:84px;border-radius:42px;padding:0 30px 0 78px;display:flex;align-items:center;font-family:"InterD";font-weight:600;font-size:30px;white-space:nowrap;position:relative}
+.ap .ic{position:absolute;left:12px;top:12px;width:60px;height:60px;border-radius:30px;background:linear-gradient(145deg,#5eead4,#0f766e);display:grid;place-items:center}
+.ap .ic svg{width:32px;height:32px}
+/* Glanz gegen Spoiler */
+#hide{position:absolute;width:300px;height:330px;margin:-165px 0 0 -150px;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,1) 0%,rgba(225,255,250,.97) 30%,rgba(94,234,212,.55) 58%,rgba(45,212,191,0) 75%);mix-blend-mode:screen;opacity:0}
+#claim{position:absolute;left:0;width:1080px;top:1100px;text-align:center;font-family:"InterD";font-weight:600;font-size:44px;letter-spacing:.3px;color:#5eead4;opacity:0}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+svg.st{fill:none;stroke:#04201d;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1350">
+ <div id="cam">
+  <video id="src" class="v clip" src="assets/clips/src45.mp4" muted playsinline data-start="0" data-duration="20.24" data-media-start="0" data-track-index="0"></video>
+  <video id="logo" class="v clip" src="assets/clips/logo45.mp4" muted playsinline data-start="20.24" data-duration="3.80" data-media-start="0" data-track-index="1"></video>
+  <img id="hold" class="v clip" src="assets/logo_hold.png" data-start="24.04" data-duration="1.56" data-track-index="0">
+  <div id="hide" class="clip" style="left:0;top:0" data-start="4.88" data-duration="1.12" data-track-index="2"></div>
+ </div>
+ <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="25.6" data-track-index="20" data-volume="1"></audio>
+ <div id="vig" class="fx clip" data-start="0" data-duration="20.24" data-track-index="3"></div>
+
+ <!-- 1 Scan -->
+ <div id="scan" class="clip" data-start="2.9" data-duration="2.0" data-track-index="4"><b></b><b></b><b></b><b></b><div id="sweep"></div><div id="spct">SCAN <span id="pc">0</span> %</div></div>
+ <div id="chip" class="g clip" data-start="3.55" data-duration="1.4" data-track-index="5">
+  <div class="ok"><svg class="st" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+  <div class="t">Karte erkannt</div><div class="s">Set · Sprache · Zustand</div></div>
+
+ <!-- 2 Katalog -> Preisvergleich -->
+ <div id="dock" class="g clip" data-start="7.0" data-duration="3.9" data-track-index="6">
+  <div id="cat"><div class="eb"><i></i>Katalog</div><div id="num" class="big">0,0 Mio.</div><div class="sub">Karten · 22 Spiele · 5 Sportarten</div>
+   <div class="unit"><svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="11" height="15" rx="2"/><path d="M8.5 21h9a2 2 0 0 0 2-2V7"/></svg></div></div>
+  <div id="prices"><div class="eb"><i></i>Preisvergleich · Near Mint</div>
+   <div class="row" id="r1" style="top:78px">Angebot A<span class="p">12,90 €<s></s></span></div>
+   <div class="row" id="r2" style="top:126px">Angebot B<span id="bestp">Bester Preis</span><span class="p">7,40 €</span></div>
+   <div class="row" id="r3" style="top:174px">Angebot C<span class="p">9,80 €<s></s></span></div></div>
+ </div>
+
+ <!-- 3 Collector -->
+ <div id="coll" class="g clip" data-start="10.95" data-duration="2.85" data-track-index="7">
+  <div class="eb"><i></i>Collector</div><div id="cval" class="big">1.248 €</div><div id="cdelta">▲ 5,1 % heute</div>
+  <svg id="chart" viewBox="0 0 520 184"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".45"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+   <path id="area" d="M0 150 C40 146 60 128 95 132 S150 150 185 118 S240 96 280 104 S340 120 370 82 S430 52 470 46 S505 22 520 14 L520 184 L0 184Z" fill="url(#ga)" opacity="0"/>
+   <path id="line" d="M0 150 C40 146 60 128 95 132 S150 150 185 118 S240 96 280 104 S340 120 370 82 S430 52 470 46 S505 22 520 14" fill="none" stroke="#5eead4" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #2dd4bf)"/>
+   <circle id="tip" cx="520" cy="14" r="9" fill="#c9fff6" opacity="0" style="filter:drop-shadow(0 0 10px #2dd4bf)"/></svg>
+ </div>
+
+ <!-- 4 Kaeuferschutz -->
+ <div id="prot" class="g clip" data-start="14.0" data-duration="4.0" data-track-index="8">
+  <div class="eb"><i></i>Käuferschutz</div><div id="ptitle">Zahlung gesichert</div>
+  <div id="track"><div class="base"></div><div class="fill"></div>
+   <div class="dot on" id="d1" style="left:14px"></div><div class="dot" id="d2" style="left:50%"></div><div class="dot" id="d3" style="left:calc(100% - 14px)"></div>
+   <div id="d3ok" style="left:calc(100% - 14px)"><svg class="st" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+   <div class="lbl" style="left:14px;transform:none">Bezahlt</div><div class="lbl" style="left:50%">Unterwegs</div><div class="lbl" style="left:auto;right:0;transform:none">Angekommen</div></div>
+ </div>
+
+ <!-- 5 Alles in einer App -->
+ <div id="apps" class="clip" data-start="18.9" data-duration="1.25" data-track-index="9">
+  <div class="ap g"><div class="ic"><svg class="st" viewBox="0 0 24 24"><path d="M6 7h13l-1.5 8h-10z"/><path d="M6 7L5 4H3"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/></svg></div>Kaufen</div>
+  <div class="ap g"><div class="ic"><svg class="st" viewBox="0 0 24 24"><path d="M4 12l8-8h7v7l-8 8z"/><circle cx="15" cy="8" r="1.4"/></svg></div>Verkaufen</div>
+  <div class="ap g"><div class="ic"><svg class="st" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M7.5 15l3-3.5 2.5 2 3.5-4.5"/></svg></div>Sammeln</div>
+ </div>
+
+ <div id="flash" class="fx clip" data-start="15.6" data-duration="0.4" data-track-index="10"></div>
+ <div id="tealf" class="fx clip" data-start="19.9" data-duration="0.7" data-track-index="11"></div>
+ <div id="claim" class="clip" data-start="23.35" data-duration="2.25" data-track-index="12">Wir lieben Karten.</div>
+ <div id="grain" class="fx clip" data-start="0" data-duration="25.6" data-track-index="13"></div>
+ <div id="fade" class="fx clip" data-start="25.15" data-duration="0.45" data-track-index="14"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+gsap.set("#track .fill",{scaleX:0});
+const inn=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??26,filter:"blur(14px)",scale:o.s??.97},{opacity:1,y:0,filter:"blur(0px)",scale:1,duration:o.d??.5,ease:"power3.out"},t);
+const out=(s,t)=>tl.to(s,{opacity:0,y:-14,filter:"blur(10px)",duration:.32,ease:"power2.in"},t);
+gsap.set(["#chip","#apps"],{xPercent:-50});
+
+// Spoiler-Glanz: Kartenrueckseite im Sog ueberstrahlen
+tl.fromTo("#hide",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.1},4.88);
+gsap.set("#hide",{x:531,y:779});
+[[4.92,531,779],[5.40,531,788],[5.56,535,790],[5.64,531,810],[5.72,540,945],[5.80,540,1089],[5.88,517,1205]].reduce((p,c)=>{tl.to("#hide",{x:c[1],y:c[2],duration:c[0]-p,ease:"none"},p);return c[0];},4.88);
+tl.to("#hide",{opacity:0,duration:.1},5.9);
+
+// 1 Scan
+tl.fromTo("#scan",{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.35,ease:"back.out(1.6)"},2.9);
+tl.to("#scan",{x:28,y:6,duration:1.9,ease:"none"},2.9);
+tl.fromTo("#sweep",{y:-140},{y:830,duration:.9,ease:"power1.inOut",repeat:1},3.0);
+const pc={n:0};tl.to(pc,{n:100,duration:1.5,ease:"power2.out",onUpdate:()=>{document.getElementById("pc").textContent=Math.round(pc.n)}},3.0);
+tl.to("#scan b",{borderColor:"#c9fff6",duration:.12,yoyo:true,repeat:1},4.5);
+tl.to("#scan",{opacity:0,scale:.96,duration:.3},4.6);
+inn("#chip",3.55,{y:-20});out("#chip",4.62);
+
+// 2 Katalog
+inn("#dock",7.0,{y:40});
+const nm={n:0};tl.to(nm,{n:3.6,duration:1.3,ease:"power3.out",onUpdate:()=>{document.getElementById("num").textContent=nm.n.toFixed(1).replace(".",",")+" Mio."}},7.15);
+tl.set("#num",{textContent:"3,6 Mio."},8.5);
+// Wechsel zu Preisvergleich
+tl.to("#cat",{opacity:0,y:-18,filter:"blur(8px)",duration:.28,ease:"power2.in"},8.85);
+tl.fromTo("#prices",{opacity:0},{opacity:1,duration:.2},9.1);
+["#r1","#r2","#r3"].forEach((r,i)=>tl.fromTo(r,{opacity:0,x:-24},{opacity:1,x:0,duration:.35,ease:"power3.out"},9.12+i*.1));
+tl.to(["#r1 s","#r3 s"],{scaleX:1,duration:.3,ease:"power2.out"},9.75);
+tl.to(["#r1","#r3"],{opacity:.5,duration:.3},10.1);
+tl.fromTo("#bestp",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},9.8);
+out("#dock",10.62);
+
+// 3 Collector
+inn("#coll",10.95,{y:40});
+tl.fromTo("#line",{strokeDasharray:700,strokeDashoffset:700},{strokeDashoffset:0,duration:1.6,ease:"power2.inOut"},11.15);
+tl.to("#area",{opacity:1,duration:.8},11.6);
+tl.to("#tip",{opacity:1,duration:.2},12.7);
+tl.fromTo("#tip",{attr:{r:9}},{attr:{r:14},duration:.5,yoyo:true,repeat:1},12.75);
+const cv={n:1248};tl.to(cv,{n:1312,duration:1.5,ease:"power2.out",onUpdate:()=>{document.getElementById("cval").textContent=Math.round(cv.n).toLocaleString("de-DE")+" €"}},11.2);
+tl.set("#cval",{textContent:"1.312 €"},12.75);
+out("#coll",13.45);
+
+// 4 Kaeuferschutz
+inn("#prot",14.0,{y:-20});
+tl.to("#track .fill",{scaleX:.5,duration:.9,ease:"power2.inOut"},14.4);
+tl.set("#d2",{attr:{class:"dot on"}},15.3);
+tl.fromTo("#d2",{scale:1},{scale:1.35,duration:.15,yoyo:true,repeat:1},15.3);
+tl.to("#track .fill",{scaleX:1,duration:1.2,ease:"power2.inOut"},16.3);
+tl.set("#d3",{attr:{class:"dot on"}},17.5);
+tl.fromTo("#d3ok",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},17.5);
+tl.set("#ptitle",{textContent:"Zahlung gesichert"},14.0);
+tl.to("#ptitle",{opacity:0,duration:.15},17.45).set("#ptitle",{textContent:"Karte angekommen"},17.6).to("#ptitle",{opacity:1,duration:.2},17.6);
+out("#prot",18.35);
+
+// Lichtblitz ueber das dunkle Bild beim Sturz ins Zimmer
+tl.fromTo("#flash",{opacity:0},{opacity:.9,duration:.08,ease:"power2.in"},15.62).to("#flash",{opacity:0,duration:.26,ease:"power2.out"},15.74);
+
+// 5 App-Leiste
+tl.fromTo("#apps .ap",{opacity:0,y:22,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out",stagger:.1},18.9);
+tl.to("#apps .ap",{opacity:0,y:-12,filter:"blur(8px)",duration:.25,stagger:.05},19.75);
+
+// 6 Uebergang: in das Emblem der Karte fliegen -> Drachenatem-Logo
+tl.to("#src",{scale:5.2,transformOrigin:"51.9% 48%",filter:"blur(6px)",duration:.6,ease:"power3.in"},19.66);
+tl.fromTo("#tealf",{opacity:0},{opacity:1,duration:.3,ease:"power2.in"},19.94).to("#tealf",{opacity:0,duration:.3,ease:"power2.out"},20.26);
+tl.fromTo("#logo",{scale:1.18},{scale:1,duration:.7,ease:"power3.out"},20.24);
+// Endkarte
+tl.fromTo("#claim",{opacity:0,y:18,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},23.35);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.45},25.15);
+for(let i=0;i<128;i++) tl.set("#grain",{backgroundPosition:`${(i*137)%540}px ${(i*251)%675}px`},i*.2);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
