@@ -49,3 +49,11 @@ Film character reference sheet for a live-action feature, shot on ARRI Alexa 65 
 Ersetzen in Bild 6 und im Video-Prompt:
 „wearing his dark blue pyjama t-shirt and grey pyjama trousers“ →
 „wearing his mustard-yellow t-shirt, open red plaid shirt, olive cargo shorts and mismatched socks, his longish hair streaming in the wind“
+
+## Junge – Fassung 4 (wie im Beispielbild, fotorealistisch) – ersetzt Fassung 3
+### 1 – Junge (3:2, neutraler Hintergrund) – Beispielbild als Referenz mitgeben
+Film character reference sheet for a live-action feature, shot on ARRI Alexa 65 with a 50mm lens, large soft key light from the front left, gentle fill, subtle film grain, true-to-life skin. A real 9-year-old boy styled like the boy in the reference image, but as a real child actor: thick, tousled, longish chestnut-brown hair reaching over his ears and the nape of his neck, layered and wild with loose strands that can fly in the wind, a few strands over his forehead; light freckles, rosy cheeks, a big cheeky open grin, bright lively eyes, natural asymmetry in his face. Outfit: a worn, soft brown suede-look jacket worn open with the sleeves pushed up to the elbows, a loose sand-beige crew-neck t-shirt, brown cargo trousers rolled up above the ankles, scuffed brown leather lace-up boots. Three full-body views side by side: front, side, three-quarter, evenly spaced, head to toe fully in frame. Plain seamless neutral mid-grey studio background, no props, soft contact shadow under the feet only. Real child proportions, natural fabric creases and wear, muted natural colours. No illustration, no 3D render, no cartoon proportions, no text, no logos on clothing.
+
+Ersetzen in Bild 6 und im Video-Prompt:
+„wearing his dark blue pyjama t-shirt and grey pyjama trousers“ →
+„wearing his open brown jacket with pushed-up sleeves, sand-beige t-shirt, rolled-up brown cargo trousers and brown boots, his thick tousled hair streaming in the wind“
