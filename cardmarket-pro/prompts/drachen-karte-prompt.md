@@ -56,3 +56,25 @@ The boy is exactly the boy from image 1 in every shot (face, freckles, messy bro
 
 17–20 s — The white door swings open, warm hallway light floods in. His mother from image 4 stands in the doorway, one eyebrow raised, puzzled. The boy sits on the floor, breathless, hair wild, the dragon card in his hand, a few colour particles still drifting, then breaks into a huge grin. Hold the last second still on the boy and the card.
 ```
+
+## Video-Prompt FINAL (20 s, 3:4) – Referenzen in dieser Reihenfolge
+1 Junge · 2 Karte vorne · 3 Karte hinten · 4 Mutter · 5 Drache · 6 Junge auf Drache
+```
+Film from a live-action family fantasy feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with anamorphic lenses, shallow depth of field, natural motion blur, subtle film grain, true-to-life skin and materials, cinema-grade visual effects. One continuous story. No added text or letters, no real brands, no known film or game characters. Audio: room ambience, a magical shimmer, rushing wind, deep wing beats, a soft thud, an uplifting orchestral score that swells during the flight; no dialogue.
+
+References: the boy is exactly the real boy from image 1 in every shot (shoulder-length shaggy chestnut-brown hair, freckles, open brown suede jacket with rolled-up sleeves, sand-beige t-shirt, brown cargo trousers with rolled cuffs, brown boots). The card front is exactly image 2, the card back is exactly image 3; until the final shot only the card front is visible. The mother is exactly the woman from image 4. The real dragon is exactly the creature from image 5. The riding shot follows image 6.
+
+0–3 s — Evening in a cosy, lived-in child's bedroom: warm desk lamp, warm fairy lights over the bed, cold blue dusk at the window, a bookshelf, a rumpled duvet, a closed white door on the right. The boy sits cross-legged on the rug next to his bed, bored, then spots a faint shimmer under the bed and pulls out the card from image 2. Slow push-in at child eye height, glowing dust motes in the lamp light.
+
+3–5 s — Extreme macro close-up: his fingertip touches the painted dragon on the card. The paint ripples like liquid, iridescent turquoise and violet colours lift off the card as glowing particles and swirl around his hand, reflected in his widening eyes.
+
+5–7 s — The transition: the camera dives straight into the card. The card frame rushes past the lens, the painted brush strokes stretch and turn into real clouds, and the painted dragon unfolds into the real dragon from image 5 in one seamless push-through, burst of light, lens flare, motion blur.
+
+7–12 s — The flight, matching image 6: the boy sits at the base of the dragon's neck in front of the wings, one hand gripping the crest of spikes, the other arm stretched out wide, laughing with pure joy, his long hair and open jacket streaming in the wind. The dragon soars with huge wings spread wide over a peaceful, colourful fantasy world: floating rock islands with lush green, waterfalls pouring into the haze, a golden sunrise as a warm backlight that makes the wing membranes glow teal and purple. Sweeping helicopter camera orbiting from the side to behind them, then a fast follow shot gliding low over a mirror-like lake, the wingtip leaving a sparkling trail on the water.
+
+12–15 s — The stormy landing: the dragon dives too fast toward a meadow, beats its wings hard to brake, a blast of wind flattens the grass and petals explode into the air, the dragon slams its claws into the ground and stops abruptly. The boy is catapulted forward over the dragon's head in slow motion, camera tracking him mid-air, while the fantasy world shatters into painted brush strokes and colour particles that rush back into the shape of a card.
+
+15–17 s — Real time: the boy lands on the rug of his bedroom and does a clean forward shoulder roll, ending crouched next to his bed, hair wild. The desk lamp wobbles, a stack of books topples, a pillow falls.
+
+17–20 s — The white door swings open, warm hallway light floods in. The mother from image 4 stands in the doorway, one hand on the handle, one eyebrow raised, puzzled. The boy sits on the rug, breathless, a few glowing colour particles still drifting around him, grins, and turns the card over: close-up of the card back from image 3 in his hands. Hold the last second still on the card back, no camera movement, emblem clearly visible in the centre of the frame.
+```
