@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:"InterL";src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:"InterD";src:url(assets/fonts/InterDisplay-Bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+body{font-family:"InterL",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam{position:absolute;inset:0;overflow:hidden}
+.fx{position:absolute;inset:0;pointer-events:none}
+#grain{background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.07}
+#vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.38) 100%)}
+#flash{background:radial-gradient(circle at 50% 50%,#ffffff 0%,#d9fff8 35%,#5eead4 75%,#0f766e 100%);opacity:0}
+#tealf{background:radial-gradient(circle at 51.9% 48%,#ffffff 0%,#a7fff1 25%,#2dd4bf 55%,#04201d 100%);opacity:0}
+/* moderne Glasflaeche */
+.g{position:absolute;border-radius:28px;background:linear-gradient(150deg,rgba(10,30,32,.62),rgba(4,14,16,.55));
+ backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+ box-shadow:0 30px 70px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.14);opacity:0;overflow:hidden}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+ background:linear-gradient(135deg,rgba(94,234,212,.95),rgba(94,234,212,.08) 40%,rgba(255,255,255,.05) 60%,rgba(94,234,212,.6));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.eb{position:absolute;font-family:"InterL";font-weight:600;font-size:24px;letter-spacing:4.5px;text-transform:uppercase;color:#5eead4}
+.eb i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 12px #2dd4bf;margin-right:12px;vertical-align:2px}
+.big{position:absolute;font-family:"InterD";font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1}
+.sub{position:absolute;font-family:"InterL";font-weight:500;font-size:28px;color:rgba(226,255,250,.72)}
+/* Scanner */
+#scan{position:absolute;left:190px;top:280px;width:680px;height:830px;opacity:0}
+#sclip{position:absolute;inset:0;overflow:hidden;border-radius:26px}
+#scan b{position:absolute;width:86px;height:86px;border:5px solid #5eead4;filter:drop-shadow(0 0 10px rgba(45,212,191,.9))}
+#scan b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:26px}
+#scan b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:26px}
+#scan b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:26px}
+#scan b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:26px}
+#sweep{position:absolute;left:14px;right:14px;top:0;height:140px;background:linear-gradient(180deg,rgba(94,234,212,0),rgba(94,234,212,.28) 85%,#c9fff6 100%);border-bottom:2px solid #c9fff6}
+#spct{position:absolute;left:30px;bottom:24px;font-family:"InterL";font-weight:600;font-size:22px;letter-spacing:4px;color:#5eead4}
+#chip{left:50%;top:96px;height:104px;border-radius:52px;padding:0 44px 0 112px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+#chip .ok{position:absolute;left:16px;top:16px;width:72px;height:72px;border-radius:36px;background:linear-gradient(145deg,#5eead4,#0f766e);display:grid;place-items:center;box-shadow:0 0 26px rgba(45,212,191,.6)}
+#chip .ok svg{width:38px;height:38px}
+#chip .t{font-family:"InterD";font-weight:700;font-size:38px;letter-spacing:-.4px}
+#chip .s{font-size:24px;color:rgba(226,255,250,.7);margin-top:2px}
+/* Katalog / Preise (gleiche Flaeche, wechselt Inhalt) */
+#dock{left:60px;top:1030px;width:960px;height:262px}
+#cat{position:absolute;inset:0}
+#cat .eb{left:44px;top:50px}
+#num{left:42px;top:94px;font-size:96px}
+#cat .sub{left:46px;top:198px;font-size:28px}
+#cat .unit{position:absolute;right:44px;top:64px;width:132px;height:132px;border-radius:50%;border:1.5px solid rgba(94,234,212,.5);display:grid;place-items:center}
+#cat .unit svg{width:60px;height:60px}
+#prices{position:absolute;inset:0;opacity:0}
+#prices .eb{left:44px;top:34px}
+.row{position:absolute;left:44px;right:44px;height:46px;display:flex;align-items:center;font-size:28px;font-weight:500;color:rgba(226,255,250,.75)}
+.row .p{margin-left:auto;font-family:"InterD";font-weight:600;font-size:34px;color:#fff;position:relative;font-variant-numeric:tabular-nums}
+.row .p s{position:absolute;left:-6px;right:-6px;top:50%;height:3px;background:#ff8a7a;transform-origin:left;transform:scaleX(0)}
+#r2{background:linear-gradient(90deg,rgba(45,212,191,.22),rgba(45,212,191,.04));border-radius:14px;margin:0 -16px;padding:0 16px;left:44px;right:44px}
+#r2 .p{color:#5eead4}
+#bestp{margin-left:18px;padding:5px 14px;border-radius:999px;background:#2dd4bf;color:#04201d;font-family:"InterD";font-weight:700;font-size:20px;letter-spacing:.5px;opacity:0}
+/* Collector */
+#coll{left:60px;top:1048px;width:960px;height:240px}
+#coll .eb{left:40px;top:32px}
+#cval{left:38px;top:70px;font-size:80px}
+#cdelta{position:absolute;left:44px;top:166px;padding:6px 16px;border-radius:999px;background:rgba(45,212,191,.18);color:#5eead4;font-family:"InterD";font-weight:700;font-size:26px}
+#chart{position:absolute;left:400px;top:28px;width:520px;height:184px}
+/* Kaeuferschutz */
+#prot{left:56px;top:70px;width:680px;height:228px}
+#prot .eb{left:36px;top:30px}
+#ptitle{position:absolute;left:36px;top:66px;font-family:"InterD";font-weight:700;font-size:40px;letter-spacing:-.6px;white-space:nowrap}
+#track{position:absolute;left:36px;right:36px;top:140px;height:70px}
+#track .base{position:absolute;left:14px;right:14px;top:13px;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+#track .fill{position:absolute;left:14px;right:14px;top:13px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2dd4bf,#a7fff1);transform-origin:left;box-shadow:0 0 12px #2dd4bf}
+.dot{position:absolute;top:0;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#0b2a2b;border:3px solid rgba(255,255,255,.3)}
+.dot.on{background:#2dd4bf;border-color:#c9fff6;box-shadow:0 0 14px #2dd4bf}
+.lbl{position:absolute;top:40px;font-size:24px;font-weight:600;letter-spacing:1px;color:rgba(226,255,250,.65);transform:translateX(-50%);white-space:nowrap}
+#d3ok{position:absolute;top:-6px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:linear-gradient(145deg,#5eead4,#0f766e);display:grid;place-items:center;box-shadow:0 0 24px #2dd4bf;opacity:0}
+#d3ok svg{width:24px;height:24px}
+/* App-Leiste */
+#apps{position:absolute;left:50%;top:92px;display:flex;gap:14px}
+.ap{height:84px;border-radius:42px;padding:0 30px 0 78px;display:flex;align-items:center;font-family:"InterD";font-weight:600;font-size:30px;white-space:nowrap;position:relative}
+.ap .ic{position:absolute;left:12px;top:12px;width:60px;height:60px;border-radius:30px;background:linear-gradient(145deg,#5eead4,#0f766e);display:grid;place-items:center}
+.ap .ic svg{width:32px;height:32px}
+/* Glanz gegen Spoiler */
+#hide{position:absolute;width:300px;height:330px;margin:-165px 0 0 -150px;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,1) 0%,rgba(225,255,250,.97) 30%,rgba(94,234,212,.55) 58%,rgba(45,212,191,0) 75%);mix-blend-mode:screen;opacity:0}
+#claim{position:absolute;left:0;width:1080px;top:1100px;text-align:center;font-family:"InterD";font-weight:600;font-size:44px;letter-spacing:.3px;color:#5eead4;opacity:0}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+svg.st{fill:none;stroke:#04201d;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1350">
+ <div id="cam">
+  <video id="src" class="v clip" src="assets/clips/src45.mp4" muted playsinline data-start="0" data-duration="20.24" data-media-start="0" data-track-index="0"></video>
+  <video id="logo" class="v clip" src="assets/clips/logo45.mp4" muted playsinline data-start="20.24" data-duration="3.80" data-media-start="0" data-track-index="1"></video>
+  <img id="hold" class="v clip" src="assets/logo_hold.png" data-start="24.04" data-duration="1.56" data-track-index="0">
+  <div id="hide" class="clip" style="left:0;top:0" data-start="4.88" data-duration="1.12" data-track-index="2"></div>
+ </div>
+ <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="25.6" data-track-index="20" data-volume="1"></audio>
+ <div id="vig" class="fx clip" data-start="0" data-duration="20.24" data-track-index="3"></div>
+
+ <div id="flash" class="fx clip" data-start="15.6" data-duration="0.4" data-track-index="10"></div>
+ <div id="tealf" class="fx clip" data-start="19.9" data-duration="0.7" data-track-index="11"></div>
+ <div id="claim" class="clip" data-start="23.7" data-duration="1.9" data-track-index="12">Wir lieben Karten.</div>
+ <div id="grain" class="fx clip" data-start="0" data-duration="25.6" data-track-index="13"></div>
+ <div id="fade" class="fx clip" data-start="25.15" data-duration="0.45" data-track-index="14"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+
+const inn=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??26,filter:"blur(14px)",scale:o.s??.97},{opacity:1,y:0,filter:"blur(0px)",scale:1,duration:o.d??.5,ease:"power3.out"},t);
+const out=(s,t)=>tl.to(s,{opacity:0,y:-14,filter:"blur(10px)",duration:.32,ease:"power2.in"},t);
+
+
+// Spoiler-Glanz: Kartenrueckseite im Sog ueberstrahlen
+tl.fromTo("#hide",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.1},4.88);
+gsap.set("#hide",{x:531,y:779});
+[[4.92,531,779],[5.40,531,788],[5.56,535,790],[5.64,531,810],[5.72,540,945],[5.80,540,1089],[5.88,517,1205]].reduce((p,c)=>{tl.to("#hide",{x:c[1],y:c[2],duration:c[0]-p,ease:"none"},p);return c[0];},4.88);
+tl.to("#hide",{opacity:0,duration:.1},5.9);
+
+// Lichtblitz ueber das dunkle Bild beim Sturz ins Zimmer
+tl.fromTo("#flash",{opacity:0},{opacity:.9,duration:.08,ease:"power2.in"},15.62).to("#flash",{opacity:0,duration:.26,ease:"power2.out"},15.74);
+
+// 6 Uebergang: in das Emblem der Karte fliegen -> Drachenatem-Logo
+tl.to("#src",{scale:5.2,transformOrigin:"51.9% 48%",filter:"blur(6px)",duration:.6,ease:"power3.in"},19.66);
+tl.fromTo("#tealf",{opacity:0},{opacity:1,duration:.3,ease:"power2.in"},19.94).to("#tealf",{opacity:0,duration:.3,ease:"power2.out"},20.26);
+tl.fromTo("#logo",{scale:1.18},{scale:1,duration:.7,ease:"power3.out"},20.24);
+// Endkarte
+tl.fromTo("#claim",{opacity:0,y:18,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},23.7);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.45},25.15);
+for(let i=0;i<128;i++) tl.set("#grain",{backgroundPosition:`${(i*137)%540}px ${(i*251)%675}px`},i*.2);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
