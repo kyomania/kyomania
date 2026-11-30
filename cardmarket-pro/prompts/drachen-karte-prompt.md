@@ -35,3 +35,24 @@ The boy is exactly the boy from image 1 in every shot (face, freckles, messy bro
 - Mutter mit Satz: im Video ohne Ton lassen, Satz „Was war das denn für ein Krach?“ danach mit ElevenLabs v4 (Frauenstimme) einsprechen – KI-Lippensynchronität auf Deutsch ist unzuverlässig.
 - Zu viel für einen Clip: in zwei Clips teilen (0–9 s Zimmer bis Eintauchen, 9–28 s Flug bis Mutter), beide mit denselben Referenzbildern.
 - Sicherheit: Rolle als „clean forward shoulder roll“, keine gefährliche Nachahmung (kein Fenster, keine Treppe).
+
+## Fassung 20 s
+```
+20 seconds, 3:4 vertical, 24 fps, photorealistic live-action with cinema-grade visual effects, anamorphic lens look, shallow depth of field, rich colour grade. One continuous story. No added text or letters, no real brands, no known film or game characters. The dragon is an original creature. Audio: room ambience, magical shimmer, wind, wing beats, an uplifting orchestral score that swells in the flight; no dialogue.
+
+The boy is exactly the boy from image 1 in every shot (face, freckles, messy brown hair, pyjamas). The card is exactly the card from image 2. The room is exactly the room from image 3. The mother is exactly the woman from image 4.
+
+0–3 s — Evening in the room, warm desk lamp, fairy lights, blue dusk at the window. The boy sits on the floor by his bed and pulls the dragon card from image 2 out from under the bed. Slow push-in at child height, glowing dust motes in the lamp light.
+
+3–5 s — Extreme close-up: his fingertip touches the painted dragon. The paint ripples like liquid, colours swirl out of the card as glowing particles, reflected in his widening eyes.
+
+5–6 s — The camera dives into the card: the painted brush strokes turn into real clouds and real scales in one seamless push-through, burst of colour and light, motion blur, lens flare.
+
+6–12 s — The flight: the boy rides on the back of the dragon, now a real, huge creature with iridescent turquoise-to-violet scales and feathered wings, soaring through a peaceful, vividly colourful fantasy world of floating islands, waterfalls pouring into the sky, giant glowing flowers and a golden sunrise. He laughs with pure joy, arms spread wide. Sweeping orbit around the dragon, then a fast follow shot over a mirror-like lake, the wingtip leaving a sparkling trail.
+
+12–15 s — The stormy landing: the dragon dives too fast toward a meadow, brakes with hard wing beats, petals explode into the air, it slams its claws into the ground. The boy is catapulted over the dragon's head in slow motion while the world shatters into painted brush strokes and colour particles.
+
+15–17 s — Real time: he lands on his bedroom carpet with a clean forward shoulder roll and ends in a crouch next to his bed. The desk lamp wobbles, a stack of books topples.
+
+17–20 s — The white door swings open, warm hallway light floods in. His mother from image 4 stands in the doorway, one eyebrow raised, puzzled. The boy sits on the floor, breathless, hair wild, the dragon card in his hand, a few colour particles still drifting, then breaks into a huge grin. Hold the last second still on the boy and the card.
+```
