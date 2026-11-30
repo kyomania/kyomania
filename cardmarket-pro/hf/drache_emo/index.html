@@ -93,21 +93,21 @@ svg.st{fill:none;stroke:#04201d;stroke-width:2.6;stroke-linecap:round;stroke-lin
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1350">
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.6" data-width="1080" data-height="1350">
  <div id="cam">
   <video id="src" class="v clip" src="assets/clips/src45.mp4" muted playsinline data-start="0" data-duration="20.24" data-media-start="0" data-track-index="0"></video>
   <video id="logo" class="v clip" src="assets/clips/logo45.mp4" muted playsinline data-start="20.24" data-duration="3.80" data-media-start="0" data-track-index="1"></video>
-  <img id="hold" class="v clip" src="assets/logo_hold.png" data-start="24.04" data-duration="1.56" data-track-index="0">
+  <img id="hold" class="v clip" src="assets/logo_hold.png" data-start="24.04" data-duration="2.56" data-track-index="0">
   <div id="hide" class="clip" style="left:0;top:0" data-start="4.88" data-duration="1.12" data-track-index="2"></div>
  </div>
- <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="25.6" data-track-index="20" data-volume="1"></audio>
+ <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="26.6" data-track-index="20" data-volume="1"></audio>
  <div id="vig" class="fx clip" data-start="0" data-duration="20.24" data-track-index="3"></div>
 
  <div id="flash" class="fx clip" data-start="15.6" data-duration="0.4" data-track-index="10"></div>
  <div id="tealf" class="fx clip" data-start="19.9" data-duration="0.7" data-track-index="11"></div>
- <div id="claim" class="clip" data-start="23.7" data-duration="1.9" data-track-index="12">Wir lieben Karten.</div>
- <div id="grain" class="fx clip" data-start="0" data-duration="25.6" data-track-index="13"></div>
- <div id="fade" class="fx clip" data-start="25.15" data-duration="0.45" data-track-index="14"></div>
+ <div id="claim" class="clip" data-start="24.4" data-duration="2.2" data-track-index="12">Wir lieben Karten.</div>
+ <div id="grain" class="fx clip" data-start="0" data-duration="26.6" data-track-index="13"></div>
+ <div id="fade" class="fx clip" data-start="26.15" data-duration="0.45" data-track-index="14"></div>
 </div>
 <script>
 const tl=gsap.timeline({paused:true});
@@ -130,9 +130,9 @@ tl.to("#src",{scale:5.2,transformOrigin:"51.9% 48%",filter:"blur(6px)",duration:
 tl.fromTo("#tealf",{opacity:0},{opacity:1,duration:.3,ease:"power2.in"},19.94).to("#tealf",{opacity:0,duration:.3,ease:"power2.out"},20.26);
 tl.fromTo("#logo",{scale:1.18},{scale:1,duration:.7,ease:"power3.out"},20.24);
 // Endkarte
-tl.fromTo("#claim",{opacity:0,y:18,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},23.7);
-tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.45},25.15);
-for(let i=0;i<128;i++) tl.set("#grain",{backgroundPosition:`${(i*137)%540}px ${(i*251)%675}px`},i*.2);
+tl.fromTo("#claim",{opacity:0,y:18,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},24.4);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.45},26.15);
+for(let i=0;i<133;i++) tl.set("#grain",{backgroundPosition:`${(i*137)%540}px ${(i*251)%675}px`},i*.2);
 window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
 </script>
 </body>
