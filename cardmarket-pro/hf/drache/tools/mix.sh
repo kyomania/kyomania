@@ -5,7 +5,7 @@ M=../../audio/drachen/score_v1.mp3
 # Bett: Originalton 0-20.24, Drachenatem-Burst aus FEED_12, Schlussakkord aus eigenem Score
 ffmpeg -v error -y -i raw.mp4 -i $F -i $M -filter_complex "
 [0:a]aresample=48000,atrim=0:20.24,asetpts=PTS-STARTPTS,afade=t=out:st=19.9:d=0.34,apad=whole_dur=25.6[o];
-[1:a]aresample=48000,atrim=13.45:14.95,asetpts=PTS-STARTPTS,afade=t=in:d=0.15,afade=t=out:st=1.1:d=0.4,volume=1.2,adelay=20040|20040,apad=whole_dur=25.6[b];
+[1:a]aresample=48000,atrim=13.30:14.00,asetpts=PTS-STARTPTS,afade=t=in:d=0.1,afade=t=out:st=0.45:d=0.25,volume=1.2,adelay=19840|19840,apad=whole_dur=25.6[b];
 [2:a]aresample=48000,atrim=23.8:30,asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st=4.6:d=0.7,volume=0.9,adelay=20240|20240,apad=whole_dur=25.6[m];
 [o][b][m]amix=3:normalize=0,atrim=0:25.6,aformat=channel_layouts=stereo[x]" -map "[x]" -ar 48000 assets/bed.wav
 V=assets/vo
