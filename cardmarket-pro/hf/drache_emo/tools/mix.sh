@@ -3,7 +3,7 @@ cd /home/user/kyomania/cardmarket-pro/hf/drache_emo
 F=../../videos/Final4_5/DE/FEED_12_DE.mp4
 M=../../audio/drachen/score_v1.mp3
 ffmpeg -v error -y -i ../drache/raw.mp4 -i $F -i $M -filter_complex "
-[0:a]aresample=48000,atrim=0:20.24,asetpts=PTS-STARTPTS,afade=t=out:st=19.9:d=0.34,apad=whole_dur=27.2[o];
+[0:a]aresample=48000,atrim=0:20.24,asetpts=PTS-STARTPTS,volume='if(lt(t,3.3),7,if(lt(t,3.85),7-6*(t-3.3)/0.55,1))':eval=frame,afade=t=out:st=19.9:d=0.34,apad=whole_dur=27.2[o];
 [2:a]aresample=48000,atrim=23.8:30,asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st=5.6:d=0.6,volume=0.9,adelay=20240|20240,apad=whole_dur=27.2[m];
 [o][m]amix=2:normalize=0,atrim=0:27.2,aformat=channel_layouts=stereo[x]" -map "[x]" -ar 48000 assets/bed.wav
 V=assets/vo3
