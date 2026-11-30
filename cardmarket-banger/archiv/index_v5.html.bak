@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*
+        cardmarket.pro — "Die Karte" v5
+        One card is the protagonist. Every scene grows out of the one before:
+        card back fills the frame → mint field folds into a rule line → the rule opens into paper →
+        the search box collapses into an iris → the chart's last point opens the next field →
+        three cards merge, become the icon, and the icon lands as the C of the wordmark.
+        Grid: 4:5, 72 px margins. Motion: expo.out in, expo.in out, expo.inOut for transitions.
+        128 BPM, beat 0.469 s. Film grain + vignette for depth, blur on fast moves.
+      */
+      :root {
+        --ink: #07090b;
+        --paper: #f1f4f3;
+        --mint: #5ee0d2;
+        --deep: #0e3d39;
+        --brand: #5ee0d2;
+        --fg: #ffffff;
+        --m: 72px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--ink); font-family: Inter, sans-serif; color: var(--paper); }
+      .mono { font-family: "JetBrains Mono", monospace; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+
+      #field { position: absolute; inset: 0; z-index: 0; background: var(--ink); }
+      .ghost { position: absolute; left: -40px; z-index: 1; font-weight: 900; font-size: 420px; letter-spacing: -0.06em; line-height: .8; white-space: nowrap; }
+      #glow { position: absolute; left: 540px; top: 620px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; z-index: 1;
+        background: radial-gradient(circle, rgba(94,224,210,.22) 0%, rgba(94,224,210,.06) 38%, rgba(94,224,210,0) 62%); }
+
+      /* transition layers */
+      .wipe { position: absolute; inset: 0; z-index: 3; }
+      .iris { position: absolute; z-index: 3; border-radius: 50%; }
+
+      #stage3d { position: absolute; left: 540px; top: 675px; width: 0; height: 0; perspective: 1600px; z-index: 6; }
+      #card { position: absolute; left: -180px; top: -252px; width: 360px; height: 504px; transform-style: preserve-3d; }
+      .face { position: absolute; inset: 0; border-radius: 30px; backface-visibility: hidden; overflow: hidden; }
+      #front { background: linear-gradient(155deg, #12302d 0%, #07090b 70%); border: 4px solid var(--mint);
+        box-shadow: 0 50px 90px rgba(0,0,0,.55), 0 0 70px rgba(94,224,210,.22); }
+      #front .grid { position: absolute; inset: 22px; border-radius: 16px; border: 1px solid rgba(94,224,210,.35);
+        background-image: linear-gradient(rgba(94,224,210,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(94,224,210,.12) 1px, transparent 1px);
+        background-size: 28px 28px; }
+      #front img { position: absolute; left: 90px; top: 150px; width: 180px; }
+      #front .lbl { position: absolute; left: 40px; bottom: 34px; font-size: 16px; color: var(--mint); }
+      #front .no { position: absolute; right: 40px; top: 36px; font-size: 16px; color: var(--mint); }
+      #back { transform: rotateY(180deg); background: var(--mint); }
+      #sheen { position: absolute; inset: -60%; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); }
+
+      .line { position: absolute; left: var(--m); right: var(--m); overflow: hidden; z-index: 5; padding-bottom: 72px; }
+      .line .ch { display: inline-block; will-change: transform; }
+      .display { font-weight: 900; letter-spacing: -0.055em; line-height: .86; white-space: nowrap; }
+
+      #odo { position: absolute; left: var(--m); top: 470px; z-index: 5; display: flex; font-weight: 900; font-size: 168px; line-height: 1; letter-spacing: -0.04em; color: var(--paper); }
+      #odo .col { height: 1em; overflow: hidden; }
+      #odo .reel { display: flex; flex-direction: column; }
+      #odo .sep { width: .3em; text-align: center; color: var(--mint); }
+      #rule { position: absolute; left: var(--m); top: 668px; width: 936px; height: 3px; background: var(--mint); transform-origin: 0 50%; z-index: 5; }
+      #rule-tick { position: absolute; left: var(--m); top: 656px; width: 3px; height: 27px; background: var(--mint); z-index: 5; }
+
+      #search { position: absolute; left: var(--m); right: var(--m); top: 560px; height: 150px; border-radius: 26px; background: #ffffff; z-index: 5;
+        box-shadow: 0 40px 90px rgba(7,9,11,.18), 0 0 0 3px rgba(7,9,11,.06); display: flex; align-items: center; padding: 0 44px; gap: 28px; }
+      #search svg { flex: none; }
+      #q { font-weight: 600; font-size: 50px; color: var(--ink); white-space: nowrap; letter-spacing: -0.02em; }
+      #caret { width: 4px; height: 58px; background: var(--deep); }
+      #chips { position: absolute; left: var(--m); top: 750px; display: flex; gap: 16px; z-index: 5; }
+      .chip { font-weight: 700; font-size: 30px; padding: 16px 26px; border-radius: 40px; background: var(--ink); color: var(--paper); box-shadow: 0 14px 30px rgba(7,9,11,.15); }
+      .chip.m { background: var(--mint); color: var(--ink); }
+
+      #chart { position: absolute; left: 0; top: 0; z-index: 2; }
+
+      .mini { position: absolute; top: 675px; width: 0; height: 0; perspective: 1400px; z-index: 6; }
+      .mini .c { position: absolute; left: -140px; top: -196px; width: 280px; height: 392px; transform-style: preserve-3d; }
+      .mini .f { position: absolute; inset: 0; border-radius: 24px; backface-visibility: hidden; display: flex; align-items: flex-end; padding: 26px; }
+      .mini .f.a { background: linear-gradient(155deg, #12302d, #07090b 70%); border: 3px solid var(--mint); box-shadow: 0 40px 70px rgba(0,0,0,.45); }
+      .mini .f.b { transform: rotateY(180deg); background: var(--mint); color: var(--ink); font-weight: 900; font-size: 58px; letter-spacing: -0.05em; box-shadow: 0 40px 70px rgba(0,0,0,.45); }
+
+      #endcard { position: absolute; inset: 0; z-index: 7; }
+      #logo-icon { position: absolute; left: 430px; top: 420px; width: 220px; }
+      #wordmark { position: absolute; left: 160px; top: 600px; width: 760px; }
+      #wm-sheen { position: absolute; left: 160px; top: 600px; width: 760px; height: 104px; overflow: hidden;
+        -webkit-mask-image: url(assets/wordmark.png); mask-image: url(assets/wordmark.png); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+      #wm-sheen .bar { position: absolute; top: 0; bottom: 0; left: 0; width: 220px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.9) 50%, rgba(255,255,255,0)); }
+      #claim { position: absolute; left: var(--m); right: var(--m); top: 760px; text-align: center; font-weight: 600; font-size: 40px; color: var(--paper); }
+      #claim span { display: inline-block; }
+      #end-rule { position: absolute; left: 480px; top: 850px; width: 120px; height: 3px; background: var(--mint); }
+      #end-foot { position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; font-size: 20px; color: rgba(241,244,243,.55); }
+
+      .hud { position: absolute; z-index: 9; font-size: 18px; color: var(--paper); }
+      #hud-tl { left: var(--m); top: 60px; }
+      #hud-tr { right: var(--m); top: 60px; font-variant-numeric: tabular-nums; }
+      #hud-bl { left: var(--m); bottom: 64px; }
+      #hud-br { right: var(--m); bottom: 64px; font-variant-numeric: tabular-nums; }
+      #hud-bar { left: var(--m); right: var(--m); bottom: 44px; height: 2px; background: currentColor; transform-origin: 0 50%; opacity: .5; }
+
+      #grain { position: absolute; left: -128px; top: -128px; width: 1336px; height: 1606px; z-index: 8; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+      #vignette { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse 78% 70% at 50% 47%, rgba(0,0,0,0) 58%, rgba(0,0,0,.34) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 10; background: #ffffff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.4" data-width="1080" data-height="1350">
+      <!-- sound -->
+      <audio id="music" class="clip" src="assets/music_16.mp3" data-start="0" data-duration="16.4" data-track-index="40" data-volume="0.85"></audio>
+      <audio id="sx-w0" class="clip" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="1.54" data-track-index="41" data-volume="0.45"></audio>
+      <audio id="sx-f0" class="clip" src="assets/sfx/flip.mp3" data-start="1.42" data-duration="0.62" data-track-index="42" data-volume="0.8"></audio>
+      <audio id="sx-w1" class="clip" src="assets/sfx/whoosh.mp3" data-start="1.55" data-duration="1.54" data-track-index="43" data-volume="0.6"></audio>
+      <audio id="sx-i0" class="clip" src="assets/sfx/impact.mp3" data-start="1.95" data-duration="2.03" data-track-index="44" data-volume="0.75"></audio>
+      <audio id="sx-w2" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.96" data-duration="1.54" data-track-index="45" data-volume="0.45"></audio>
+      <audio id="sx-c0" class="clip" src="assets/sfx/counter.mp3" data-start="4.35" data-duration="1.54" data-track-index="46" data-volume="0.45"></audio>
+      <audio id="sx-w3" class="clip" src="assets/sfx/whoosh.mp3" data-start="6.2" data-duration="1.54" data-track-index="47" data-volume="0.45"></audio>
+      <audio id="sx-t0" class="clip" src="assets/sfx/typing.mp3" data-start="7.25" data-duration="1.01" data-track-index="48" data-volume="0.7"></audio>
+      <audio id="sx-p0" class="clip" src="assets/sfx/pop.mp3" data-start="8.25" data-duration="0.52" data-track-index="49" data-volume="0.55"></audio>
+      <audio id="sx-p1" class="clip" src="assets/sfx/pop.mp3" data-start="8.34" data-duration="0.52" data-track-index="50" data-volume="0.5"></audio>
+      <audio id="sx-p2" class="clip" src="assets/sfx/pop.mp3" data-start="8.43" data-duration="0.52" data-track-index="51" data-volume="0.45"></audio>
+      <audio id="sx-w4" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.04" data-duration="1.54" data-track-index="52" data-volume="0.55"></audio>
+      <audio id="sx-i1" class="clip" src="assets/sfx/impact.mp3" data-start="9.38" data-duration="2.03" data-track-index="53" data-volume="0.5"></audio>
+      <audio id="sx-w5" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.9" data-duration="1.54" data-track-index="54" data-volume="0.45"></audio>
+      <audio id="sx-f1" class="clip" src="assets/sfx/flip.mp3" data-start="11.43" data-duration="0.62" data-track-index="55" data-volume="0.65"></audio>
+      <audio id="sx-f2" class="clip" src="assets/sfx/flip.mp3" data-start="11.66" data-duration="0.62" data-track-index="56" data-volume="0.65"></audio>
+      <audio id="sx-f3" class="clip" src="assets/sfx/flip.mp3" data-start="11.9" data-duration="0.62" data-track-index="57" data-volume="0.65"></audio>
+      <audio id="sx-w6" class="clip" src="assets/sfx/whoosh.mp3" data-start="12.3" data-duration="1.54" data-track-index="58" data-volume="0.5"></audio>
+      <audio id="sx-i2" class="clip" src="assets/sfx/impact.mp3" data-start="12.66" data-duration="2.03" data-track-index="59" data-volume="0.85"></audio>
+      <audio id="sx-w7" class="clip" src="assets/sfx/whoosh.mp3" data-start="13.06" data-duration="1.54" data-track-index="60" data-volume="0.5"></audio>
+      <audio id="sx-p3" class="clip" src="assets/sfx/pop.mp3" data-start="13.5" data-duration="0.52" data-track-index="61" data-volume="0.7"></audio>
+      <audio id="sx-s0" class="clip" src="assets/sfx/shimmer.mp3" data-start="14.2" data-duration="2.2" data-track-index="62" data-volume="0.5"></audio>
+
+      <!-- ground -->
+      <div id="field" class="clip" data-start="0" data-duration="16.4" data-track-index="0"></div>
+      <div id="glow" class="clip" data-start="0" data-duration="16.4" data-track-index="1" aria-hidden="true"></div>
+      <div id="g1" class="ghost clip" data-start="0" data-duration="1.95" data-track-index="1" style="top:360px;color:rgba(94,224,210,.06)" aria-hidden="true">Sammeln</div>
+      <div id="g2" class="ghost clip" data-start="4.0" data-duration="2.5" data-track-index="1" style="top:960px;color:rgba(94,224,210,.05)" aria-hidden="true">Katalog</div>
+      <div id="g3" class="ghost clip" data-start="6.2" data-duration="3.0" data-track-index="1" style="top:960px;color:rgba(7,9,11,.045)" aria-hidden="true">Suchen</div>
+      <div id="g5" class="ghost clip" data-start="10.95" data-duration="1.6" data-track-index="1" style="top:1000px;color:rgba(94,224,210,.07)" aria-hidden="true">Collect</div>
+
+      <!-- transitions -->
+      <div id="wipeA" class="wipe clip" data-start="3.86" data-duration="0.62" data-track-index="30" style="background:#5ee0d2"></div>
+      <div id="wipeB" class="wipe clip" data-start="6.2" data-duration="0.44" data-track-index="31" style="background:#f1f4f3"></div>
+      <div id="iris1" class="iris clip" data-start="9.0" data-duration="0.48" data-track-index="32" style="left:-410px;top:-315px;width:1900px;height:1900px;background:#07090b;border:10px solid #5ee0d2"></div>
+      <div id="iris2" class="iris clip" data-start="10.9" data-duration="0.44" data-track-index="33" style="left:-292px;top:-576px;width:2600px;height:2600px;background:#0e3d39"></div>
+      <div id="iris3" class="iris clip" data-start="12.4" data-duration="0.44" data-track-index="34" style="left:-360px;top:-225px;width:1800px;height:1800px;background:#07090b"></div>
+
+      <!-- 0 the card -->
+      <div id="stage3d" class="clip" data-start="0" data-duration="2.2" data-track-index="2">
+        <div id="card">
+          <div class="face" id="front"><div class="grid"></div><img src="assets/icon.png" alt="" /><span class="mono lbl">TCG · Sports</span><span class="mono no">Nº 001</span><div id="sheen"></div></div>
+          <div class="face" id="back"></div>
+        </div>
+      </div>
+
+      <!-- 1 message -->
+      <div id="l1" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="3" style="top:330px"><span class="split" style="font-weight:600;font-size:76px;letter-spacing:-0.03em;color:#07090b">Deine nächste</span></div>
+      <div id="l2" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="4" style="top:430px"><span class="split display" style="font-size:212px;color:#07090b">Lieblings</span></div>
+      <div id="l3" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="5" style="top:620px"><span class="split display" style="font-size:212px;color:#07090b">karte</span></div>
+      <div id="l4" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="6" style="top:812px"><span class="split display" style="font-size:212px;color:#0e3d39">wartet.</span></div>
+
+      <!-- 2 catalogue -->
+      <div id="d-kick" class="mono clip" data-start="4.3" data-duration="2.2" data-track-index="7" style="position:absolute;left:72px;top:400px;font-size:22px;color:#5ee0d2;z-index:5">● Katalog · live</div>
+      <div id="odo" class="clip" data-start="4.3" data-duration="2.2" data-track-index="8"></div>
+      <div id="rule" class="clip" data-start="4.42" data-duration="1.84" data-track-index="9"></div>
+      <div id="rule-tick" class="clip" data-start="4.42" data-duration="1.84" data-track-index="9"></div>
+      <div id="d-lbl" class="line clip" data-start="4.3" data-duration="2.2" data-track-index="10" style="top:700px"><span class="split" style="font-weight:700;font-size:54px;letter-spacing:-0.02em;color:#f1f4f3">Karten im Katalog.</span></div>
+      <div id="d-sub" class="mono clip" data-start="4.3" data-duration="2.2" data-track-index="11" style="position:absolute;left:72px;top:790px;font-size:22px;color:rgba(241,244,243,.6);z-index:5">27 Spiele &amp; Sportarten · 7 Sprachen</div>
+
+      <!-- 3 search -->
+      <div id="s-kick" class="mono clip" data-start="6.56" data-duration="2.82" data-track-index="12" style="position:absolute;left:72px;top:490px;font-size:22px;color:#0e3d39;z-index:5">Such per Foto, Name oder Set</div>
+      <div id="search" class="clip" data-start="6.5" data-duration="2.88" data-track-index="13">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#07090b" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><path d="M16 16l5 5"></path></svg>
+        <span id="q"></span><span id="caret"></span>
+      </div>
+      <div id="chips" class="clip" data-start="6.56" data-duration="2.82" data-track-index="14">
+        <span class="chip m">PSA 10</span><span class="chip">Graded</span><span class="chip">Versiegelt</span>
+      </div>
+
+      <!-- 4 zero commission -->
+      <svg id="chart" class="clip" data-start="9.38" data-duration="1.95" data-track-index="15" width="1080" height="1350" viewBox="0 0 1080 1350">
+        <path id="cpath" d="" fill="none" stroke="#5ee0d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".55"></path>
+        <circle id="cring" r="11" fill="none" stroke="#5ee0d2" stroke-width="3" cx="0" cy="0"></circle>
+        <circle id="cdot" r="11" fill="#5ee0d2" cx="0" cy="0"></circle>
+      </svg>
+      <div id="z1" class="line clip" data-start="9.38" data-duration="1.9" data-track-index="16" style="top:390px"><span class="split display" style="font-size:420px;color:#f1f4f3">0<span class="ch" style="color:#5ee0d2"> %</span></span></div>
+      <div id="z2" class="line clip" data-start="9.38" data-duration="1.9" data-track-index="17" style="top:790px"><span class="split" style="font-weight:700;font-size:64px;letter-spacing:-0.025em;color:#f1f4f3">Verkaufsprovision.</span></div>
+
+      <!-- 5 trade · track · collect -->
+      <div id="m1" class="mini clip" data-start="11.2" data-duration="1.5" data-track-index="18" style="left:228px"><div class="c"><div class="f a"></div><div class="f b">Trade.</div></div></div>
+      <div id="m2" class="mini clip" data-start="11.2" data-duration="1.5" data-track-index="18" style="left:540px"><div class="c"><div class="f a"></div><div class="f b">Track.</div></div></div>
+      <div id="m3" class="mini clip" data-start="11.2" data-duration="1.5" data-track-index="18" style="left:852px"><div class="c"><div class="f a"></div><div class="f b">Collect.</div></div></div>
+
+      <!-- 6 logo -->
+      <div id="endcard" class="clip" data-start="12.52" data-duration="3.88" data-track-index="19">
+        <img id="logo-icon" src="assets/icon.png" alt="" />
+        <img id="wordmark" src="assets/wordmark.png" alt="cardmarket.pro" />
+        <div id="wm-sheen"><div class="bar"></div></div>
+        <div id="claim"><span>Deine</span> <span>nächste</span> <span>Lieblingskarte</span> <span>wartet.</span></div>
+        <div id="end-rule"></div>
+        <div id="end-foot" class="mono">TCG · Sports · Sealed</div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud-tl" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="23" aria-hidden="true">cardmarket.pro</div>
+      <div id="hud-tr" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="24" aria-hidden="true">00 — 05</div>
+      <div id="hud-bl" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="25" aria-hidden="true">TCG &amp; Sports Cards</div>
+      <div id="hud-br" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="26" aria-hidden="true">00:00:00</div>
+      <div id="hud-bar" class="hud clip" data-start="0" data-duration="12.66" data-track-index="27" aria-hidden="true"></div>
+
+      <div id="grain" class="clip" data-start="0" data-duration="16.4" data-track-index="28" aria-hidden="true"></div>
+      <div id="vignette" class="clip" data-start="0" data-duration="16.4" data-track-index="29" aria-hidden="true"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="16.4" data-track-index="35"></div>
+    </div>
+    <script>
+      (function () {
+        document.querySelectorAll(".split").forEach((el) => {
+          const walk = (node) => {
+            [...node.childNodes].forEach((n) => {
+              if (n.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                [...n.textContent].forEach((c) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? "\u00a0" : c; frag.appendChild(s); });
+                n.replaceWith(frag);
+              } else if (n.nodeType === 1 && !n.classList.contains("ch")) walk(n);
+            });
+          };
+          walk(el);
+        });
+        const odo = document.getElementById("odo");
+        "3606497".split("").forEach((d, i) => {
+          if (i === 1 || i === 4) { const s = document.createElement("div"); s.className = "sep"; s.textContent = "."; odo.appendChild(s); }
+          const col = document.createElement("div"); col.className = "col";
+          const reel = document.createElement("div"); reel.className = "reel"; reel.dataset.d = d;
+          for (let k = 0; k <= 19; k++) { const n = document.createElement("div"); n.textContent = k % 10; reel.appendChild(n); }
+          col.appendChild(reel); odo.appendChild(col);
+        });
+        const pts = []; for (let i = 0; i <= 24; i++) { const x = 72 + i * 39; const y = 1180 - i * 14 - Math.sin(i * 1.3) * 36 - (i > 16 ? (i - 16) * 16 : 0); pts.push([x, y]); }
+        document.getElementById("cpath").setAttribute("d", "M" + pts.map((p) => p.join(" ")).join(" L"));
+        window.__pts = pts;
+      })();
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const B = 0.469, END = 16.4;
+      const IN = "expo.out", OUT = "expo.in", TR = "expo.inOut";
+      const flash = (t, k) => tl.fromTo("#flash", { opacity: k }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+      const field = (t, c) => tl.set("#field", { backgroundColor: c }, t);
+      const hud = (t, c, n, label) => {
+        tl.set(".hud", { color: c }, t);
+        if (n) tl.set("#hud-tr", { textContent: n + " — 05" }, t);
+        if (label) tl.set("#hud-bl", { textContent: label }, t);
+      };
+      const rise = (sel, t, st) => tl.fromTo(sel + " .ch", { yPercent: 110, rotation: 6 }, { yPercent: 0, rotation: 0, duration: 0.62, ease: IN, stagger: st || 0.022 }, t);
+      const sink = (sel, t) => tl.to(sel + " .ch", { yPercent: -110, duration: 0.32, ease: OUT, stagger: 0.008 }, t);
+
+      // atmosphere: film grain jumps 12x per second (deterministic), HUD timecode + progress
+      for (let i = 0, t = 0; t < END; i++, t = i / 12) tl.set("#grain", { x: ((i * 73) % 128) - 64, y: ((i * 151) % 128) - 64 }, t);
+      const tc = { v: 0 }, tcEl = document.getElementById("hud-br");
+      const pad = (n) => String(n).padStart(2, "0");
+      tl.to(tc, { v: 12.66, duration: 12.66, ease: "none", onUpdate: () => {
+        const s = Math.floor(tc.v), f = Math.floor((tc.v - s) * 30);
+        tcEl.textContent = "00:" + pad(s) + ":" + pad(f);
+      } }, 0);
+      tl.fromTo("#hud-bar", { scaleX: 0 }, { scaleX: 1, duration: 12.66, ease: "none" }, 0);
+      tl.fromTo("#glow", { scale: 0.7, opacity: 0.8 }, { scale: 1.05, opacity: 1, duration: 1.95, ease: "sine.out" }, 0);
+
+      // 0 Open: the card spins in from depth, motion-blurred, then its mint back fills the frame
+      tl.fromTo("#g1", { x: 60 }, { x: -260, duration: 1.95, ease: "none" }, 0);
+      tl.fromTo("#card", { z: -2600, rotationY: 540, rotationX: 18, rotationZ: -14 },
+        { z: 0, rotationY: 0, rotationX: 0, rotationZ: -6, duration: 1.0, ease: IN }, 0);
+      tl.fromTo("#stage3d", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.8, ease: IN }, 0);
+      tl.fromTo("#sheen", { xPercent: -60 }, { xPercent: 60, duration: 0.9, ease: "power2.inOut" }, 0.55);
+      tl.to("#card", { rotationZ: 0, rotationY: -12, duration: 0.45, ease: "sine.inOut" }, 1.0);
+      flash(0.94, 0.22);
+      tl.to("#card", { rotationY: 180, duration: 0.36, ease: "power3.inOut" }, 1.45);
+      tl.to("#card", { scale: 4.4, duration: 0.42, ease: "expo.in" }, 1.6);
+      tl.to("#stage3d", { filter: "blur(6px)", duration: 0.42, ease: "expo.in" }, 1.6);
+      tl.set("#glow", { opacity: 0 }, 1.95);
+      field(1.95, "#5ee0d2"); hud(1.95, "#07090b", "01", "Die Karte");
+
+      // 1 Message: masked letters rise on the beat
+      rise("#l1", 2.0); rise("#l2", 2.0 + B * 0.5); rise("#l3", 2.0 + B); rise("#l4", 2.0 + B * 1.5);
+      tl.fromTo("#l2 .split", { x: 0 }, { x: -24, duration: 2.2, ease: "none" }, 2.0);
+      tl.fromTo("#l4 .split", { x: 0 }, { x: 24, duration: 2.2, ease: "none" }, 2.0);
+      ["#l1", "#l2", "#l3", "#l4"].forEach((s, i) => sink(s, 3.86 + i * 0.03));
+
+      // 1→2: the mint field folds into the rule line
+      field(3.86, "#07090b");
+      tl.fromTo("#wipeA", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(668px 72px 679px 72px)", duration: 0.5, ease: TR }, 3.98);
+      hud(4.2, "#f1f4f3", "02", "Katalog");
+
+      // 2 Data: odometer above the rule
+      tl.fromTo("#g2", { x: 80 }, { x: -200, duration: 2.5, ease: "none" }, 4.0);
+      tl.fromTo("#rule-tick", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: IN }, 4.45);
+      tl.fromTo("#d-kick", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: IN }, 4.4);
+      document.querySelectorAll("#odo .reel").forEach((r, i) => {
+        const d = +r.dataset.d;
+        tl.fromTo(r, { yPercent: 0 }, { yPercent: -((10 + d) / 20) * 100, duration: 1.1 + i * 0.09, ease: "expo.out" }, 4.35);
+      });
+      tl.fromTo("#odo", { opacity: 0, filter: "blur(14px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.5, ease: IN }, 4.35);
+      rise("#d-lbl", 4.7);
+      tl.fromTo("#d-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: IN }, 5.0);
+      sink("#d-lbl", 6.12);
+      tl.to("#odo, #d-kick, #d-sub", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.3, ease: OUT }, 6.1);
+      tl.to("#rule-tick", { opacity: 0, duration: 0.1 }, 6.15);
+
+      // 2→3: the rule opens into the paper field
+      tl.fromTo("#wipeB", { clipPath: "inset(668px 72px 679px 72px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.4, ease: TR }, 6.2);
+      field(6.6, "#f1f4f3");
+      hud(6.45, "#07090b", "03", "Suche");
+      tl.set("#vignette", { opacity: 0.45 }, 6.45);
+
+      // 3 Search: real placeholder, typed query, result chips
+      tl.fromTo("#g3", { x: 80 }, { x: -200, duration: 3.0, ease: "none" }, 6.2);
+      tl.fromTo("#s-kick", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: IN }, 6.62);
+      tl.fromTo("#search", { y: 70, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: IN }, 6.5);
+      const qEl = document.getElementById("q");
+      const PH = "Karte, Spieler oder Produkt …", QRY = "Rookie Card PSA 10";
+      tl.set(qEl, { textContent: PH, color: "rgba(7,9,11,.35)" }, 6.5);
+      const typ = { n: 0 };
+      tl.set(qEl, { color: "#07090b", textContent: "" }, 7.25);
+      tl.to(typ, { n: QRY.length, duration: 0.9, ease: "none", onUpdate: () => { qEl.textContent = QRY.slice(0, Math.round(typ.n)); } }, 7.25);
+      tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.2, repeat: 5, yoyo: true, ease: "steps(1)" }, 6.6);
+      tl.fromTo("#chips .chip", { y: 40, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.09 }, 8.25);
+
+      // 3→4: the search box collapses into a point, an ink iris with a mint rim opens from it
+      tl.to("#chips .chip, #s-kick", { y: -30, opacity: 0, duration: 0.25, ease: OUT, stagger: 0.03 }, 8.95);
+      tl.to("#search", { scaleX: 0.16, scaleY: 0.9, borderRadius: 150, backgroundColor: "#5ee0d2", duration: 0.3, ease: OUT }, 9.0);
+      tl.to("#search svg, #q, #caret", { opacity: 0, duration: 0.12 }, 9.0);
+      tl.to("#search", { scale: 0, duration: 0.14, ease: OUT }, 9.3);
+      tl.fromTo("#iris1", { scale: 0 }, { scale: 1, duration: 0.42, ease: "power3.in" }, 9.04);
+      hud(9.4, "#f1f4f3", "04", "Provision");
+      tl.set("#vignette", { opacity: 1 }, 9.44);
+      field(9.44, "#07090b");
+
+      // 4 Zero commission over a drawn price index
+      flash(9.38, 0.22);
+      rise("#z1", 9.4, 0.05);
+      rise("#z2", 9.75);
+      const pathEl = document.getElementById("cpath"); const L = 1400;
+      pathEl.style.strokeDasharray = L;
+      tl.fromTo(pathEl, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.3, ease: "power2.out" }, 9.45);
+      const P = window.__pts, last = P[P.length - 1];
+      tl.fromTo("#cdot", { attr: { cx: P[0][0], cy: P[0][1] }, scale: 0, transformOrigin: "50% 50%" }, { attr: { cx: last[0], cy: last[1] }, scale: 1, duration: 1.3, ease: "power2.out" }, 9.45);
+      tl.set("#cring", { attr: { cx: last[0], cy: last[1] }, opacity: 0, transformOrigin: "50% 50%" }, 9.38);
+      tl.fromTo("#cring", { scale: 1, opacity: 1 }, { scale: 4.5, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 10.5);
+      sink("#z1", 10.88); sink("#z2", 10.88);
+
+      // 4→5: the chart's last point opens the deep field
+      tl.fromTo("#iris2", { scale: 0 }, { scale: 1, duration: 0.4, ease: "power3.in" }, 10.92);
+      field(11.32, "#0e3d39"); hud(11.25, "#f1f4f3", "05", "Trade · Track · Collect");
+
+      // 5 Three cards flip one per beat, then merge into one
+      tl.fromTo("#g5", { x: 80 }, { x: -140, duration: 1.6, ease: "none" }, 10.95);
+      ["#m1", "#m2", "#m3"].forEach((id, i) => {
+        tl.fromTo(id + " .c", { y: 520, rotationZ: (i - 1) * 10, opacity: 0 },
+          { y: 0, rotationZ: 0, opacity: 1, duration: 0.5, ease: IN }, 11.22 + i * 0.06);
+        tl.fromTo(id, { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.45, ease: IN }, 11.22 + i * 0.06);
+        tl.to(id + " .c", { rotationY: 180, duration: 0.34, ease: "power3.inOut" }, 11.45 + i * B * 0.5);
+      });
+      tl.to("#m1 .c", { x: 312, rotationZ: -8, duration: 0.3, ease: OUT }, 12.3);
+      tl.to("#m3 .c", { x: -312, rotationZ: -8, duration: 0.3, ease: OUT }, 12.3);
+      tl.to("#m2 .c", { rotationZ: -8, scale: 0.8, duration: 0.3, ease: OUT }, 12.3);
+
+      // 5→6: an ink iris opens behind the merged card; the card turns into the icon in place
+      tl.fromTo("#iris3", { scale: 0 }, { scale: 1, duration: 0.4, ease: "power3.in" }, 12.42);
+      field(12.82, "#07090b");
+      tl.to(".mini .c", { scale: 0.7, duration: 0.18, ease: "power2.in" }, 12.56);
+      tl.to(".mini", { opacity: 0, duration: 0.18, ease: "power2.in" }, 12.56);
+      tl.fromTo("#logo-icon", { y: 124, scale: 1.25, rotation: -8, opacity: 0, filter: "blur(6px)" },
+        { y: 124, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: IN }, 12.56);
+      flash(12.66, 0.3);
+      tl.set("#glow", { opacity: 1, scale: 0.6 }, 12.66);
+      tl.to("#glow", { scale: 1, duration: 3.7, ease: "sine.out" }, 12.66);
+
+      // 6 The icon lands as the C of the wordmark
+      tl.to("#logo-icon", { x: -338, y: 101, scale: 0.39, duration: 0.5, ease: TR }, 13.06);
+      tl.fromTo("#wordmark", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: IN }, 13.42);
+      tl.to("#logo-icon", { opacity: 0, duration: 0.12 }, 13.54);
+      flash(13.52, 0.16);
+      tl.fromTo("#claim span", { opacity: 0, scale: 1.08, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.06 }, 13.62);
+      tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: IN }, 14.0);
+      tl.fromTo("#end-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: IN }, 14.15);
+      tl.fromTo("#wm-sheen .bar", { x: -260 }, { x: 800, duration: 0.9, ease: "power2.inOut" }, 14.25);
+      // slow push-in while the brand holds to the last frame
+      tl.fromTo("#endcard", { scale: 1 }, { scale: 1.04, duration: 2.9, ease: "sine.inOut", transformOrigin: "50% 50%" }, 13.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
