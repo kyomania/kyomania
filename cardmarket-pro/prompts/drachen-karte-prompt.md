@@ -78,3 +78,35 @@ References: the boy is exactly the real boy from image 1 in every shot (shoulder
 
 17–20 s — The white door swings open, warm hallway light floods in. The mother from image 4 stands in the doorway, one hand on the handle, one eyebrow raised, puzzled. The boy sits on the rug, breathless, a few glowing colour particles still drifting around him, grins, and turns the card over: close-up of the card back from image 3 in his hands. Hold the last second still on the card back, no camera movement, emblem clearly visible in the centre of the frame.
 ```
+
+## Analyse Clip hf_20261130_114550 (20,24 s)
+- 0–3 s Zimmer, Karte unter dem Bett: gut.
+- 3–5 s Berühren: Kamera schaut dem Jungen ins Gesicht, Karte zwischen Kamera und Gesicht, Finger kommt von vorne → wirkt falsch. Soll: Ich-Perspektive.
+- 5–7 s Eintauchen: Zoom in die Karte, Wolken, Lichtblitz – man sieht nicht, dass ER hineingezogen wird.
+- 7–9,5 s Flug: Drache gleitet fast nur, Flügel kaum Schläge, wenig Tempo.
+- 9,5–11,5 s See: nur ein Lichtstreif auf dem Wasser, keine Kralle, kein Spritzwasser.
+- 11,5–14,5 s Landung: Junge schwebt lange in Zeitlupe über der Wiese, Farbwirbel als Übergang.
+- 14,5–16,5 s Zimmer: Rolle wirkt wie Umkippen mit Beinen in der Luft.
+- 16,5–19 s Mutter: gut. Zimmer passt nicht ganz zu Szene 1 (Fenster/Bett anders) → Zimmer-Referenzbild empfohlen.
+- 19–20 s Rückseite: Logo als weißes C → wird nachträglich ersetzt.
+
+## Video-Prompt Fassung 2 (20 s, 3:4) – Referenzen: 1 Junge · 2 Karte vorne · 3 Karte hinten · 4 Mutter · 5 Drache · 6 Junge auf Drache · (7 Zimmer, falls vorhanden)
+```
+Film from a live-action family fantasy feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with anamorphic lenses, shallow depth of field, natural motion blur, subtle film grain, true-to-life skin and materials, cinema-grade visual effects. Everything plays in real time, no slow motion anywhere. No added text or letters, no real brands, no known film or game characters. Audio: room ambience, a magical shimmer, a deep whoosh, thunderous wing beats, rushing wind, a big water splash, a soft thud on the rug, an uplifting orchestral score that swells during the flight; no dialogue.
+
+References: the boy is exactly the real boy from image 1 in every shot (shoulder-length shaggy chestnut-brown hair, freckles, open brown suede jacket with rolled-up sleeves, sand-beige t-shirt, brown cargo trousers with rolled cuffs, brown boots). The card front is exactly image 2, the card back is exactly image 3; until the final shot only the card front is visible. The mother is exactly the woman from image 4. The real dragon is exactly the creature from image 5. The riding shot follows image 6. The bedroom stays the same room in every bedroom shot.
+
+0–3 s — Evening in a cosy, lived-in child's bedroom: warm desk lamp, warm fairy lights over the bed, cold blue dusk at the window, a bookshelf, a rumpled duvet, a closed white door on the right. The boy sits cross-legged on the rug next to his bed, notices a faint shimmer under the bed and pulls out the card from image 2. Slow push-in at child eye height, glowing dust motes in the lamp light.
+
+3–5 s — Point-of-view shot through the boy's own eyes: we look down at his two hands holding the card in front of his chest, the card front facing us, the rug blurred below. His own index finger enters from the bottom of the frame and touches the painted dragon. The paint ripples like liquid, iridescent turquoise and violet colours lift off the card and swirl up toward the lens as glowing particles.
+
+5–7 s — Cut back to the camera angle of the first shot: the boy on the rug holding the card. The card flares with light and a swirling vortex of colour pulls him in: his hair and jacket are sucked toward the card, his body stretches and is drawn into the glowing card in one fast whoosh, the card drops onto the empty rug. Then the camera rushes into the card itself, the painted brush strokes tear open into real sky and real clouds.
+
+7–11 s — The flight, matching image 6, fast and powerful: the boy sits at the base of the dragon's neck, one hand gripping the crest of spikes, the other arm stretched out, laughing, hair and jacket whipping in the wind. The dragon beats its huge wings in several mighty, full strokes, each stroke visibly pushing it forward and up, muscles flexing, the air shaking with every beat, clouds torn apart by the downdraft. They race at high speed past floating rock islands and waterfalls, golden sunrise backlight making the wing membranes glow teal and purple. Fast helicopter tracking shot, the camera struggling to keep up.
+
+11–14 s — Over the lake: the dragon swoops down to just above a mirror-like lake at full speed and drags the claws of one hind foot through the water, cutting a deep furrow; a huge cinematic curtain of spray erupts behind it, thousands of droplets glittering gold in the backlight, mist rolling over the surface. The boy whoops with joy, water droplets hitting the camera lens.
+
+14–17 s — The stormy landing in real time, no slow motion: the dragon flares its wings and slams down onto a meadow, petals and grass exploding into the air, and stops abruptly. The boy is thrown forward over the dragon's head straight toward the camera, his jacket filling the whole frame. Match cut on the same motion: his body clears the frame and he is tumbling onto the rug of his bedroom, finishing with a clean forward shoulder roll that ends in a crouch next to his bed. The desk lamp wobbles, a stack of books topples, a pillow falls.
+
+17–20 s — The white door swings open, warm hallway light floods in. The mother from image 4 stands in the doorway, one hand on the handle, one eyebrow raised, puzzled. The boy sits on the rug, breathless, hair wild, picks up the card, grins and turns it over: close-up of the card back from image 3 in his hands. Hold the last second still on the card back, no camera movement, emblem clearly visible in the centre of the frame.
+```
