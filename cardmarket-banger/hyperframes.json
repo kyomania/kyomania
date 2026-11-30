@@ -64,6 +64,51 @@
       "name": "motion-blur",
       "type": "hyperframes:component",
       "target": "compositions/components/motion-blur.html"
+    },
+    {
+      "name": "bottom-up-letters",
+      "type": "hyperframes:component",
+      "target": "compositions/components/bottom-up-letters.html"
+    },
+    {
+      "name": "mk-emphasis-type",
+      "type": "hyperframes:component",
+      "target": "compositions/components/mk-emphasis-type.html"
+    },
+    {
+      "name": "iris-reveal",
+      "type": "hyperframes:component",
+      "target": "compositions/components/iris-reveal.html"
+    },
+    {
+      "name": "focus-blur-resolve",
+      "type": "hyperframes:component",
+      "target": "compositions/components/focus-blur-resolve.html"
+    },
+    {
+      "name": "colorama-wipe",
+      "type": "hyperframes:component",
+      "target": "compositions/components/colorama-wipe.html"
+    },
+    {
+      "name": "match-cut",
+      "type": "hyperframes:component",
+      "target": "compositions/components/match-cut.html"
+    },
+    {
+      "name": "echo-smear",
+      "type": "hyperframes:component",
+      "target": "compositions/components/echo-smear.html"
+    },
+    {
+      "name": "kinetic-center-build",
+      "type": "hyperframes:component",
+      "target": "compositions/components/kinetic-center-build.html"
+    },
+    {
+      "name": "line-by-line-slide",
+      "type": "hyperframes:component",
+      "target": "compositions/components/line-by-line-slide.html"
     }
   ]
 }

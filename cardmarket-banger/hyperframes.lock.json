@@ -1,13 +1,22 @@
 {
+  "compositions/components/bottom-up-letters.html": "058a16b38fc95139fd2400bb7eb987911c1fae912da835647e566a0022b242fd",
   "compositions/components/caption-kinetic-slam.html": "86b7a54e045f626d1375636a2f1cde19c2f3cbdad1df1d7d0204fe6b4452044a",
   "compositions/components/char-slam-explode.html": "41aae5bb4032ac37f058b46d58def69acf417ee03e4d38073f75c2fd2f84082f",
+  "compositions/components/colorama-wipe.html": "0afb4d55878d39f875263b25ab49f755ee00bb76711a1e7af7f810369b71e447",
   "compositions/components/confetti.html": "e1aab1fba4eac8fcbed7367d94a262c41b08dc26cd723a3a0cde51158f7c864f",
+  "compositions/components/echo-smear.html": "39c896ab1a3d52fb247af88f2213ea114f9bda35cc30a6b95dc0f7311f71e0d4",
+  "compositions/components/focus-blur-resolve.html": "b99792ffbd9cccbf86fb6228f69316264b8c9220067392fd1a78639c621b4ada",
   "compositions/components/grid-pixelate-wipe.html": "60981a8c4a97c1686014543cefdeac439daa621d3da9074485834f16ed7ac03c",
   "compositions/components/headline-slam.html": "b16ac28b01bf7f352d6a3f267838253de85794cd9bedd8065b48d7675e9295cd",
+  "compositions/components/iris-reveal.html": "977a7e068ebe7f547006794ee36ef4d30cd36d68edbd05acf60719e294de989e",
+  "compositions/components/kinetic-center-build.html": "774f75b80d82fbc0c6226b85743804fb7a2229fb038eb0d38fa2e9503072c2e0",
   "compositions/components/kinetic-type-swap.html": "e98407ad72306094c3f17f25043924c5214428ef290235db0409c44865e259ba",
+  "compositions/components/line-by-line-slide.html": "4d6ce6381540c89e971dcebff09a48be031177455ceddacac41886113afe3f44",
   "compositions/components/logo-sting.html": "d120e9f7f8e76fc609d3413b94459f64e2112bc2504a8cb71fcfca72e32a99da",
+  "compositions/components/match-cut.html": "34ffaa62e703ccd331889f44ae09aef650844b8c1f77d5ae417bf65cddf5ec5d",
   "compositions/components/matrix-decode.html": "9fcc15beab2f840c95d631eab1f17eb1008a6d256ffee37870b4b3d9a4f7030f",
   "compositions/components/mesh-gradient-bg.html": "fa2734a794ff802b4fa8390a075f26fb93e584b5640abd2d526aaa10429fae1e",
+  "compositions/components/mk-emphasis-type.html": "00c2b65823ed00fb1ca37218c688b9d6d4a8683e9f44c6beb5e5475bc8bff870",
   "compositions/components/morph-text.html": "6f45f88236057eba72cce53e5067937ea35b0a7f3bbf441fe5b9dc8c2b8f9588",
   "compositions/components/motion-blur.html": "b604aa760009d6966241f3ea47e24c92b52bd807e99d52e38239c2466b782eef"
 }

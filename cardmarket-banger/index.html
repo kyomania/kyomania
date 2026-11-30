@@ -5,227 +5,250 @@
     <meta name="viewport" content="width=1080, height=1350" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* cardmarket.pro banger: black stage, mint light, Inter Black. 128 BPM grid (beat 0.469 s). */
+      /*
+        cardmarket.pro — "Die Karte"
+        Idea: one card is the protagonist. It spins in from depth, becomes the window into each
+        scene, fans out into three, and finally tilts into the exact angle of the cardmarket icon.
+        Grid: 4:5, 72 px margins, 12 columns. Motion: expo.out in (0.6 s), expo.in out (0.35 s),
+        masked type rises from the baseline, blur resolves to focus. 128 BPM, beat 0.469 s.
+      */
       :root {
-        --bg: #06080a;
-        --fg: #ffffff;
+        --ink: #07090b;
+        --paper: #f1f4f3;
+        --mint: #5ee0d2;
+        --deep: #0e3d39;
         --brand: #5ee0d2;
-        --font-display: Inter, sans-serif;
+        --fg: #ffffff;
+        --m: 72px;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); }
-      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); font-family: var(--font-display); color: var(--fg); }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--ink); font-family: Inter, sans-serif; color: var(--paper); }
+      .mono { font-family: "JetBrains Mono", monospace; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
 
-      /* living mint light behind everything */
-      #glow-a, #glow-b { position: absolute; width: 1400px; height: 1400px; border-radius: 50%; z-index: 0; }
-      #glow-a { left: -500px; top: -420px; background: radial-gradient(circle, rgba(94,224,210,.34) 0%, rgba(94,224,210,0) 62%); }
-      #glow-b { left: 260px; top: 420px; background: radial-gradient(circle, rgba(14,110,102,.42) 0%, rgba(14,110,102,0) 60%); }
+      #field { position: absolute; inset: 0; z-index: 0; background: var(--ink); }
+      #bgword { position: absolute; left: -40px; top: 360px; z-index: 1; font-weight: 900; font-size: 420px; letter-spacing: -0.06em; line-height: .8; color: rgba(94,224,210,.06); white-space: nowrap; }
 
-      .slam { position: absolute; left: 0; right: 0; top: 50%; z-index: 5; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.05em; line-height: .86; white-space: nowrap; }
-      .slam i { font-style: normal; color: var(--brand); }
+      #stage3d { position: absolute; left: 540px; top: 675px; width: 0; height: 0; perspective: 1600px; z-index: 6; }
+      #card { position: absolute; left: -180px; top: -252px; width: 360px; height: 504px; transform-style: preserve-3d; }
+      .face { position: absolute; inset: 0; border-radius: 30px; backface-visibility: hidden; overflow: hidden; }
+      #front { background: linear-gradient(155deg, #12302d 0%, #07090b 70%); border: 4px solid var(--mint); }
+      #front .grid { position: absolute; inset: 22px; border-radius: 16px; border: 1px solid rgba(94,224,210,.35);
+        background-image: linear-gradient(rgba(94,224,210,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(94,224,210,.12) 1px, transparent 1px);
+        background-size: 28px 28px; }
+      #front img { position: absolute; left: 90px; top: 150px; width: 180px; }
+      #front .lbl { position: absolute; left: 40px; bottom: 34px; font-size: 16px; color: var(--mint); }
+      #front .no { position: absolute; right: 40px; top: 36px; font-size: 16px; color: var(--mint); }
+      #back { transform: rotateY(180deg); background: var(--mint); }
+      #sheen { position: absolute; inset: -60%; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); }
 
-      #count { position: absolute; left: 0; right: 0; top: 500px; z-index: 5; text-align: center; }
-      #count .hf-catalog-matrix-decode { display: inline-flex; gap: 2px; font: 900 150px/1 Inter, sans-serif; letter-spacing: -0.04em; color: #06080a; }
-      #count .hf-catalog-matrix-decode span { display: inline-block; min-width: 0.58em; text-align: center; }
-      #count-lbl { position: absolute; left: 0; right: 0; top: 700px; z-index: 5; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: .32em; text-transform: uppercase; color: #06080a; }
+      .line { position: absolute; left: var(--m); right: var(--m); overflow: hidden; z-index: 5; padding-bottom: 72px; }
+      .line .ch { display: inline-block; will-change: transform; }
+      .display { font-weight: 900; letter-spacing: -0.055em; line-height: .86; white-space: nowrap; }
 
-      .host { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; z-index: 5; }
+      #odo { position: absolute; left: var(--m); top: 470px; z-index: 5; display: flex; font-weight: 900; font-size: 168px; line-height: 1; letter-spacing: -0.04em; color: var(--paper); }
+      #odo .col { height: 1em; overflow: hidden; }
+      #odo .reel { display: flex; flex-direction: column; }
+      #odo .sep { width: .3em; text-align: center; }
+      #rule { position: absolute; left: var(--m); top: 668px; width: 936px; height: 3px; background: var(--mint); transform-origin: 0 50%; z-index: 5; }
 
-      #sparks { position: absolute; left: 540px; top: 675px; z-index: 6; }
-      #sparks span { position: absolute; width: 18px; height: 18px; border-radius: 3px; background: var(--brand); }
-      #sparks span:nth-child(3n) { background: #f2f5f4; }
-      #sparks span:nth-child(4n) { width: 10px; height: 26px; }
+      #search { position: absolute; left: var(--m); right: var(--m); top: 560px; height: 150px; border-radius: 26px; background: #ffffff; z-index: 5;
+        box-shadow: 0 30px 80px rgba(7,9,11,.16), 0 0 0 3px rgba(7,9,11,.06); display: flex; align-items: center; padding: 0 44px; gap: 28px; }
+      #search svg { flex: none; }
+      #q { font-weight: 600; font-size: 50px; color: var(--ink); white-space: nowrap; letter-spacing: -0.02em; }
+      #caret { width: 4px; height: 58px; background: var(--deep); }
+      #chips { position: absolute; left: var(--m); top: 750px; display: flex; gap: 16px; z-index: 5; }
+      .chip { font-weight: 700; font-size: 30px; padding: 16px 26px; border-radius: 40px; background: var(--ink); color: var(--paper); }
+      .chip.m { background: var(--mint); color: var(--ink); }
 
-      #claim { position: absolute; left: 60px; right: 60px; top: 860px; z-index: 6; text-align: center; font-weight: 700; font-size: 42px; letter-spacing: -0.01em; color: rgba(255,255,255,.9); }
+      #chart { position: absolute; left: 0; top: 0; z-index: 2; }
 
+      .mini { position: absolute; top: 675px; width: 0; height: 0; perspective: 1400px; z-index: 6; }
+      .mini .c { position: absolute; left: -140px; top: -196px; width: 280px; height: 392px; transform-style: preserve-3d; }
+      .mini .f { position: absolute; inset: 0; border-radius: 24px; backface-visibility: hidden; display: flex; align-items: flex-end; padding: 26px; }
+      .mini .f.a { background: linear-gradient(155deg, #12302d, #07090b 70%); border: 3px solid var(--mint); }
+      .mini .f.b { transform: rotateY(180deg); background: var(--mint); color: var(--ink); font-weight: 900; font-size: 58px; letter-spacing: -0.05em; }
 
-      /* colour fields, marquee bands, floating cards */
-      #panel { position: absolute; inset: 0; z-index: 1; background: transparent; }
-      #wipe { position: absolute; inset: 0; z-index: 4; clip-path: inset(100% 0% 0% 0%); }
-      /* broadcast frame: always on, auto-inverts on any field */
-      #hud { position: absolute; inset: 0; z-index: 9; pointer-events: none; color: #ffffff; font: 700 22px/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
-      #hud .tl { position: absolute; left: 56px; top: 56px; }
-      #hud .tr { position: absolute; right: 56px; top: 56px; font-variant-numeric: tabular-nums; }
-      #hud .bl { position: absolute; left: 56px; bottom: 56px; }
-      #hud .bar { position: absolute; right: 56px; bottom: 64px; width: 220px; height: 3px; background: currentColor; opacity: .9; }
-      #hud .bar::after { content: ''; position: absolute; inset: 0; background: rgba(128,128,128,.35); }
-      #hud .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: currentColor; transform-origin: 0 50%; }
-      .band { position: absolute; left: -400px; width: 2400px; z-index: 2; font-weight: 900; font-size: 150px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px currentColor; }
-      #band2 { display: none; }
-      #band1 { top: 1080px; transform-origin: 50% 50%; }
-      #band2 { top: 1040px; }
-      #cards { position: absolute; inset: 0; z-index: 3; }
-      #cards b { position: absolute; width: 150px; height: 210px; border-radius: 14px; border: 3px solid; }
-      #cards { mix-blend-mode: difference; }
-      #flash { position: absolute; inset: 0; z-index: 8; background: #ffffff; opacity: 0; pointer-events: none; }
-      #grid-pixelate-overlay { --grid-color: #06080a; }
+      #logo-icon { position: absolute; left: 430px; top: 420px; width: 220px; z-index: 7; }
+      #wordmark { position: absolute; left: 160px; top: 600px; width: 760px; z-index: 7; }
+      #claim { position: absolute; left: var(--m); right: var(--m); top: 760px; z-index: 7; text-align: center; font-weight: 600; font-size: 40px; color: var(--paper); }
+      #claim span { display: inline-block; }
+
+      .hud { position: absolute; z-index: 9; font-size: 18px; color: var(--paper); }
+      #hud-tl { left: var(--m); top: 60px; }
+      #hud-tr { right: var(--m); top: 60px; font-variant-numeric: tabular-nums; }
+      #hud-bl { left: var(--m); bottom: 56px; }
+      #hud-br { right: var(--m); bottom: 56px; }
+
+      #flash { position: absolute; inset: 0; z-index: 10; background: #ffffff; opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="14.6" data-width="1080" data-height="1350">
       <audio id="music" class="clip" src="assets/music_cut.mp3" data-start="0" data-duration="14.6" data-track-index="20" data-volume="1"></audio>
-      <div id="glow-a" class="clip" data-start="0" data-duration="14.6" data-track-index="0"></div>
-      <div id="glow-b" class="clip" data-start="0" data-duration="14.6" data-track-index="1"></div>
+      <div id="field" class="clip" data-start="0" data-duration="14.6" data-track-index="0"></div>
+      <div id="bgword" class="clip" data-start="0" data-duration="1.95" data-track-index="1" aria-hidden="true">Sammeln</div>
 
-      <div id="panel" class="clip" data-start="0" data-duration="14.6" data-track-index="14"></div>
-      <div id="wipe" class="clip" data-start="0" data-duration="14.6" data-track-index="18"></div>
-      <div id="band1" aria-hidden="true" data-layout-allow-overlap class="band clip" data-start="1.41" data-duration="8.99" data-track-index="15">Trade • Track • Collect • Trade • Track • Collect • Trade • Track • Collect •</div>
-      <div id="band2" aria-hidden="true" data-layout-allow-overlap class="band clip" data-start="1.41" data-duration="8.99" data-track-index="16">Buy • Sell • Collect • Buy • Sell • Collect • Buy • Sell • Collect • Buy •</div>
-      <div id="cards" class="clip" data-start="1.41" data-duration="8.99" data-track-index="17"></div>
-
-      <!-- A: three word slams on the beat -->
-      <div id="s1" class="slam clip" data-start="0" data-duration="0.47" data-track-index="2" style="font-size:250px">Deine</div>
-      <div id="s2" class="slam clip" data-start="0.47" data-duration="0.47" data-track-index="2" style="font-size:196px;color:#06080a">Nächste</div>
-      <div id="s3" class="slam clip" data-start="0.94" data-duration="0.47" data-track-index="2" style="font-size:262px;color:#06080a">Karte</div>
-
-      <!-- B: glyphs explode and slam back (registry: char-slam-explode) -->
-      <div id="h-explode" class="host" data-track-kind="graphics" data-composition-id="char-slam-explode" data-composition-src="compositions/components/char-slam-explode.html" style="--brand:#5ee0d2; --fg:#f2f5f4"
-        data-start="1.41" data-duration="1.9" data-track-index="3" data-variable-values='{"text":"WARTET.","accent":"green","spread":"wild"}'></div>
-
-      <!-- C: catalog count decodes (registry: matrix-decode) -->
-      <div id="count" class="clip" data-start="3.3" data-duration="2.3" data-track-index="4">
-        <div class="hf-catalog-matrix-decode" data-final="3.606.497" data-composition-variables='[]'><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+      <div id="stage3d" class="clip" data-start="0" data-duration="2.2" data-track-index="2">
+        <div id="card">
+          <div class="face" id="front"><div class="grid"></div><img src="assets/icon.png" alt="" /><span class="mono lbl">TCG · Sports</span><span class="mono no">Nº 001</span><div id="sheen"></div></div>
+          <div class="face" id="back"></div>
+        </div>
       </div>
-      <div id="count-lbl" class="clip" data-start="3.3" data-duration="2.3" data-track-index="5">Karten im Katalog</div>
 
-      <!-- D: rolling search word (registry: kinetic-type-swap) -->
-      <div id="h-swap" class="host" data-track-kind="graphics" data-composition-id="kinetic-type-swap" data-composition-src="compositions/components/kinetic-type-swap.html" style="--fg:#06080a; --brand:#0e8a7e"
-        data-start="5.63" data-duration="2.82" data-track-index="6" data-variable-values='{"prefix":"Such per","options":"Foto,Name,Set,Spieler","suffix":"","cues":"0.47,0.94,1.41","accent":"green","exit":"up"}'></div>
+      <div id="l1" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="3" style="top:330px"><span class="split" style="font-weight:600;font-size:76px;letter-spacing:-0.03em;color:#07090b">Deine nächste</span></div>
+      <div id="l2" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="4" style="top:430px"><span class="split display" style="font-size:212px;color:#07090b">Lieblings</span></div>
+      <div id="l3" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="5" style="top:620px"><span class="split display" style="font-size:212px;color:#07090b">karte</span></div>
+      <div id="l4" class="line clip" data-start="1.95" data-duration="2.3" data-track-index="6" style="top:812px"><span class="split display" style="font-size:212px;color:#0e3d39">wartet.</span></div>
 
-      <!-- E: 0 % headline slam (registry: headline-slam) + spark burst -->
-      <div id="h-slam" class="host" data-track-kind="graphics" data-composition-id="headline-slam" data-composition-src="compositions/components/headline-slam.html"
-        data-start="8.45" data-duration="1.95" data-track-index="7" data-variable-values='{"text":"0 % PROVISION.","accent_word_index":0,"accent":"green","shadow":true}'></div>
-      <div id="sparks" class="clip" data-start="8.45" data-duration="1.95" data-track-index="8"></div>
+      <div id="d-kick" class="mono clip" data-start="4.22" data-duration="2.3" data-track-index="7" style="position:absolute;left:72px;top:400px;font-size:22px;color:#5ee0d2;z-index:5">Katalog · live</div>
+      <div id="odo" class="clip" data-start="4.22" data-duration="2.3" data-track-index="8"></div>
+      <div id="rule" class="clip" data-start="4.22" data-duration="2.3" data-track-index="9"></div>
+      <div id="d-lbl" class="line clip" data-start="4.22" data-duration="2.3" data-track-index="10" style="top:700px"><span class="split" style="font-weight:700;font-size:54px;letter-spacing:-0.02em;color:#f1f4f3">Karten im Katalog.</span></div>
+      <div id="d-sub" class="mono clip" data-start="4.22" data-duration="2.3" data-track-index="11" style="position:absolute;left:72px;top:790px;font-size:22px;color:rgba(241,244,243,.6);z-index:5">27 Spiele &amp; Sportarten · 7 Sprachen</div>
 
-      <!-- F: three pillars on the beat -->
-      <div id="t1" class="slam clip" data-start="10.4" data-duration="0.47" data-track-index="9" style="font-size:230px;color:#06080a">Trade<i style="color:#f2f5f4">.</i></div>
-      <div id="t2" class="slam clip" data-start="10.87" data-duration="0.47" data-track-index="9" style="font-size:230px;color:#f2f5f4">Track<i style="color:#5ee0d2">.</i></div>
-      <div id="t3" class="slam clip" data-start="11.34" data-duration="0.56" data-track-index="9" style="font-size:178px;color:#06080a">Collect<i style="color:#0e8a7e">.</i></div>
-
-      <!-- G: logo sting (registry: logo-sting) -->
-      <div id="h-logo" class="host" data-track-kind="graphics" data-composition-id="logo-sting" data-composition-src="compositions/components/logo-sting.html"
-        data-start="11.9" data-duration="2.7" data-track-index="10" data-variable-values='{"wordmark":"cardmarket.pro","accent":"green"}'></div>
-      <div id="claim" class="clip" data-start="12.3" data-duration="2.3" data-track-index="11">Deine nächste Lieblingskarte wartet.</div>
-
-      <!-- transition (registry: grid-pixelate-wipe) -->
-      <div id="grid-pixelate-overlay" class="clip" data-start="0" data-duration="14.6" data-track-index="12" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:7;display:grid;"></div>
-
-      <div id="hud" class="clip" data-start="0" data-duration="14.6" data-track-index="19" aria-hidden="true">
-        <span class="tl">cardmarket.pro</span><span class="tr" id="hud-n">01 / 06</span><span class="bl">TCG &amp; Sports Cards</span><span class="bar"><i id="hud-bar"></i></span>
+      <div id="s-kick" class="mono clip" data-start="6.56" data-duration="2.82" data-track-index="12" style="position:absolute;left:72px;top:490px;font-size:22px;color:#0e3d39;z-index:5">Such per Foto, Name oder Set</div>
+      <div id="search" class="clip" data-start="6.56" data-duration="2.82" data-track-index="13">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#07090b" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><path d="M16 16l5 5"></path></svg>
+        <span id="q"></span><span id="caret"></span>
       </div>
-      <div id="flash" class="clip" data-start="0" data-duration="14.6" data-track-index="13"></div>
+      <div id="chips" class="clip" data-start="6.56" data-duration="2.82" data-track-index="14">
+        <span class="chip m">PSA 10</span><span class="chip">Graded</span><span class="chip">Versiegelt</span>
+      </div>
+
+      <svg id="chart" class="clip" data-start="9.38" data-duration="1.9" data-track-index="15" width="1080" height="1350" viewBox="0 0 1080 1350">
+        <path id="cpath" d="" fill="none" stroke="#5ee0d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".55"></path>
+        <circle id="cdot" r="11" fill="#5ee0d2" cx="0" cy="0"></circle>
+      </svg>
+      <div id="z1" class="line clip" data-start="9.38" data-duration="1.9" data-track-index="16" style="top:390px"><span class="split display" style="font-size:420px;color:#f1f4f3">0<span class="ch" style="color:#5ee0d2"> %</span></span></div>
+      <div id="z2" class="line clip" data-start="9.38" data-duration="1.9" data-track-index="17" style="top:790px"><span class="split" style="font-weight:700;font-size:64px;letter-spacing:-0.025em;color:#f1f4f3">Verkaufsprovision.</span></div>
+
+      <div id="m1" class="mini clip" data-start="11.25" data-duration="1.45" data-track-index="18" style="left:228px"><div class="c"><div class="f a"></div><div class="f b">Trade.</div></div></div>
+      <div id="m2" class="mini clip" data-start="11.25" data-duration="1.45" data-track-index="18" style="left:540px"><div class="c"><div class="f a"></div><div class="f b">Track.</div></div></div>
+      <div id="m3" class="mini clip" data-start="11.25" data-duration="1.45" data-track-index="18" style="left:852px"><div class="c"><div class="f a"></div><div class="f b">Collect.</div></div></div>
+
+      <img id="logo-icon" class="clip" data-start="12.66" data-duration="1.94" data-track-index="19" src="assets/icon.png" alt="" />
+      <img id="wordmark" class="clip" data-start="12.66" data-duration="1.94" data-track-index="21" src="assets/wordmark.png" alt="cardmarket.pro" />
+      <div id="claim" class="clip" data-start="12.66" data-duration="1.94" data-track-index="22"><span>Deine</span> <span>nächste</span> <span>Lieblingskarte</span> <span>wartet.</span></div>
+
+      <div id="hud-tl" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="23" aria-hidden="true">cardmarket.pro</div>
+      <div id="hud-tr" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="24" aria-hidden="true">01 — 05</div>
+      <div id="hud-bl" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="25" aria-hidden="true">TCG &amp; Sports Cards</div>
+      <div id="hud-br" class="hud mono clip" data-start="0" data-duration="12.66" data-track-index="26" aria-hidden="true">2026</div>
+
+      <div id="flash" class="clip" data-start="0" data-duration="14.6" data-track-index="27"></div>
     </div>
     <script>
       (function () {
-        // grid-pixelate-wipe setup, 8 x 10 cells for a 4:5 frame
-        const COLS = 8, ROWS = 10;
-        const ov = document.getElementById("grid-pixelate-overlay");
-        ov.style.gridTemplateColumns = `repeat(${COLS}, 1fr)`;
-        ov.style.gridTemplateRows = `repeat(${ROWS}, 1fr)`;
-        for (let i = 0; i < COLS * ROWS; i++) { const c = document.createElement("div"); c.className = "grid-cell"; c.style.background = "var(--grid-color)"; c.style.transform = "scale(0)"; ov.appendChild(c); }
-        // matrix-decode cells, mint colour, large
-        const md = document.querySelector(".hf-catalog-matrix-decode");
-        md.style.setProperty("--hf-matrix-size", "150px");
-        md.style.setProperty("--hf-matrix-color", "#5ee0d2");
-        md.style.setProperty("--hf-matrix-glow-rgb", "94, 224, 210");
-        md.style.setProperty("--hf-matrix-glow-radius", "34px");
-        md.style.setProperty("--hf-matrix-glow-alpha", "0.55");
-        // deterministic spark burst positions (seeded LCG)
-        let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
-        const sp = document.getElementById("sparks");
-        for (let i = 0; i < 26; i++) { const e = document.createElement("span"); e.dataset.a = R() * Math.PI * 2; e.dataset.d = 260 + R() * 420; e.dataset.r = (R() - 0.5) * 720; sp.appendChild(e); }
-        // floating cards (seeded)
-        const cols = ["#5ee0d2", "#ffcf4a", "#ff5a4e", "#6c4dff", "#ffffff"];
-        const cd = document.getElementById("cards");
-        for (let i = 0; i < 6; i++) { const b = document.createElement("b"); b.style.left = (R() * 1000 - 40) + "px"; b.style.top = (R() * 1300) + "px"; b.style.borderColor = "rgba(242,245,244,.28)"; b.style.background = "transparent"; b.dataset.v = 120 + R() * 260; b.dataset.r = (R() - 0.5) * 220; b.dataset.s = 0.6 + R() * 0.7; cd.appendChild(b); }
+        document.querySelectorAll(".split").forEach((el) => {
+          const walk = (node) => {
+            [...node.childNodes].forEach((n) => {
+              if (n.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                [...n.textContent].forEach((c) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? " " : c; frag.appendChild(s); });
+                n.replaceWith(frag);
+              } else if (n.nodeType === 1 && !n.classList.contains("ch")) walk(n);
+            });
+          };
+          walk(el);
+        });
+        const odo = document.getElementById("odo");
+        "3606497".split("").forEach((d, i) => {
+          if (i === 1 || i === 4) { const s = document.createElement("div"); s.className = "sep"; s.textContent = "."; odo.appendChild(s); }
+          const col = document.createElement("div"); col.className = "col";
+          const reel = document.createElement("div"); reel.className = "reel"; reel.dataset.d = d;
+          for (let k = 0; k <= 19; k++) { const n = document.createElement("div"); n.textContent = k % 10; reel.appendChild(n); }
+          col.appendChild(reel); odo.appendChild(col);
+        });
+        const pts = []; for (let i = 0; i <= 24; i++) { const x = 72 + i * 39; const y = 1180 - i * 14 - Math.sin(i * 1.3) * 36 - (i > 16 ? (i - 16) * 16 : 0); pts.push([x, y]); }
+        document.getElementById("cpath").setAttribute("d", "M" + pts.map((p) => p.join(" ")).join(" L"));
+        window.__pts = pts;
       })();
 
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       const B = 0.469;
-      const flash = (t, k) => tl.fromTo("#flash", { opacity: k }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, t);
+      const IN = "expo.out", OUT = "expo.in";
+      const flash = (t, k) => tl.fromTo("#flash", { opacity: k }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+      const field = (t, c) => tl.set("#field", { backgroundColor: c }, t);
+      const hud = (t, c, n) => { tl.set(".hud", { color: c }, t); if (n) tl.set("#hud-tr", { textContent: n + " — 05" }, t); };
+      const rise = (sel, t, st) => tl.fromTo(sel + " .ch", { yPercent: 110, rotation: 6 }, { yPercent: 0, rotation: 0, duration: 0.62, ease: IN, stagger: st || 0.022 }, t);
+      const sink = (sel, t) => tl.to(sel + " .ch", { yPercent: -110, duration: 0.32, ease: OUT, stagger: 0.008 }, t);
 
-      // background light breathes on the bar
-      tl.fromTo("#glow-a", { x: 0, y: 0, scale: 1 }, { x: 220, y: 160, scale: 1.25, duration: 14.6, ease: "sine.inOut" }, 0);
-      tl.fromTo("#glow-b", { x: 0, y: 0, scale: 1.1 }, { x: -260, y: -220, scale: 0.9, duration: 14.6, ease: "sine.inOut" }, 0);
+      // 0 Open: the card spins in from depth
+      tl.fromTo("#bgword", { x: 60 }, { x: -260, duration: 1.95, ease: "none" }, 0);
+      tl.fromTo("#card", { z: -2600, rotationY: 540, rotationX: 18, rotationZ: -14 }, { z: 0, rotationY: 0, rotationX: 0, rotationZ: -6, duration: 1.0, ease: IN }, 0);
+      tl.fromTo("#sheen", { xPercent: -60 }, { xPercent: 60, duration: 0.9, ease: "power2.inOut" }, 0.55);
+      tl.to("#card", { rotationZ: 0, rotationY: -12, duration: 0.45, ease: "sine.inOut" }, 1.0);
+      flash(0.94, 0.25);
+      tl.to("#card", { rotationY: 180, duration: 0.36, ease: "power3.inOut" }, 1.45);
+      tl.to("#card", { scale: 4.4, duration: 0.42, ease: "expo.in" }, 1.6);
+      field(1.95, "#5ee0d2"); hud(1.95, "#07090b", "01");
 
-      // A: slams, alternating entry
-      tl.fromTo("#s1", { yPercent: -50, scale: 1.25, filter: "blur(6px)" }, { yPercent: -50, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0);
-      [["#s2", 0.47, { scale: 2.2 }], ["#s3", 0.94, { xPercent: 60 }]].forEach(([id, t, from]) => {
-        tl.fromTo(id, Object.assign({ yPercent: -50, opacity: 0, filter: "blur(18px)" }, from), { yPercent: -50, xPercent: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, t);
-        flash(t, 0.35);
+      // 1 Message: masked letters rise on the beat
+      rise("#l1", 2.0); rise("#l2", 2.0 + B * 0.5); rise("#l3", 2.0 + B); rise("#l4", 2.0 + B * 1.5);
+      tl.fromTo("#l2 .split", { x: 0 }, { x: -24, duration: 2.2, ease: "none" }, 2.0);
+      tl.fromTo("#l4 .split", { x: 0 }, { x: 24, duration: 2.2, ease: "none" }, 2.0);
+      ["#l1", "#l2", "#l3", "#l4"].forEach((s, i) => sink(s, 3.86 + i * 0.03));
+
+      // 2 Data: odometer
+      field(4.22, "#07090b"); hud(4.22, "#f1f4f3", "02");
+      tl.fromTo("#d-kick", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: IN }, 4.25);
+      document.querySelectorAll("#odo .reel").forEach((r, i) => {
+        const d = +r.dataset.d;
+        tl.fromTo(r, { yPercent: 0 }, { yPercent: -((10 + d) / 20) * 100, duration: 1.1 + i * 0.09, ease: "expo.out" }, 4.25);
       });
+      tl.fromTo("#odo", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 4.25);
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: IN }, 4.5);
+      rise("#d-lbl", 4.7);
+      tl.fromTo("#d-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: IN }, 5.0);
+      sink("#d-lbl", 6.2);
+      tl.to("#odo, #rule, #d-kick, #d-sub", { opacity: 0, y: -30, duration: 0.3, ease: OUT }, 6.2);
 
-      // C: decode the count
-      const cells = document.querySelectorAll(".hf-catalog-matrix-decode span");
-      const FINAL = "3.606.497";
-      tl.fromTo(cells, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18, stagger: 0.035, ease: "power2.out" }, 3.32);
-      cells.forEach((c, i) => {
-        const o = { v: 0 };
-        tl.to(o, { v: 1, duration: 0.5 + i * 0.12, ease: "none", onUpdate: () => {
-          const ch = FINAL[i];
-          if (ch === ".") { c.textContent = "."; return; }
-          c.textContent = o.v >= 0.999 ? ch : String(Math.floor(((i * 7 + Math.floor(o.v * 40)) * 13) % 10));
-        } }, 3.32);
+      // 3 Search: real placeholder, typed query, result chips
+      field(6.56, "#f1f4f3"); hud(6.56, "#07090b", "03");
+      tl.fromTo("#s-kick", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: IN }, 6.6);
+      tl.fromTo("#search", { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: IN }, 6.56);
+      const qEl = document.getElementById("q");
+      const PH = "Karte, Spieler oder Produkt …", QRY = "Rookie Card PSA 10";
+      tl.set(qEl, { textContent: PH, color: "rgba(7,9,11,.35)" }, 6.56);
+      const typ = { n: 0 };
+      tl.set(qEl, { color: "#07090b", textContent: "" }, 7.25);
+      tl.to(typ, { n: QRY.length, duration: 0.9, ease: "none", onUpdate: () => { qEl.textContent = QRY.slice(0, Math.round(typ.n)); } }, 7.25);
+      tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.2, repeat: 5, yoyo: true, ease: "steps(1)" }, 6.6);
+      tl.fromTo("#chips .chip", { y: 40, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.09 }, 8.25);
+      tl.to("#search, #chips, #s-kick", { y: -40, opacity: 0, duration: 0.3, ease: OUT }, 9.08);
+
+      // 4 Zero commission over a drawn price index
+      field(9.38, "#07090b"); hud(9.38, "#f1f4f3", "04"); flash(9.38, 0.3);
+      rise("#z1", 9.4, 0.05);
+      rise("#z2", 9.75);
+      const pathEl = document.getElementById("cpath"); const L = 1400;
+      pathEl.style.strokeDasharray = L;
+      tl.fromTo(pathEl, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.3, ease: "power2.out" }, 9.45);
+      const P = window.__pts, last = P[P.length - 1];
+      tl.fromTo("#cdot", { attr: { cx: P[0][0], cy: P[0][1] }, scale: 0, transformOrigin: "50% 50%" }, { attr: { cx: last[0], cy: last[1] }, scale: 1, duration: 1.3, ease: "power2.out" }, 9.45);
+      sink("#z1", 10.95); sink("#z2", 10.95);
+
+      // 5 Three cards flip one per beat, then collapse into one
+      field(11.25, "#0e3d39"); hud(11.25, "#f1f4f3", "05");
+      ["#m1", "#m2", "#m3"].forEach((id, i) => {
+        tl.fromTo(id + " .c", { y: 500, rotationZ: (i - 1) * 8, opacity: 0 }, { y: 0, rotationZ: 0, opacity: 1, duration: 0.5, ease: IN }, 11.25 + i * 0.06);
+        tl.to(id + " .c", { rotationY: 180, duration: 0.34, ease: "power3.inOut" }, 11.45 + i * B * 0.5);
       });
-      tl.fromTo("#count-lbl", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 4.3);
-      flash(4.9, 0.4);
-      tl.fromTo("#count", { scale: 1.08 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 4.9);
+      tl.to("#m1 .c", { x: 312, rotationZ: -8, duration: 0.35, ease: OUT }, 12.32);
+      tl.to("#m3 .c", { x: -312, rotationZ: -8, duration: 0.35, ease: OUT }, 12.32);
+      tl.to("#m2 .c", { rotationZ: -8, scale: 0.8, duration: 0.35, ease: OUT }, 12.32);
 
-      // grid wipe out of the count into the swap
-      const gc = "#grid-pixelate-overlay .grid-cell";
-      tl.to(gc, { scale: 1, duration: 0.22, stagger: { amount: 0.18, from: "center" }, ease: "power2.in" }, 5.2);
-      tl.to(gc, { scale: 0, duration: 0.22, stagger: { amount: 0.18, from: "edges" }, ease: "power2.out" }, 5.63);
-      // grid wipe into the pillars
-      tl.to(gc, { scale: 1, duration: 0.18, stagger: { amount: 0.14, from: "random" }, ease: "power2.in" }, 9.92);
-      tl.to(gc, { scale: 0, duration: 0.14, stagger: { amount: 0.1, from: "random" }, ease: "power2.out" }, 10.2);
-
-      // E: sparks fly on the slam landing
-      const sparks = document.querySelectorAll("#sparks span");
-      flash(8.72, 0.5);
-      sparks.forEach((e) => {
-        const a = +e.dataset.a, d = +e.dataset.d;
-        tl.fromTo(e, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d + 160, rotation: +e.dataset.r, opacity: 0, scale: 0.4, duration: 1.1, ease: "power3.out" }, 8.72);
-      });
-
-      // F: pillars
-      [["#t1", 10.4, { xPercent: -70 }], ["#t2", 10.87, { xPercent: 70 }], ["#t3", 11.34, { scale: 2.4 }]].forEach(([id, t, from]) => {
-        tl.fromTo(id, Object.assign({ yPercent: -50, opacity: 0, filter: "blur(18px)" }, from), { yPercent: -50, xPercent: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, t);
-        flash(t, 0.3);
-      });
-
-
-      // colour fields per beat / scene
-      const P = (t, c) => tl.set("#panel", { backgroundColor: c }, t);
-      // colour change as a clean wipe: a second field sweeps in, then becomes the base
-      const W = (t, c, dir) => {
-        const from = dir === "up" ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)";
-        tl.set("#wipe", { backgroundColor: c, clipPath: from }, t - 0.16);
-        tl.to("#wipe", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.16, ease: "power3.in" }, t - 0.16);
-        tl.set("#panel", { backgroundColor: c }, t);
-        tl.set("#wipe", { clipPath: from }, t + 0.01);
-      };
-      P(0, "rgba(0,0,0,0)"); W(0.47, "#5ee0d2", "up"); W(0.94, "#f2f5f4", "down"); W(1.41, "#0d3b38", "up"); W(3.3, "#5ee0d2", "down");
-      W(5.63, "#f2f5f4", "up"); W(8.45, "#06080a", "down"); W(10.4, "#5ee0d2", "up"); W(10.87, "#06080a", "down"); W(11.34, "#f2f5f4", "up"); W(11.9, "#06080a", "down");
-      tl.set("#band1", { color: "rgba(94,224,210,.22)" }, 0); tl.set("#band1", { color: "rgba(6,8,10,.12)" }, 3.3); tl.set("#band1", { color: "rgba(6,8,10,.07)" }, 5.63); tl.set("#band1", { color: "rgba(94,224,210,.16)" }, 8.45);
-      // marquee bands run the whole middle section
-      tl.fromTo("#band1", { x: 0, rotation: 0 }, { x: -700, rotation: 0, duration: 8.99, ease: "none" }, 1.41);
-      tl.fromTo("#band2", { x: -900, rotation: -10 }, { x: 0, rotation: -10, duration: 8.99, ease: "none" }, 1.41);
-      // floating cards drift up and spin, punched on scene changes
-      document.querySelectorAll("#cards b").forEach((b) => {
-        tl.fromTo(b, { y: 120, rotation: 0, scale: +b.dataset.s }, { y: -(+b.dataset.v) * 4, rotation: +b.dataset.r * 3, scale: +b.dataset.s, duration: 8.99, ease: "none" }, 1.41);
-      });
-      [3.3, 5.63, 8.45].forEach((t) => tl.fromTo("#cards", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, t));
-      // words keep growing after they land
-      [["#s1", 0.2], ["#s2", 0.63], ["#s3", 1.1], ["#t1", 10.56], ["#t2", 11.03], ["#t3", 11.5]].forEach(([id, t]) => tl.to(id, { scale: 1.08, duration: 0.3, ease: "none" }, t));
-      // HUD: scene index + progress
-      [[0, "01"], [1.41, "02"], [3.3, "03"], [5.63, "04"], [8.45, "05"], [10.4, "06"]].forEach(([t, n]) => tl.set("#hud-n", { textContent: n + " / 06" }, t));
-      tl.fromTo("#hud-bar", { scaleX: 0 }, { scaleX: 1, duration: 14.6, ease: "none" }, 0);
-      tl.to("#hud", { opacity: 0, duration: 0.3 }, 11.9);
-      [[0, "#ffffff"], [0.47, "#06080a"], [1.41, "#f2f5f4"], [3.3, "#06080a"], [8.45, "#f2f5f4"], [10.4, "#06080a"], [10.87, "#f2f5f4"], [11.34, "#06080a"]].forEach(([t, c]) => tl.set("#hud", { color: c }, t));
-      // G: claim under the logo
-      tl.fromTo("#claim", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 12.35);
-
+      // 6 The card becomes the logo
+      field(12.66, "#07090b"); flash(12.66, 0.35);
+      // icon lands centre, then travels into the C of the wordmark and becomes it
+      tl.fromTo("#logo-icon", { scale: 1.6, x: 0, y: 0, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: IN }, 12.66);
+      tl.to("#logo-icon", { x: -338, y: 101, scale: 0.39, duration: 0.45, ease: "expo.inOut" }, 13.0);
+      tl.fromTo("#wordmark", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: IN }, 13.3);
+      tl.to("#logo-icon", { opacity: 0, duration: 0.12 }, 13.42);
+      flash(13.42, 0.18);
+      tl.fromTo("#claim span", { opacity: 0, scale: 1.08, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.06 }, 13.5);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
