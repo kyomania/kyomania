@@ -77,7 +77,7 @@ p.stdin.close();p.wait()
 T=len(fr)/FPS;L=LASER0
 fl_all=None
 fl=[f"[0:a]aresample=48000,apad=whole_dur={T},atrim=0:{T},aformat=channel_layouts=stereo[b]",
-f"aevalsrc='0.22*sin(2*PI*(2600-1900*t/0.75)*t)*min(1,t*20)*max(0,1-t/0.8)+0.12*(random(0)-0.5)*max(0,1-t/0.8)':s=48000:d=0.85,highpass=f=500,adelay={int(L*1000)}|{int(L*1000)},aformat=channel_layouts=stereo[l]",
+f"aevalsrc='(if(gt(random(0),0.993),(random(1)-0.5)*1.8,0)+if(gt(random(2),0.97),(random(3)-0.5)*0.5,0)+0.02*(random(4)-0.5))*min(1,t*15)*max(0,1-t/0.95)':s=48000:d=1.0,highpass=f=1200,lowpass=f=11000,volume=8dB,adelay={int(L*1000)}|{int(L*1000)},aformat=channel_layouts=stereo[l]",
 f"[b][l]amix=2:normalize=0,atrim=0:{T},afade=t=out:st={T-0.5}:d=0.5,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[o]"]
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'{name}.mp4','-filter_complex',';'.join(fl),'-map','[o]','-ac','2',f'{name}_a.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'{name}_v.mp4','-i',f'{name}_a.wav','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-shortest','-movflags','+faststart',f'{name}_final.mp4'],check=True)
