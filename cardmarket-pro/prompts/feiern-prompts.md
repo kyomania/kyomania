@@ -26,9 +26,33 @@ Characters: Jonas, late twenties, short messy dark-blond hair, three-day stubble
 17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds.
 ```
 
+## Idee 3 – „3 Uhr nachts“ (WG) – Fassung 2 mit Referenzbildern und hörbaren Effekten
+Referenzen: Bild 1 Jonas · Bild 2 Malik · Bild 3 Haus bei Nacht · Bild 4 WG-Zimmer
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names, no house numbers anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them.
+
+Reference images: Jonas is exactly the man from image 1 (short messy dark-blond hair, three-day stubble, grey t-shirt). Malik is exactly the man from image 2 (curly black hair, tall and lanky, oversized plain black t-shirt, light blue boxer shorts, barefoot). The building is exactly the building from image 3. The bedroom is exactly the room from image 4.
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. The only spoken word in the entire clip is one single loud German "Neeein!" at 4 s; apart from that nobody says any word, only non-verbal laughter and joyful shouting.
+
+0–3 s — Exterior, 3 a.m., the building from image 3: light drizzle, wet cobblestones, a single warm street lamp. Every window is dark except one on the third floor, lit only by a faint cold flicker of phone light. Slow, steady drone push-in towards that window. Sound: soft steady rain, a distant car passing on wet asphalt, the faint buzz of the street lamp.
+
+3–5 s — Inside the dark bedroom from image 4: Jonas sits up in bed, his face lit only by the phone in his hands (the screen faces away from the camera). His eyes go wide, he freezes, then screams one single loud "Neeein!". Sound: rain against the window, the duvet rustling, then the scream echoing in the small room.
+
+5–7 s — The door flies open: Malik bursts in, half asleep, hair wild, holding the broom from the corner like a weapon, and slaps on the ceiling light. Handheld camera, real time. Sound: hurried bare footsteps on creaking floorboards, the door banging against the wall, the loud click of the light switch.
+
+7–10 s — Both sit on the edge of the bed, shoulder to shoulder. Over-the-shoulder shot: the phone screen is solid chroma green. Close-ups: disbelief, silence, a slow grin spreading on both faces, they look at each other. Sound: almost silent, only rain, the bed creaking, two people breathing.
+
+10–14 s — Explosion of joy: they jump on the bed, hug, spin around, dance in their sleepwear, a pillow flies through the frame, the broom clatters to the floor, they laugh and shout without words. Fast handheld camera. Sound: loud bed springs squeaking, thumping feet, the pillow whooshing past, the broom clattering on the floor, wild laughter and joyful shouting.
+
+14–17 s — Exterior again, exactly the same camera position and framing as the opening shot. The camera slowly pulls back: one after another, lights switch on in different apartments of the building as neighbours wake up, a curtain is pulled aside, a window opens. Sound: muffled cheering from the third floor, rain, a light switch clicking, a window creaking open, a dog barking somewhere in the building, a neighbour knocking on a wall.
+
+17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds. Sound: rain, the dog barks one last time, then quiet.
+```
+
 ## Idee 4 – „Der Wettlauf zur Tür“
 ```
-Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image, also not on the parcel. Audio: a doorbell, footsteps thundering on wooden stairs, tearing cardboard, crackling bubble wrap, gasps, joyful screaming and laughter without words, a happy dog barking; no music. Nobody speaks a single word in the entire clip.
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image, also not on the parcel. Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design: a loud doorbell, footsteps thundering on wooden stairs, the front door opening, tearing cardboard, crackling bubble wrap, the soft scrape of the card sleeve, gasps, joyful screaming and laughter without words, a happy dog barking and its claws on the floor. No music. Nobody speaks a single word in the entire clip.
 
 Characters: Lena, early thirties, auburn hair in a messy bun, oversized knit sweater, jeans, socks. Tim, her brother, early thirties, short brown hair, glasses, hoodie, sweatpants, socks. A golden retriever.
 
@@ -47,7 +71,7 @@ Characters: Lena, early thirties, auburn hair in a messy bun, oversized knit swe
 
 ## Idee 5 – „Der Schuhkarton“
 ```
-Film from a live-action contemporary family drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric, dust and light. Real time; the only slow motion in the whole clip is the falling shoebox and the flying cards from 0 to 3 s. No black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them. Audio: a soft thud, hundreds of cards fluttering, dust, a creaking wooden floor, gasps, laughter and joyful screaming without words; no music. Nobody speaks a single word in the entire clip.
+Film from a live-action contemporary family drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric, dust and light. Real time; the only slow motion in the whole clip is the falling shoebox and the flying cards from 0 to 3 s. No black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them. Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design: the shoebox scraping off the shelf, a deep slowed-down thud, hundreds of cards fluttering and whooshing through the air, the soft tap of the single card landing, creaking floorboards, coughing in the dust, gasps, laughter and joyful screaming without words, cards raining down like confetti. No music. Nobody speaks a single word in the entire clip.
 
 Characters: Sarah, mid thirties, long dark hair in a ponytail, flannel shirt over a white t-shirt. Ben, her younger brother, late twenties, short reddish hair, beard, denim jacket. Both have dusty hands; they are clearing out their parents' attic.
 
