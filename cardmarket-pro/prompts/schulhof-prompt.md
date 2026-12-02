@@ -43,3 +43,25 @@ Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and
 
 12–15 s — The transition: the graded card from image 3 slips out of Luis's hand and floats towards the camera in one smooth arc, a faint turquoise shimmer along its edges, turning around its own axis and flipping to its back: the card back from image 2 with the turquoise emblem, glowing brighter and brighter, stopping perfectly straight and centred, filling most of the frame, held completely still for the last 1 second. Sound: a soft rising magical shimmer, a smooth whoosh, a deep soft bass swell when the glowing emblem stops in the centre.
 ```
+
+## Fassung 3 – ohne jede Sprache („Eines Tages …“ kommt in der Nachbearbeitung)
+```
+Film from a live-action contemporary coming-of-age feature, 15 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no brand names, no school names or signs anywhere in the image, and no logos except the turquoise emblem on the card back from image 2. The phone screen shows only the dragon card from image 1, large and bright, filling the whole screen, with no app interface, no text, no buttons and no icons.
+
+Characters: Luis, 12 years old, messy light-brown hair, freckles, green rain jacket over a grey hoodie, backpack. Emil, his best friend, 12 years old, short black curly hair, round glasses, yellow hoodie, backpack. Later, the same two friends grown up, around 28 years old, clearly recognisable: Luis with the same light-brown hair and freckles, Emil with the same black curls and round glasses.
+Reference images: the trading card is exactly the dragon card from image 1 (front) and image 2 (back: dark teal with the turquoise emblem in the centre). The graded version is exactly the card in the clear acrylic slab from image 3, with a blank white label without any text.
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. Nobody speaks a single word in the entire clip, no dialogue and no whispering; only ambient sounds, sound effects and non-verbal reactions.
+
+0–2 s — Hook: a loud school bell rings, the doors of a red-brick school burst open and a flood of children pours out into a sunny autumn schoolyard full of chestnut trees and fallen leaves. Low, fast handheld camera pushing through the running crowd towards two boys standing apart by an old stone wall. Sound: the shrill bell, doors banging, children shouting and laughing, sneakers on asphalt.
+
+2–4 s — Luis glances left and right like a secret agent, then pulls his phone out of his jacket and holds it up for Emil. Over-the-shoulder shot: the phone screen shows the dragon card from image 1, glowing bright and sharp, fully visible, no fingers covering it. Sound: the schoolyard noise fades into the background, rustling jacket.
+
+4–6 s — Close-up on Emil: his eyes go wide behind his glasses, his mouth falls open. Behind him two other children sneak closer and peek curiously over his shoulder. Sound: a soft gasp, leaves crunching under feet.
+
+6–8 s — Shot from behind Luis, over his shoulder, his face not visible: he looks dreamily at the phone in silence, lost in a daydream, his mouth not visible. The camera slowly pushes in towards the phone screen with the dragon card. Sound: a soft wind through the chestnut trees, a deep magical swell building.
+
+8–12 s — Time leap: the dragon card on the phone screen fills the frame for a moment and dissolves in a soft flare of light into the future: a bright modern apartment, years later. Luis and Emil, now grown men around 28, sit side by side on a sofa. Luis holds the graded dragon card from image 3 in his hands, they look at it and then at each other with the same wide-eyed grin as back then, and bump fists. Slow dolly in. Sound: a whoosh through time, then a quiet room, a happy laugh, the soft tap of the fist bump.
+
+12–15 s — The transition: the graded card from image 3 slips out of Luis's hand and floats towards the camera in one smooth arc, a faint turquoise shimmer along its edges, turning around its own axis and flipping to its back: the card back from image 2 with the turquoise emblem, glowing brighter and brighter, stopping perfectly straight and centred, filling most of the frame, held completely still for the last 1 second. Sound: a soft rising magical shimmer, a smooth whoosh, a deep soft bass swell when the glowing emblem stops in the centre.
+```
