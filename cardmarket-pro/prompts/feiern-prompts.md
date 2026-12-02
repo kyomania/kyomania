@@ -134,3 +134,10 @@ Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and
 
 17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds. Sound: rain, the dog barks one last time, then quiet.
 ```
+
+## Idee 3 – Fassung 4 (Malik ersetzt durch Finn)
+Bild 2 – Finn:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, true-to-life skin texture, natural pores, subtle film grain. Full-body photo of Finn, a German man in his late twenties, stocky build, shaggy red-brown hair, full short beard, freckles, sleepy good-natured face, oversized faded olive-green hoodie, red-and-navy plaid pyjama trousers, barefoot, standing relaxed, front view, looking into the camera. Plain seamless light-grey studio background, soft even daylight, no props, no text, no logos. Correct anatomy: two arms, two hands with five fingers each. Vertical 3:4.
+```
+Im Videoprompt Fassung 3 ist überall „Malik“ durch „Finn“ ersetzt und die Beschreibung angepasst (siehe Chat).
