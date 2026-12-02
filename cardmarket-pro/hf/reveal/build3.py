@@ -75,11 +75,10 @@ for k,f in enumerate(fr):
     if k==len(fr)-1: cv2.imwrite(f'{name}_end.png',o)
 p.stdin.close();p.wait()
 T=len(fr)/FPS;L=LASER0
+fl_all=None
 fl=[f"[0:a]aresample=48000,apad=whole_dur={T},atrim=0:{T},aformat=channel_layouts=stereo[b]",
 f"aevalsrc='0.22*sin(2*PI*(2600-1900*t/0.75)*t)*min(1,t*20)*max(0,1-t/0.8)+0.12*(random(0)-0.5)*max(0,1-t/0.8)':s=48000:d=0.85,highpass=f=500,adelay={int(L*1000)}|{int(L*1000)},aformat=channel_layouts=stereo[l]",
-f"aevalsrc='0.9*sin(2*PI*46*t)*exp(-2.5*t)+0.45*sin(2*PI*92*t)*exp(-5*t)+0.25*(random(0)-0.5)*exp(-18*t)':s=48000:d=2.2,adelay={int((L+LDUR)*1000)}|{int((L+LDUR)*1000)},aformat=channel_layouts=stereo[m]",
-f"aevalsrc='0.10*(sin(2*PI*3520*t)+sin(2*PI*4186*t)+sin(2*PI*5274*t))*exp(-3*t)*(0.6+0.4*sin(2*PI*18*t))':s=48000:d=1.2,adelay={int((L+LDUR+0.3)*1000)}|{int((L+LDUR+0.3)*1000)},aformat=channel_layouts=stereo[h]",
-f"[b][l][m][h]amix=4:normalize=0,atrim=0:{T},afade=t=out:st={T-0.5}:d=0.5,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[o]"]
+f"[b][l]amix=2:normalize=0,atrim=0:{T},afade=t=out:st={T-0.5}:d=0.5,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[o]"]
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'{name}.mp4','-filter_complex',';'.join(fl),'-map','[o]','-ac','2',f'{name}_a.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'{name}_v.mp4','-i',f'{name}_a.wav','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-shortest','-movflags','+faststart',f'{name}_final.mp4'],check=True)
 qs=Q[int(np.argmin(np.abs(np.array(F)-settle))):];acc=np.abs(qs[2:]-2*qs[1:-1]+qs[:-2]).max()
