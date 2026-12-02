@@ -221,3 +221,33 @@ Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and
 
 17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window with the curved pediment sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds. Sound: rain, the dog barks one last time, then quiet.
 ```
+
+## Idee 3 – Fassung 8 (Karte auf dem Handy, am nächsten Morgen müde und glücklich vor der Karte), 24 s
+Referenzen: 1 Jonas · 2 Finn · 3 Haus · 4 Zimmer · 5 gegradete Drachen-Karte (Produktfoto, mit „Karte vorne“ erzeugt)
+```
+Film from a live-action contemporary comedy-drama feature, 24 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names, no house numbers anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them.
+
+Reference images: Jonas is exactly the man from image 1 (short messy dark-blond hair, stubble, grey t-shirt, dark grey sweatpants). Finn is exactly the man from image 2 (stocky, shaggy red-brown hair, full short beard, freckles, oversized olive-green hoodie, red-and-navy plaid pyjama trousers, barefoot). The building is exactly the building from image 3, the lit window is its middle window on the first upper floor with the curved pediment. The bedroom is exactly the room from image 4, it is the room behind that window. The graded trading card is exactly the card in the clear acrylic slab from image 5, with a blank white label without any text.
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. The only spoken word in the entire clip is one single loud German "Neeein!" at 4 s; apart from that nobody says any word, only non-verbal laughter, joyful shouting and yawning.
+
+0–2.5 s — Exterior, 3 a.m., the building from image 3 exactly as in the image: cobbled street, light drizzle, the old lantern street lamp on the left. Every window is dark except the middle window on the first upper floor with the curved pediment, lit only by a faint cold blue phone glow behind the white curtain. Slow, steady drone push-in towards that window. Sound: soft steady rain, a distant car passing on wet cobblestones, the faint buzz of the street lamp.
+
+2.5–4.5 s — Inside the dark bedroom from image 4: Jonas sits up in bed next to the window. His face is lit only by the phone in his hands (the screen faces away from the camera), the blue light falls on the white curtain. His eyes go wide, he freezes, then screams one single loud "Neeein!". Sound: rain against the window, the duvet rustling, then the scream echoing in the small room.
+
+4.5–6 s — The door flies open: Finn bursts in, half asleep, hair wild, holding the broom from the corner like a weapon, and slaps on the ceiling light. Handheld camera, real time. Sound: hurried bare footsteps on creaking floorboards, the door banging against the wall, the loud click of the light switch.
+
+6–7 s — Both sit on the edge of the bed, shoulder to shoulder. Jonas silently holds the phone up towards Finn's face to show him the card.
+
+7–8.5 s — Close-up from Finn's point of view: the phone, held steady in Jonas's hand, fills most of the frame, the screen faces the camera straight on and is solid chroma green, fully visible, no fingers covering it. Sound: rain, two people breathing.
+
+8.5–10 s — Close-ups: Finn stares at the screen in disbelief, looks at Jonas, back at the screen, a slow grin spreading on both faces. Sound: almost silent, the bed creaking.
+
+10–12.5 s — Explosion of joy: they jump on the bed, hug, spin around, dance in their sleepwear, a pillow flies through the frame, the broom clatters to the floor, they laugh and shout without words. Fast handheld camera. Sound: loud bed springs squeaking, thumping feet, the pillow whooshing past, the broom clattering on the floor, wild laughter and joyful shouting.
+
+12.5–15.5 s — Exterior again, exactly the same camera position and framing as the opening shot. Their window on the first upper floor now glows warm and bright. The camera slowly pulls back: one after another, lights switch on in other windows of the building and of the neighbouring buildings as neighbours wake up, a curtain is pulled aside, a window opens. Sound: muffled cheering from the first floor, rain, a light switch clicking, a window creaking open, a dog barking somewhere in the building, a neighbour knocking on a wall.
+
+15.5–21 s — The next morning, soft grey daylight, the rain has stopped: a small old-fashioned shared-flat kitchen in the same Altbau, white tiles, a wooden table by the window. Jonas and Finn sit side by side at the table, completely exhausted after the sleepless night: dark circles under their eyes, hair sticking out in every direction, still in the same clothes, Finn resting his head heavily on one hand, Jonas yawning. Two big steaming coffee mugs. Between them, standing upright on the table and leaning against the fruit bowl, the graded card from image 5. Both look at it with tired, blissfully happy smiles, then clink their coffee mugs together without a word. Slow dolly in. Sound: a ticking kitchen clock, birds outside, a coffee machine gurgling, a big yawn, the soft clink of the mugs, a tired happy laugh.
+
+21–24 s — Close-up: the graded card from image 5 stands in the exact centre of the frame, perfectly sharp, morning light glinting on the clear acrylic; behind it Jonas and Finn are softly out of focus, smiling. No camera movement in the last 2 seconds. Sound: the clock ticking, birds, quiet.
+```
