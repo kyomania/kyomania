@@ -282,3 +282,42 @@ Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and
 
 20.5–24 s — The transition: the graded card from image 5 gently lifts off the table as if by magic, a faint turquoise shimmer around its edges, and floats towards the camera in one smooth, elegant arc, slowly rotating as it comes closer, Jonas and Finn watching it with open mouths in the soft-focus background. While turning, it flips around and shows its back through the clear acrylic: the card back from image 6 with the turquoise emblem. The card stops perfectly straight and centred, its back with the emblem filling most of the frame, and holds completely still for the last 1 second. Sound: a soft rising magical shimmer, a smooth whoosh as the card flies past the coffee mugs, a deep soft bass swell when the emblem stops in the centre.
 ```
+
+## Idee 4 – Bildprompts und Fassung 2 (mit der Drachen-Karte)
+Referenzen: 1 Lena · 2 Tim · 3 Hund · 4 Flur mit Treppe · 5 Drachen-Karte vorne · 6 Drachen-Karte hinten
+Bild 1 – Lena:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, true-to-life skin texture, natural pores, subtle film grain. Full-body photo of Lena, a German woman in her early thirties, auburn hair in a messy bun, a few freckles, lively warm face, oversized cream knit sweater, light blue jeans, thick grey wool socks, standing relaxed, front view, looking into the camera. Plain seamless light-grey studio background, soft even daylight, no props, no text, no logos. Correct anatomy: two arms, two hands with five fingers each. Vertical 3:4.
+```
+Bild 2 – Tim:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, true-to-life skin texture, natural pores, subtle film grain. Full-body photo of Tim, Lena's brother, a German man in his early thirties, short brown hair, round tortoiseshell glasses, clean-shaven, slim, navy blue hoodie, grey sweatpants, white socks, standing relaxed, front view, looking into the camera. Plain seamless light-grey studio background, soft even daylight, no props, no text, no logos. Correct anatomy: two arms, two hands with five fingers each. Vertical 3:4.
+```
+Bild 3 – Hund:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, subtle film grain, true-to-life fur. Full-body photo of a friendly young golden retriever with a shiny light-golden coat, sitting upright, tongue out, looking into the camera, plain red-brown leather collar without any tag. Plain seamless light-grey studio background, soft even daylight, no text, no logos. Vertical 3:4.
+```
+Bild 4 – Flur mit Treppe:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65 with an anamorphic lens, subtle film grain. Interior of a bright, cosy German family house on a Saturday morning: the entrance hall with a wooden staircase with a white banister coming down on the left, the solid wooden front door with a small frosted glass window on the right, warm oak floorboards, a runner rug, a coat rack with jackets, a shoe bench, a few framed abstract pictures, soft morning sunlight falling through the door glass. Seen from a low angle at the bottom of the stairs. No people, no text, no letters, no logos. Vertical 3:4.
+```
+Videoprompt Idee 4, Fassung 2:
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs; the dog has exactly four legs. No text, no letters, no brand names anywhere in the image, also not on the parcel, and no logos except the turquoise emblem on the card back from image 6.
+
+Reference images: Lena is exactly the woman from image 1 (auburn hair in a messy bun, cream knit sweater, jeans, grey wool socks). Tim is exactly the man from image 2 (short brown hair, round glasses, navy hoodie, grey sweatpants, white socks). The dog is exactly the golden retriever from image 3. The hallway and staircase are exactly as in image 4. The trading card is exactly the dragon card from image 5 (front) and image 6 (back: dark teal with the turquoise emblem in the centre).
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. Nobody speaks a single word in the entire clip, only non-verbal gasps, joyful screaming and laughter.
+
+0–2 s — A loud doorbell rings. Low angle from the bottom of the staircase in the hallway from image 4, Saturday morning: Lena and Tim sprint down the stairs at the same time, elbowing and pushing each other like children; Tim jumps the last three steps. Sound: the doorbell, footsteps thundering on the wooden stairs, the banister creaking, a playful shove.
+
+2–4 s — They reach the front door together and both grab a small padded cardboard parcel from a delivery person, of whom we only see the arms and a friendly smile from behind; the delivery person leaves. A short tug of war over the parcel, the golden retriever squeezes between their legs. Sound: the front door opening, street noise for a moment, cardboard crinkling, the dog's claws clicking on the floor.
+
+4–8 s — Suddenly calm and careful: they sit side by side on the bottom step and open the parcel together with slightly trembling hands: cardboard, bubble wrap, and finally a single trading card in a clear protective sleeve, lying face down. Sound: tearing tape, crackling bubble wrap, two people holding their breath.
+
+8–11 s — Lena turns it over: close-up of the dragon card from image 5, shimmering holo foil in the morning light. Both stare in silence, mouths open. Sound: almost silent, a soft gasp, the plastic sleeve rustling.
+
+11–15 s — Explosion of joy: they scream without words, jump up, hug, spin around in the hallway, the golden retriever jumps around them and barks. Handheld camera, real time. Sound: joyful screaming and laughter, thumping feet, happy barking, a jacket falling off the coat rack.
+
+15–20 s — Calm ending: both sit on the stairs again, morning sun streaming through the open front door, the dog lying at their feet. Lena holds the card up against the light and slowly turns it to its back: the card back from image 6, dark teal with the turquoise emblem, fills the centre of the frame, held perfectly still for the last 2 seconds, no camera movement, emblem clearly visible in the centre. Sound: birds outside, the dog sighing contentedly, a soft rising shimmer as the emblem comes into view.
+```
