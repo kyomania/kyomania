@@ -193,3 +193,31 @@ Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and
 
 17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window with the curved pediment sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds. Sound: rain, the dog barks one last time, then quiet.
 ```
+
+## Idee 3 – Fassung 7 (ohne Ordner, ohne Ständer; Karte nur auf dem Handy, gegradet, Einsatz in der Nachbearbeitung)
+Referenzen: 1 Jonas · 2 Finn · 3 Haus · 4 Zimmer. Handy-Großaufnahme bei 8–9,5 s für die gegradete Drachen-Karte.
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names, no house numbers anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them.
+
+Reference images: Jonas is exactly the man from image 1 (short messy dark-blond hair, stubble, grey t-shirt, dark grey sweatpants). Finn is exactly the man from image 2 (stocky, shaggy red-brown hair, full short beard, freckles, oversized olive-green hoodie, red-and-navy plaid pyjama trousers, barefoot). The building is exactly the building from image 3, the lit window is its middle window on the first upper floor with the curved pediment. The bedroom is exactly the room from image 4, it is the room behind that window.
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. The only spoken word in the entire clip is one single loud German "Neeein!" at 4 s; apart from that nobody says any word, only non-verbal laughter and joyful shouting.
+
+0–3 s — Exterior, 3 a.m., the building from image 3 exactly as in the image: cobbled street, light drizzle, the old lantern street lamp on the left. Every window is dark except the middle window on the first upper floor with the curved pediment, lit only by a faint cold blue phone glow behind the white curtain. Slow, steady drone push-in towards that window. Sound: soft steady rain, a distant car passing on wet cobblestones, the faint buzz of the street lamp.
+
+3–5 s — Inside the dark bedroom from image 4: Jonas sits up in bed next to the window. His face is lit only by the phone in his hands (the screen faces away from the camera), the blue light falls on the white curtain. His eyes go wide, he freezes, then screams one single loud "Neeein!". Sound: rain against the window, the duvet rustling, then the scream echoing in the small room.
+
+5–7 s — The door flies open: Finn bursts in, half asleep, hair wild, holding the broom from the corner like a weapon, and slaps on the ceiling light. Handheld camera, real time. Sound: hurried bare footsteps on creaking floorboards, the door banging against the wall, the loud click of the light switch.
+
+7–8 s — Both sit on the edge of the bed, shoulder to shoulder. Jonas silently holds the phone up towards Finn's face.
+
+8–9.5 s — Close-up from Finn's point of view: the phone, held steady in Jonas's hand, fills most of the frame, the screen faces the camera straight on and is solid chroma green, fully visible, no fingers covering it. Sound: rain, two people breathing.
+
+9.5–11 s — Close-ups: Finn stares at the screen in disbelief, looks at Jonas, back at the screen, a slow grin spreading on both faces. Sound: almost silent, the bed creaking.
+
+11–14 s — Explosion of joy: they jump on the bed, hug, spin around, dance in their sleepwear, a pillow flies through the frame, the broom clatters to the floor, they laugh and shout without words. Fast handheld camera. Sound: loud bed springs squeaking, thumping feet, the pillow whooshing past, the broom clattering on the floor, wild laughter and joyful shouting.
+
+14–17 s — Exterior again, exactly the same camera position and framing as the opening shot. Their window on the first upper floor now glows warm and bright. The camera slowly pulls back: one after another, lights switch on in other windows of the building and of the neighbouring buildings as neighbours wake up, a curtain is pulled aside, a window opens. Sound: muffled cheering from the first floor, rain, a light switch clicking, a window creaking open, a dog barking somewhere in the building, a neighbour knocking on a wall.
+
+17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window with the curved pediment sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds. Sound: rain, the dog barks one last time, then quiet.
+```
