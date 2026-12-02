@@ -103,3 +103,34 @@ Bild 4 – WG-Zimmer bei Nacht:
 ```
 Film still from a live-action feature, shot on ARRI Alexa 65 with an anamorphic lens, subtle film grain. Interior at night: a small, lived-in shared-flat bedroom in an old German apartment, unmade bed with a rumpled grey duvet against the wall, a white door on the right, a tall window with dark rain-streaked glass, a desk chair with clothes thrown over it, a few plants, a broom leaning in the corner. Almost dark, only blue night light from the window. No people, no text, no posters with writing, no logos. Vertical 3:4.
 ```
+
+## Idee 3 – Fassung 3 (mit Sammelordner und Lücke)
+Referenzen: Bild 1 Jonas · Bild 2 Malik · Bild 3 Haus · Bild 4 Zimmer · Bild 5 Sammelordner.
+Die gesuchte Karte erscheint in der Nachbearbeitung im echten App-Bildschirm (grüner Screen), z. B. die Drachen-Karte von vorne.
+
+Bild 5 – Sammelordner:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, subtle film grain. Top-down close-up of an open, well-used trading card binder lying on a rumpled grey duvet at night, lit only by a soft cold blue glow. Two facing pages with nine clear plastic pockets each, every pocket filled with a colourful painted fantasy trading card (dragons, wizards, phoenixes, griffins, castles, no text on any card) – except the single pocket in the exact centre of the right page, which is empty. No hands, no people, no text, no logos. Vertical 3:4.
+```
+Videoprompt Fassung 3:
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names, no house numbers anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them.
+
+Reference images: Jonas is exactly the man from image 1 (short messy dark-blond hair, three-day stubble, grey t-shirt). Malik is exactly the man from image 2 (curly black hair, tall and lanky, oversized plain black t-shirt, light blue boxer shorts, barefoot). The building is exactly the building from image 3. The bedroom is exactly the room from image 4. The open trading card binder is exactly the binder from image 5, with one single empty pocket in the centre of the right page.
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. The only spoken word in the entire clip is one single loud German "Neeein!" at 4 s; apart from that nobody says any word, only non-verbal laughter and joyful shouting.
+
+0–3 s — Exterior, 3 a.m., the building from image 3: light drizzle, wet cobblestones, a single warm street lamp. Every window is dark except one on the third floor, lit only by a faint cold flicker of phone light. Slow, steady drone push-in towards that window. Sound: soft steady rain, a distant car passing on wet asphalt, the faint buzz of the street lamp.
+
+3–5 s — Inside the dark bedroom from image 4: Jonas sits up in bed, the open binder from image 5 lies next to him on the duvet. His face is lit only by the phone in his hands (the screen faces away from the camera). His eyes go wide, he freezes, then screams one single loud "Neeein!". Sound: rain against the window, the duvet rustling, then the scream echoing in the small room.
+
+5–7 s — The door flies open: Malik bursts in, half asleep, hair wild, holding the broom from the corner like a weapon, and slaps on the ceiling light. Handheld camera, real time. Sound: hurried bare footsteps on creaking floorboards, the door banging against the wall, the loud click of the light switch.
+
+7–10 s — Both sit on the edge of the bed, shoulder to shoulder. Jonas taps the single empty pocket in the centre of the binder, then turns the phone towards Malik. Over-the-shoulder shot: the phone screen is solid chroma green. Close-ups: Malik looks from the empty pocket to the phone and back, disbelief, a slow grin spreading on both faces, they look at each other. Sound: almost silent, only rain, the bed creaking, a finger tapping on the plastic pocket, two people breathing.
+
+10–14 s — Explosion of joy: they jump on the bed, hug, spin around, dance in their sleepwear, a pillow flies through the frame, the broom clatters to the floor, the binder bounces on the duvet, they laugh and shout without words. Fast handheld camera. Sound: loud bed springs squeaking, thumping feet, the pillow whooshing past, the broom clattering on the floor, wild laughter and joyful shouting.
+
+14–17 s — Exterior again, exactly the same camera position and framing as the opening shot. The camera slowly pulls back: one after another, lights switch on in different apartments of the building as neighbours wake up, a curtain is pulled aside, a window opens. Sound: muffled cheering from the third floor, rain, a light switch clicking, a window creaking open, a dog barking somewhere in the building, a neighbour knocking on a wall.
+
+17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds. Sound: rain, the dog barks one last time, then quiet.
+```
