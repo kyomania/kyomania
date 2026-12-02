@@ -9,7 +9,7 @@ Referenz für die Kartenrückseite: das Bild „Karte hinten“ aus der Drachen�
 ```
 Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them. Audio: night ambience, rain, a creaking floor, a door, laughter and joyful shouting without words, a dog barking in the distance; no music. The only spoken word in the entire clip is one single loud German "Neeein!" at 4 s; apart from that nobody says any word.
 
-Characters: Jonas, late twenties, short messy dark-blond hair, three-day stubble, grey t-shirt, sitting in bed. Malik, late twenties, curly black hair, tall and lanky, boxer shorts and an oversized faded band-free black t-shirt, barefoot.
+Characters: Jonas, late twenties, short messy dark-blond hair, three-day stubble, grey t-shirt, sitting in bed. Malik, late twenties, curly black hair, tall and lanky, boxer shorts and an oversized plain black t-shirt, barefoot.
 
 0–3 s — Exterior, 3 a.m.: a quiet four-storey old apartment building in a German city street at night, light drizzle, a single warm street lamp, wet cobblestones. Every window is dark except one on the third floor, lit only by a faint cold flicker of phone light. Slow, steady drone push-in towards that window.
 
@@ -60,4 +60,22 @@ Characters: Sarah, mid thirties, long dark hair in a ponytail, flannel shirt ove
 9–14 s — Burst of joy: they jump up, grab handfuls of the other cards and throw them into the air like confetti, laugh, hug and fall backwards onto the old rug, still laughing. Handheld camera.
 
 14–20 s — Calm ending: the cards slowly settle. Sarah gently lays the griffin card face down back into the sunbeam on the wooden floor: the card back from the reference image, dark teal with the turquoise emblem. The camera slowly cranes down and pushes in until the card back fills the centre of the frame, then holds perfectly still for the last 2 seconds, emblem clearly visible in the centre.
+```
+
+## Idee 3 – Referenzbilder (3:4)
+Bild 1 – Jonas:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, true-to-life skin texture, natural pores, subtle film grain. Full-body photo of Jonas, a German man in his late twenties, short messy dark-blond hair, three-day stubble, friendly tired face, plain grey t-shirt and dark grey sweatpants, barefoot, standing relaxed, front view, looking into the camera. Plain seamless light-grey studio background, soft even daylight, no props, no text, no logos. Correct anatomy: two arms, two hands with five fingers each. Vertical 3:4.
+```
+Bild 2 – Malik:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65, true-to-life skin texture, natural pores, subtle film grain. Full-body photo of Malik, a man in his late twenties, curly black hair, tall and lanky, warm brown skin, playful expression, oversized plain black t-shirt, light blue boxer shorts, barefoot, standing relaxed, front view, looking into the camera. Plain seamless light-grey studio background, soft even daylight, no props, no text, no logos. Correct anatomy: two arms, two hands with five fingers each. Vertical 3:4.
+```
+Bild 3 – Haus bei Nacht:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65 with an anamorphic lens, subtle film grain. Exterior at 3 a.m.: the front of a quiet four-storey old apartment building (German Altbau with stucco and tall windows) on a city street at night, light drizzle, wet cobblestones reflecting a single warm street lamp. All windows are dark except one window on the third floor in the exact centre of the image, lit only by a faint cold blue phone glow. Slightly low angle, straight-on, calm and cinematic. No people, no text, no signs, no logos, no house numbers. Vertical 3:4.
+```
+Bild 4 – WG-Zimmer bei Nacht:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65 with an anamorphic lens, subtle film grain. Interior at night: a small, lived-in shared-flat bedroom in an old German apartment, unmade bed with a rumpled grey duvet against the wall, a white door on the right, a tall window with dark rain-streaked glass, a desk chair with clothes thrown over it, a few plants, a broom leaning in the corner. Almost dark, only blue night light from the window. No people, no text, no posters with writing, no logos. Vertical 3:4.
 ```
