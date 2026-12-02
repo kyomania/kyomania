@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(fonts/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:I;src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:I;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:D;src:url(fonts/InterDisplay-Bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:522px;height:1117px;overflow:hidden;background:#080f14;font-family:I,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#status{top:14px;left:0;right:0;height:22px}
+#time{left:34px;top:0;font-weight:600;font-size:17px;letter-spacing:-.2px}
+#icons{right:28px;top:3px;display:flex;gap:7px;align-items:center}
+#bar{top:62px;left:0;right:0;height:40px}
+#back{left:20px;top:6px;width:28px;height:28px}
+#logo{left:50%;top:9px;height:22px;transform:translateX(-50%)}
+#ok{top:122px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#4ade80,#16a34a);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(34,197,94,.16),0 0 40px rgba(34,197,94,.45)}
+#h1{top:196px;left:0;right:0;text-align:center;font-family:D;font-weight:700;font-size:27px;letter-spacing:-.4px}
+#sub{top:233px;left:0;right:0;text-align:center;font-size:14px;color:#8fa7ad}
+#cardwrap{top:268px;left:50%;transform:translateX(-50%);width:262px;height:376px;border-radius:14px;background:radial-gradient(ellipse at 50% 50%,rgba(45,212,191,.22),rgba(45,212,191,0) 70%)}
+#slab{left:50%;top:4px;transform:translateX(-50%);height:368px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+#title{top:660px;left:28px;right:28px;font-family:D;font-weight:700;font-size:22px;letter-spacing:-.3px}
+#meta{top:690px;left:28px;right:28px;font-size:14px;color:#8fa7ad}
+#paid{top:722px;left:20px;right:20px;height:54px;border-radius:14px;background:#0f1d23;border:1px solid #17303a}
+#paid .l{left:16px;top:17px;font-size:15px;color:#b9cbd0}
+#paid .r{right:16px;top:12px;font-family:D;font-weight:700;font-size:24px;color:#5eead4}
+.row{left:20px;right:20px;height:50px;border-radius:14px;background:#0c171c;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;color:#d6e4e7}
+.row .ic{width:30px;height:30px;border-radius:9px;background:rgba(45,212,191,.14);display:grid;place-items:center;flex:none}
+.row b{font-weight:600;color:#fff}
+#r1{top:736px}#r2{top:794px}#r3{top:852px}
+#btn{top:938px;left:20px;right:20px;height:54px;border-radius:16px;background:#2dd4bf;color:#04201d;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+#home{bottom:9px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#e6eef0;opacity:.85}
+svg.t{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#heart{right:22px;top:69px}
+#wish{top:632px;left:28px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(251,113,133,.14);color:#fecdd3;font-weight:600;font-size:14px}
+#stats{top:690px;left:20px;right:20px;height:84px;border-radius:14px;background:#0c171c;display:flex}
+#stats div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#stats div+div{border-left:1px solid #17303a}
+#stats b{font-family:D;font-weight:700;font-size:20px}
+#stats span{font-size:13px;color:#8fa7ad}
+#btn2{top:946px;left:20px;right:20px;height:50px;border-radius:16px;border:1.5px solid #2dd4bf;color:#5eead4;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div id="status" class="abs">
+ <div id="time" class="abs">12:41</div>
+ <div id="icons" class="abs">
+  <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.2l2.3-2.6a3.3 3.3 0 0 0-4.6 0z" fill="#fff"/><path d="M3.6 6.4a6.2 6.2 0 0 1 8.8 0l-1.5 1.7a4 4 0 0 0-5.8 0z" fill="#fff"/><path d="M1.3 3.8a9.6 9.6 0 0 1 13.4 0l-1.5 1.7a7.4 7.4 0 0 0-10.4 0z" fill="#fff"/></svg>
+  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="#fff" fill="none" opacity=".5"/><rect x="2.5" y="2.5" width="15" height="8" rx="2" fill="#fff"/><rect x="24" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg>
+ </div>
+</div>
+<div id="bar" class="abs">
+ <svg id="back" class="abs" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+ <img id="logo" class="abs" src="logo-white-on-dark.png">
+</div>
+<div id="cardwrap" class="abs" style="top:112px;width:300px;height:430px"><img id="slab" class="abs" src="slab.png" style="height:420px"></div>
+<div id="title" class="abs" style="top:562px">Blue-Eyes White Dragon</div>
+<div id="meta" class="abs" style="top:594px">PSA 10 · Gem Mint · Limited Edition · German</div>
+<div id="heart" class="abs"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fb7185" stroke="#fb7185" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg></div>
+<div id="wish" class="abs"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fb7185"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg><span>Saved to your Wishlist</span></div>
+<div id="stats" class="abs"><div><b>24</b><span>offers</span></div><div><b>4.9 ★</b><span>top sellers</span></div><div><b>1,280</b><span>collectors</span></div></div>
+<div id="r1" class="row abs" style="top:806px"><div class="ic"><svg class="t" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg></div><div><b>Buyer Protection</b> · seller is paid when your card arrives</div></div>
+<div id="btn" class="abs" style="top:880px">Make an offer<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04201d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+<div id="btn2" class="abs">Notify me about new offers</div>
+<div id="home" class="abs"></div>
+</body></html>
