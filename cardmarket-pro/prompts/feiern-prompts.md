@@ -321,3 +321,26 @@ Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and
 
 15–20 s — Calm ending: both sit on the stairs again, morning sun streaming through the open front door, the dog lying at their feet. Lena holds the card up against the light and slowly turns it to its back: the card back from image 6, dark teal with the turquoise emblem, fills the centre of the frame, held perfectly still for the last 2 seconds, no camera movement, emblem clearly visible in the centre. Sound: birds outside, the dog sighing contentedly, a soft rising shimmer as the emblem comes into view.
 ```
+
+Videoprompt Idee 4, Fassung 3 (Logo der Karte kommt in einer Transition zum Vorschein):
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs; the dog has exactly four legs. No text, no letters, no brand names anywhere in the image, also not on the parcel, and no logos except the turquoise emblem on the card back from image 6.
+
+Reference images: Lena is exactly the woman from image 1 (auburn hair in a messy bun, cream knit sweater, jeans, grey wool socks). Tim is exactly the man from image 2 (short brown hair, round glasses, navy hoodie, grey sweatpants, white socks). The dog is exactly the golden retriever from image 3. The hallway and staircase are exactly as in image 4. The trading card is exactly the dragon card from image 5 (front) and image 6 (back: dark teal with the turquoise emblem in the centre).
+
+Sound: rich, clearly audible, cinematic sound effects throughout, mixed loud and present, like a feature film sound design. No music. Nobody speaks a single word in the entire clip, only non-verbal gasps, joyful screaming and laughter.
+
+0–2 s — A loud doorbell rings. Low angle from the bottom of the staircase in the hallway from image 4, Saturday morning: Lena and Tim sprint down the stairs at the same time, elbowing and pushing each other like children; Tim jumps the last three steps. Sound: the doorbell, footsteps thundering on the wooden stairs, the banister creaking, a playful shove.
+
+2–4 s — They reach the front door together and both grab a small padded cardboard parcel from a delivery person, of whom we only see the arms and a friendly smile from behind; the delivery person leaves. A short tug of war over the parcel, the golden retriever squeezes between their legs. Sound: the front door opening, street noise for a moment, cardboard crinkling, the dog's claws clicking on the floor.
+
+4–8 s — Suddenly calm and careful: they sit side by side on the bottom step and open the parcel together with slightly trembling hands: cardboard, bubble wrap, and finally a single trading card in a clear protective sleeve, lying face down. Sound: tearing tape, crackling bubble wrap, two people holding their breath.
+
+8–11 s — Lena turns it over: close-up of the dragon card from image 5, shimmering holo foil in the morning light. Both stare in silence, mouths open. Sound: almost silent, a soft gasp, the plastic sleeve rustling.
+
+11–15 s — Explosion of joy: they scream without words, jump up, hug, spin around in the hallway, the golden retriever jumps around them and barks. Handheld camera, real time. Sound: joyful screaming and laughter, thumping feet, happy barking, a jacket falling off the coat rack.
+
+15–17 s — Calm moment: both sit on the stairs again, morning sun streaming through the open front door, the dog lying at their feet. Lena holds the dragon card up against the light, both look at it with happy, teary smiles. Sound: birds outside, the dog sighing contentedly.
+
+17–20 s — The transition: the card gently slips out of Lena's fingers and rises into the air as if by magic, a faint turquoise shimmer running along its edges, Lena and Tim watching it with open mouths in the soft-focus background. It floats towards the camera in one smooth, elegant arc, turning around its own axis as it comes closer and flipping to its back: the card back from image 6, dark teal with the turquoise emblem. The emblem starts to glow brighter and brighter in turquoise light as the card stops perfectly straight and centred, the glowing emblem filling the centre of the frame, held completely still for the last 1 second. Sound: a soft rising magical shimmer, a smooth whoosh as the card flies past, a deep soft bass swell when the glowing emblem stops in the centre.
+```
