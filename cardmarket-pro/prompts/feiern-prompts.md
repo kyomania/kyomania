@@ -141,3 +141,13 @@ Bild 2 – Finn:
 Film still from a live-action feature, shot on ARRI Alexa 65, true-to-life skin texture, natural pores, subtle film grain. Full-body photo of Finn, a German man in his late twenties, stocky build, shaggy red-brown hair, full short beard, freckles, sleepy good-natured face, oversized faded olive-green hoodie, red-and-navy plaid pyjama trousers, barefoot, standing relaxed, front view, looking into the camera. Plain seamless light-grey studio background, soft even daylight, no props, no text, no logos. Correct anatomy: two arms, two hands with five fingers each. Vertical 3:4.
 ```
 Im Videoprompt Fassung 3 ist überall „Malik“ durch „Finn“ ersetzt und die Beschreibung angepasst (siehe Chat).
+
+## Idee 3 – Haus und Zimmer passend zueinander (ersetzt Bild 3 und 4)
+Bild 3 – Haus:
+```
+Film still from a live-action feature, shot on ARRI Alexa 65 with an anamorphic lens, subtle film grain. Exterior at 3 a.m.: straight-on view of the front of a four-storey German Altbau apartment building on a narrow city street, pale cream facade with simple stucco cornices between the floors, five identical tall windows per floor, each a white wooden double casement window with a horizontal transom and a thin sheer white curtain. Light drizzle, wet cobblestones, a single warm orange street lamp on the left side of the street lighting the facade from below. All windows are dark except the middle window on the third floor, in the exact centre of the image, lit only by a faint cold blue phone glow behind the sheer curtain. No people, no text, no signs, no logos, no house numbers. Vertical 3:4.
+```
+Bild 4 – Zimmer (am besten mit Bild 3 als Referenz erzeugen):
+```
+Film still from a live-action feature, shot on ARRI Alexa 65 with an anamorphic lens, subtle film grain. Interior at 3 a.m. of the third-floor apartment from the reference building: a small shared-flat bedroom in a German Altbau, high ceiling with a simple stucco cornice, old wooden floorboards, pale cream walls. On the back wall the same tall white wooden double casement window with a horizontal transom and a thin sheer white curtain, rain drops on the glass, warm orange street lamp light falling in through it and drawing soft window-frame shadows on the floor; through the glass the wet facade of the building opposite. An unmade bed with a rumpled grey duvet stands below the window, a white panelled door on the right, a desk chair with clothes thrown over it, a few plants, a broom leaning in the corner. Dark, only the orange street lamp glow from the window. No people, no text, no posters with writing, no logos. Vertical 3:4.
+```
