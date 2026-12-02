@@ -1,0 +1,63 @@
+# „Zwei feiern cardmarket.pro“ – Videoprompts (Ideen 3, 4, 5)
+
+Modell: Seedance 2.5 (omni_reference), 3:4, 20 s. Danach in der Nachbearbeitung:
+Flug ins Fenster bzw. ins Emblem → türkiser Lichtblitz → Logo‑Reveal mit Wortmarke und „Wir lieben Karten.“ (wie bei der Drachen‑Karte).
+Handy‑Bildschirme sind chroma‑grün, die echte Oberfläche setzen wir per Tracking ein.
+Referenz für die Kartenrückseite: das Bild „Karte hinten“ aus der Drachen‑Karte.
+
+## Idee 3 – „3 Uhr nachts“ (WG)
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them. Audio: night ambience, rain, a creaking floor, a door, laughter and joyful shouting without words, a dog barking in the distance; no music. The only spoken word in the entire clip is one single loud German "Neeein!" at 4 s; apart from that nobody says any word.
+
+Characters: Jonas, late twenties, short messy dark-blond hair, three-day stubble, grey t-shirt, sitting in bed. Malik, late twenties, curly black hair, tall and lanky, boxer shorts and an oversized faded band-free black t-shirt, barefoot.
+
+0–3 s — Exterior, 3 a.m.: a quiet four-storey old apartment building in a German city street at night, light drizzle, a single warm street lamp, wet cobblestones. Every window is dark except one on the third floor, lit only by a faint cold flicker of phone light. Slow, steady drone push-in towards that window.
+
+3–5 s — Inside, the dark shared-flat bedroom: Jonas sits up in bed, his face lit only by the phone in his hands (the screen faces away from the camera). His eyes go wide, he freezes, then screams one single loud "Neeein!".
+
+5–7 s — The door flies open: Malik bursts in, half asleep, hair wild, holding a broom like a weapon, and slaps on the ceiling light. Handheld camera, real time.
+
+7–10 s — Both sit on the edge of the bed, shoulder to shoulder. Over-the-shoulder shot: the phone screen is solid chroma green. Close-ups: disbelief, silence, a slow grin spreading on both faces, they look at each other.
+
+10–14 s — Explosion of joy: they jump on the bed, hug, spin around, dance in their sleepwear, a pillow flies through the frame, the broom clatters to the floor, they laugh and shout without words. Fast handheld camera.
+
+14–17 s — Exterior again, exactly the same camera position and framing as the opening shot. The camera slowly pulls back: one after another, lights switch on in different apartments of the building as neighbours wake up, a curtain is pulled aside, a window opens, a dog barks somewhere.
+
+17–20 s — Wide, calm and still: the whole building with a pattern of lit windows in the rain. The friends' window sits in the exact centre of the frame and glows brightest and warmest. No camera movement in the last 2 seconds.
+```
+
+## Idee 4 – „Der Wettlauf zur Tür“
+```
+Film from a live-action contemporary comedy-drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric and light. Real time, no slow motion, no black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image, also not on the parcel. Audio: a doorbell, footsteps thundering on wooden stairs, tearing cardboard, crackling bubble wrap, gasps, joyful screaming and laughter without words, a happy dog barking; no music. Nobody speaks a single word in the entire clip.
+
+Characters: Lena, early thirties, auburn hair in a messy bun, oversized knit sweater, jeans, socks. Tim, her brother, early thirties, short brown hair, glasses, hoodie, sweatpants, socks. A golden retriever.
+
+0–2 s — A doorbell rings. Low angle from the bottom of a wooden staircase in a bright family house on a Saturday morning: Lena and Tim sprint down the stairs at the same time, elbowing and pushing each other like children; Tim jumps the last three steps.
+
+2–4 s — They reach the front door together and both grab a small padded cardboard parcel from a delivery person, of whom we only see the arms and a friendly smile from behind; the delivery person leaves. A short tug of war over the parcel.
+
+4–8 s — Suddenly calm and careful: they sit side by side on the bottom step and open the parcel together with slightly trembling hands, cardboard, bubble wrap, and finally a single trading card in a clear protective sleeve, lying face down.
+
+8–11 s — Lena turns it over: close-up of a painted fantasy trading card with a majestic phoenix in gold and crimson, shimmering holo foil, ornate frame, no text. Both stare in silence, mouths open.
+
+11–15 s — Explosion of joy: they scream without words, jump up, hug, spin around in the hallway, the golden retriever jumps around them and barks. Handheld camera, real time.
+
+15–20 s — Calm ending: both sit on the stairs again, morning sun streaming through the open front door. Lena holds the card up against the light and slowly turns it to its back: the card back from the reference image, dark teal with the turquoise emblem, fills the centre of the frame, held perfectly still for the last 2 seconds, no camera movement, emblem clearly visible in the centre.
+```
+
+## Idee 5 – „Der Schuhkarton“
+```
+Film from a live-action contemporary family drama feature, 20 seconds, vertical 3:4, 24 fps, shot on ARRI Alexa 65 with an anamorphic lens, natural motion blur, subtle film grain, true-to-life skin, fabric, dust and light. Real time; the only slow motion in the whole clip is the falling shoebox and the flying cards from 0 to 3 s. No black frames. Correct human anatomy at all times: each person has exactly two arms, two hands with five fingers each and two legs, no extra hands or limbs. No text, no letters, no logos, no brand names anywhere in the image. Phone screens are solid chroma green #00FF00 with nothing on them. Audio: a soft thud, hundreds of cards fluttering, dust, a creaking wooden floor, gasps, laughter and joyful screaming without words; no music. Nobody speaks a single word in the entire clip.
+
+Characters: Sarah, mid thirties, long dark hair in a ponytail, flannel shirt over a white t-shirt. Ben, her younger brother, late twenties, short reddish hair, beard, denim jacket. Both have dusty hands; they are clearing out their parents' attic.
+
+0–3 s — Hook, slow motion: in a sunlit wooden attic, an old shoebox tips off a high shelf. It bursts open in mid-air and hundreds of old trading cards fly out and flutter through a golden beam of sunlight full of dust; one single card spins down and lands face down in the centre of the light beam on the wooden floor.
+
+3–6 s — Real time: Sarah and Ben kneel in the chaos of cards, laughing and coughing in the dust. Sarah picks up the single card from the light beam and turns it over: a painted fantasy trading card with a silver griffin, shimmering holo foil, ornate frame, no text. She holds her phone over it; over-the-shoulder shot, the phone screen is solid chroma green.
+
+6–9 s — Both freeze and stare at the green screen, then slowly look at each other. Silence, only dust drifting in the light.
+
+9–14 s — Burst of joy: they jump up, grab handfuls of the other cards and throw them into the air like confetti, laugh, hug and fall backwards onto the old rug, still laughing. Handheld camera.
+
+14–20 s — Calm ending: the cards slowly settle. Sarah gently lays the griffin card face down back into the sunbeam on the wooden floor: the card back from the reference image, dark teal with the turquoise emblem. The camera slowly cranes down and pushes in until the card back fills the centre of the frame, then holds perfectly still for the last 2 seconds, emblem clearly visible in the centre.
+```
