@@ -1,7 +1,9 @@
 # Begrüßung neuer Member (zum Welcome-Video B)
 
 Kurz, kreativ, in Sammlersprache. Jedes neue Mitglied mit @ markieren, jeder Satz nur einmal pro Tag.
-Herkunft im Profil? Dann in dieser Sprache, sonst Deutsch. Nie „.com“, keine andere Börse nennen.
+Herkunft im Profil? Dann nur die SPRACHE anpassen, sonst Deutsch.
+Niemals Inhalte aus dem Profil in den Text übernehmen (keine Stadt, kein Land, kein Spiel, nichts). Nur @Name.
+Nie „.com“, keine andere Börse nennen.
 
 ## Deutsch
 - @Name wurde gezogen. Seltenheit: legendär. 🃏
@@ -17,10 +19,6 @@ Herkunft im Profil? Dann in dieser Sprache, sonst Deutsch. Nie „.com“, keine
 - @Name, Grading: 10 von 10. 💯
 - Trade abgeschlossen: Wir kriegen @Name, @Name kriegt uns alle. 🔁
 - Shuffle, zieh, @Name! Willkommen am Tisch. 🃏
-
-## Persönlich (Profil-Infos)
-- Import aus {Stadt}: @Name! Seltenheit: legendär. 🌍
-- {Spiel}-Hit gezogen: @Name! ✨
 
 ## English
 - @Name has been pulled. Rarity: legendary. 🃏
