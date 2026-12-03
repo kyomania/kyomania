@@ -5,59 +5,64 @@ Jeder Text wird nur einmal pro Tag benutzt. Wenn das Profil ein Herkunftsland ze
 Nie „.com“ schreiben, keine andere Börse namentlich nennen.
 
 ## Ablauf pro Member
-1. Profil öffnen und nach Land, Sprache, Lieblingsspiel oder Sammelgebiet schauen.
-2. Passende Sprache wählen. Gibt das Profil ein Spiel her, kommt es in den Text (z. B. „Pokémon-Fan“).
-3. Einen Text wählen, der heute noch nicht dran war, und @Name einsetzen.
+1. Profil öffnen und nach Land, Stadt, Lieblingsspiel oder Sammelgebiet schauen.
+2. Gibt das Profil etwas her, nimm einen persönlichen Satz (unten) und setz es ein.
+3. Sonst einen allgemeinen Satz wählen, der heute noch nicht dran war, und @Name einsetzen.
 4. Mit Video B (WELCOME_PODEST_9x16_B_v2.mp4) als Willkommensbeitrag verknüpfen oder darunter kommentieren.
 
-## Deutsch
-- Hey @Name, schön, dass du da bist! Ab jetzt gehörst du zur Familie. 🃏
-- Willkommen an Bord, @Name! Mach's dir gemütlich, hier sind alle kartenverrückt.
-- @Name ist neu bei uns! Sagt mal alle Hallo. 👋
-- Da ist ja jemand Neues: Herzlich willkommen, @Name! Wir freuen uns auf dich.
-- @Name, die Tür ist offen, der Kaffee steht bereit. Willkommen in der Familie!
-- Frischer Wind in der Sammlung: Hallo @Name und willkommen!
-- Schön, dich zu sehen, @Name! Wenn du Fragen hast, sind wir alle für dich da.
-- @Name ist jetzt einer von uns. Willkommen daheim! ✨
-- Hallo @Name! Wir haben schon auf dich gewartet. Viel Spaß beim Stöbern!
-- Herzlich willkommen, @Name! Auf viele gute Karten und noch bessere Deals.
+## Deutsch – allgemein
+- @Name, willkommen! Hier versteht endlich jemand, warum man für eine einzige Karte quer durch die Stadt fährt.
+- @Name ist da! Ab heute musst du niemandem mehr erklären, warum Sleeves Pflicht sind.
+- Willkommen, @Name! Bei uns wird jede Karte gefeiert, egal ob Bulk oder Grail.
+- @Name, schön, dass du uns gefunden hast. Hier sammelt keiner allein.
+- Hey @Name! Deine Sammlung hat gerade ziemlich viele neue Verwandte bekommen.
+- Herzlich willkommen, @Name! Erzähl mal: Mit welcher Karte hat bei dir alles angefangen?
+- Neu in der Familie: @Name! Wir drücken dir die Daumen für den ersten richtig großen Pull.
+- @Name, willkommen zu Hause. Hier zählt nicht, wie groß deine Sammlung ist, sondern wie sehr du sie liebst.
+- Am Tisch ist noch ein Platz frei, und der gehört ab jetzt dir, @Name.
+- Hallo @Name! Ab jetzt freuen sich eine Menge Leute mit dir über jeden guten Pull.
+- @Name, du bist angekommen. Hier wird gesammelt, getauscht, gefachsimpelt und gelacht.
+- Welche Karte jagst du schon ewig, @Name? Erzähl's uns, vielleicht wartet sie hier schon auf dich.
+
+## Deutsch – persönlich (mit Infos aus dem Profil)
+- @Name aus {Stadt}! Willkommen, {Stadt} ist jetzt offiziell auf unserer Sammlerkarte.
+- Ein {Spiel}-Fan mehr in der Familie! Schön, dass du da bist, @Name.
+- @Name, als {Spiel}-Sammler weißt du, wie sich ein guter Pull anfühlt. Willkommen bei Leuten, die das genauso feiern.
+- Grüße nach {Stadt}, @Name! Ab heute hast du hier eine zweite Sammlerheimat.
 
 ## English
-- Hey @Name, welcome to the family! 🃏
-- Look who just joined: @Name! Make yourself at home.
-- Welcome aboard, @Name! Glad you're here, card lovers only.
-- @Name, the door's open and the binder's ready. Welcome!
-- Say hi to @Name, our newest family member! 👋
-- Great to have you, @Name! Happy hunting.
+- @Name, welcome! Finally a place where nobody asks why you'd cross town for a single card.
+- Welcome home, @Name! Bulk or grail, every card gets celebrated here.
+- @Name just joined the family! Tell us: which card started it all for you?
+- Nobody collects alone here. Welcome, @Name!
+- Another {game} fan in the family! Great to have you, @Name.
 
 ## Español
-- ¡Hola @Name, bienvenido/a a la familia! 🃏
-- ¡Qué alegría tenerte aquí, @Name! Estás en casa.
-- ¡Bienvenido/a a bordo, @Name! Aquí todos amamos las cartas.
-- ¡Saludad a @Name, nuevo/a en la familia! 👋
+- ¡@Name, bienvenido/a! Por fin un sitio donde nadie pregunta por qué cruzarías la ciudad por una sola carta.
+- ¡Bienvenido/a a casa, @Name! Aquí nadie colecciona solo.
+- @Name, cuéntanos: ¿qué carta lo empezó todo para ti?
+- Aquí celebramos cada carta, sea bulk o una joya. ¡Bienvenido/a, @Name!
 
 ## Français
-- Salut @Name, bienvenue dans la famille ! 🃏
-- Ravi de te voir parmi nous, @Name ! Fais comme chez toi.
-- Bienvenue à bord, @Name ! Ici, on est tous fous de cartes.
-- Dites bonjour à @Name, notre nouveau membre ! 👋
+- @Name, bienvenue ! Enfin un endroit où personne ne te demande pourquoi tu traverserais la ville pour une seule carte.
+- Bienvenue à la maison, @Name ! Ici, personne ne collectionne seul.
+- @Name, raconte-nous : quelle carte a tout déclenché chez toi ?
+- Ici, chaque carte compte, du bulk à la pépite. Bienvenue, @Name !
 
 ## Italiano
-- Ciao @Name, benvenuto/a in famiglia! 🃏
-- Che bello averti qui, @Name! Sei a casa.
-- Benvenuto/a a bordo, @Name! Qui siamo tutti pazzi per le carte.
-- Salutate @Name, appena arrivato/a in famiglia! 👋
+- @Name, benvenuto/a! Finalmente un posto dove nessuno ti chiede perché attraverseresti la città per una sola carta.
+- Benvenuto/a a casa, @Name! Qui nessuno colleziona da solo.
+- @Name, raccontaci: qual è la carta da cui è iniziato tutto?
+- Qui si festeggia ogni carta, dal bulk al pezzo da sogno. Benvenuto/a, @Name!
 
 ## Nederlands
-- Hoi @Name, welkom in de familie! 🃏
-- Leuk dat je er bent, @Name! Voel je thuis.
-- Welkom aan boord, @Name! Hier is iedereen gek op kaarten.
-- Zeg allemaal hallo tegen @Name! 👋
+- @Name, welkom! Eindelijk een plek waar niemand vraagt waarom je de hele stad doorrijdt voor één kaart.
+- Welkom thuis, @Name! Hier verzamelt niemand alleen.
+- @Name, vertel eens: met welke kaart begon het bij jou?
+- Hier wordt elke kaart gevierd, van bulk tot topstuk. Welkom, @Name!
 
 ## Polski
-- Cześć @Name, witamy w rodzinie! 🃏
-- Fajnie, że jesteś z nami, @Name! Czuj się jak u siebie.
+- Witaj w domu, @Name! Tutaj nikt nie kolekcjonuje sam.
 
 ## Português
-- Olá @Name, bem-vindo/a à família! 🃏
-- Que bom ter você aqui, @Name! Sinta-se em casa.
+- Bem-vindo/a a casa, @Name! Aqui ninguém coleciona sozinho.
