@@ -117,3 +117,19 @@ Vertical 9:16, 8 seconds, photorealistic, cinematic, no hands and no people at a
 
 Sound: from the very first frame heavy rattling foil and deep thuds on every jolt, a rising magical hum building tension, a crisp tearing burst with a deep boom and whoosh when the seal flies off, a sparkling shimmer as the card rises, a soft airy swoosh on the spin, and one clean bright chime when the card stops and "WELCOME" flashes. No music, no voice, no speech.
 No hands, no people, no other text, no subtitles, no watermark, no extra logos. The card text is never warped, mirrored or misspelled, and the card design and the pack design never change.
+
+## Video-Prompt Welcome-Reveal „Knallt rein“ (8 s, 9:16, schnelle Schnitte)
+
+Referenzen: Bild 1 = packopening-ref/pack_final.webp (Startbild), Bild 2 = packopening-ref/welcome_card_acryl.webp
+
+Vertical 9:16, 8 seconds, hyper-energetic cinematic trailer edit with hard cuts, speed ramps, crash zooms and whip pans, photorealistic, no hands and no people. The pack is exactly the one from reference image 1 and the card is exactly the one from reference image 2, both designs never change.
+
+SHOT 1 (0–0.8 s): Extreme close-up, frame filled with the holographic silver foil of the pack, the embossed teal logo symbol violently jolting toward the lens. A glowing mint-teal card outline is pushing the foil outward from inside. Every jolt hits with a camera shake and a flash of rainbow foil reflections.
+SHOT 2 (0.8–1.6 s): HARD CUT. Crash zoom out: the whole pack hangs in a pitch-black void, shaking so hard it blurs, lightning-like teal energy arcs crawl over the foil and crack along the crimped top seal.
+SHOT 3 (1.6–2.2 s): HARD CUT. Extreme macro on the zigzag top seal splitting open in super slow motion, foil fibers stretching, teal light blasting through the gap.
+SHOT 4 (2.2–3.2 s): HARD CUT, speed ramp to full speed. The seal explodes off with a blinding white-teal flash and a visible circular shockwave that blows silver foil shreds and glowing sparks straight into the lens. The black void around the pack instantly transforms into a swirling storm of teal light streaks and flying sparks.
+SHOT 5 (3.2–5.0 s): HARD CUT. Low angle, looking up: the acrylic welcome card rockets out of the pack straight past the camera in a column of teal light, the camera whip-pans up to follow it. The card spins fast in mid-air, its thick acrylic edges throwing sharp rainbow light rays across the frame. Speed ramp into slow motion at the top of its flight.
+SHOT 6 (5.0–8.0 s): HARD CUT. Hero shot: the card snaps to a stop perfectly centered and facing the camera, the light storm behind it freezes and collapses into a soft teal glow. The camera does a slow half orbit around the card and settles frontal. Thick crystal-clear acrylic, glowing mint-teal frame, logo symbol at the top, "WELCOME" in large outlined letters in the middle and the "cardmarket.pro" wordmark at the bottom, all sharp and spelled exactly like reference image 2. A blazing light streak sweeps across the acrylic, "WELCOME" ignites with a bright teal glow, a last burst of sparks floats down slowly around it.
+
+Sound: hard bass thuds on every jolt from the first frame, crackling foil and electric arcs, a rising whoosh, a massive boom with a glass-like crack when the seal explodes, roaring wind of the light storm, a jet-like whoosh as the card rockets up, everything cuts to near silence on the slow-motion peak, then one huge shimmering impact chime when the card snaps into place. No music, no voice, no speech.
+No hands, no people, no other text, no subtitles, no watermark, no extra logos. The card text is never warped, mirrored or misspelled.
