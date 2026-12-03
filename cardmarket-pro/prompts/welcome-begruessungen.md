@@ -1,50 +1,51 @@
 # Begrüßung neuer Member (zum Welcome-Video B)
 
-Simpel und herzlich. Jedes neue Mitglied mit @ markieren, Sätze abwechseln.
+Simpel, aber mit Attitüde. Jedes neue Mitglied mit @ markieren, Sätze abwechseln.
 Herkunft im Profil? Dann nur die SPRACHE anpassen, sonst Deutsch.
 Niemals Inhalte aus dem Profil in den Text übernehmen (keine Stadt, kein Land, kein Spiel, nichts). Nur @Name.
 Nie „.com“, keine andere Börse nennen.
 
 ## Deutsch
-- Willkommen in der Familie, @Name! ❤️
-- Willkommen, Sammler! Schön, dass du da bist, @Name. 🃏
-- Hallo @Name, willkommen bei uns! 👋
-- Schön, dich in der Familie zu haben, @Name! ❤️
-- Willkommen an Bord, @Name! 🃏
-- Herzlich willkommen, @Name! Du gehörst jetzt dazu. ❤️
-- Ein neuer Sammler in der Familie: Willkommen, @Name! 🃏
-- Willkommen zu Hause, @Name! ❤️
+- @Name ist jetzt Familie. ❤️🃏
+- Sammler erkennt Sammler. Willkommen, @Name! 🤝
+- Neuer Sammler am Start: @Name! 🔥
+- Die Familie wächst. Willkommen, @Name! 🃏
+- @Name ist drin. Willkommen in der Familie! 🔥
+- Einmal Familie, immer Familie. Willkommen, @Name! ❤️
+- Neu in der Crew: @Name. Willkommen! 😎
+- Willkommen im Club der Sammler, @Name. 😎
 
 ## English
-- Welcome to the family, @Name! ❤️
-- Welcome, collector! Glad you're here, @Name. 🃏
-- Hi @Name, welcome aboard! 👋
-- Welcome home, @Name! ❤️
+- @Name is family now. ❤️🃏
+- Collector knows collector. Welcome, @Name! 🤝
+- New collector in the house: @Name! 🔥
+- The family just got bigger. Welcome, @Name! 🃏
+- Once family, always family. Welcome, @Name! ❤️
 
 ## Español
-- ¡Bienvenido/a a la familia, @Name! ❤️
-- ¡Bienvenido/a, coleccionista! Qué bueno tenerte aquí, @Name. 🃏
-- ¡Hola @Name, bienvenido/a a casa! 👋
+- @Name ya es familia. ❤️🃏
+- Coleccionista reconoce a coleccionista. ¡Bienvenido/a, @Name! 🤝
+- La familia crece. ¡Bienvenido/a, @Name! 🃏
 
 ## Français
-- Bienvenue dans la famille, @Name ! ❤️
-- Bienvenue, collectionneur ! Content de te voir, @Name. 🃏
-- Salut @Name, bienvenue à la maison ! 👋
+- @Name fait maintenant partie de la famille. ❤️🃏
+- Entre collectionneurs, on se reconnaît. Bienvenue, @Name ! 🤝
+- La famille s'agrandit. Bienvenue, @Name ! 🃏
 
 ## Italiano
-- Benvenuto/a in famiglia, @Name! ❤️
-- Benvenuto/a, collezionista! Che bello averti qui, @Name. 🃏
-- Ciao @Name, benvenuto/a a casa! 👋
+- @Name ora è famiglia. ❤️🃏
+- Collezionista riconosce collezionista. Benvenuto/a, @Name! 🤝
+- La famiglia cresce. Benvenuto/a, @Name! 🃏
 
 ## Nederlands
-- Welkom in de familie, @Name! ❤️
-- Welkom, verzamelaar! Fijn dat je er bent, @Name. 🃏
-- Hoi @Name, welkom thuis! 👋
+- @Name is nu familie. ❤️🃏
+- Verzamelaar herkent verzamelaar. Welkom, @Name! 🤝
+- De familie groeit. Welkom, @Name! 🃏
 
 ## Polski
-- Witaj w rodzinie, @Name! ❤️
-- Witaj, kolekcjonerze! Miło cię widzieć, @Name. 🃏
+- @Name jest teraz rodziną. ❤️🃏
+- Rodzina rośnie. Witaj, @Name! 🃏
 
 ## Português
-- Bem-vindo/a à família, @Name! ❤️
-- Bem-vindo/a, colecionador! Que bom ter você aqui, @Name. 🃏
+- @Name agora é família. ❤️🃏
+- A família cresce. Bem-vindo/a, @Name! 🃏
