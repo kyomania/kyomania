@@ -1,47 +1,55 @@
 # Begrüßung neuer Member (zum Welcome-Video B)
 
-Kurz und knackig. Jedes neue Mitglied mit @ markieren, jeder Satz nur einmal pro Tag.
+Kurz, kreativ, in Sammlersprache. Jedes neue Mitglied mit @ markieren, jeder Satz nur einmal pro Tag.
 Herkunft im Profil? Dann in dieser Sprache, sonst Deutsch. Nie „.com“, keine andere Börse nennen.
 
 ## Deutsch
-- Willkommen in der Familie, @Name! 🃏
-- @Name ist da. Sleeves bereit? 😄
-- Schön, dass du da bist, @Name!
-- Hier sammelt keiner allein. Willkommen, @Name!
-- @Name, willkommen zu Hause!
-- Neues Familienmitglied: @Name! 👋
-- @Name, auf viele gute Pulls! ✨
-- Platz am Tisch für @Name! 🃏
-- Bulk oder Grail, du gehörst dazu, @Name!
-- Hallo @Name! Welche Karte jagst du?
+- @Name wurde gezogen. Seltenheit: legendär. 🃏
+- Holo-Alarm! @Name ist da. ✨
+- Unser neuestes Sammlerstück: @Name. Unverkäuflich. ❤️
+- @Name, du warst die fehlende Karte im Set. 🧩
+- Booster auf, @Name gezogen. Jackpot! 💥
+- @Name: Zustand Mint, Wert unbezahlbar. 💎
+- Seltene Karte gesichtet: @Name! 👀
+- @Name wurde gesleevt und in den Binder sortiert. Für immer. 🫶
+- Kein Bulk. Grail. Willkommen, @Name! 🏆
+- Du hast uns gezogen, wir dich auch. Hi @Name! 🤝
+- @Name, Grading: 10 von 10. 💯
+- Trade abgeschlossen: Wir kriegen @Name, @Name kriegt uns alle. 🔁
+- Shuffle, zieh, @Name! Willkommen am Tisch. 🃏
 
 ## Persönlich (Profil-Infos)
-- @Name aus {Stadt}, willkommen! 👋
-- Noch ein {Spiel}-Fan! Hi @Name! 🃏
+- Import aus {Stadt}: @Name! Seltenheit: legendär. 🌍
+- {Spiel}-Hit gezogen: @Name! ✨
 
 ## English
-- Welcome to the family, @Name! 🃏
-- @Name is here. Sleeves ready? 😄
-- Nobody collects alone. Welcome, @Name!
+- @Name has been pulled. Rarity: legendary. 🃏
+- Holo alert! @Name just joined. ✨
+- Our newest collectible: @Name. Not for sale. ❤️
+- @Name, you were the missing card in the set. 🧩
 
 ## Español
-- ¡Bienvenido/a a la familia, @Name! 🃏
-- ¡Aquí nadie colecciona solo, @Name!
+- ¡@Name ha salido del sobre! Rareza: legendaria. 🃏
+- ¡Alerta holo! Llegó @Name. ✨
+- Nuestra nueva pieza de colección: @Name. No se vende. ❤️
 
 ## Français
-- Bienvenue dans la famille, @Name ! 🃏
-- Ici, personne ne collectionne seul, @Name !
+- @Name sort du booster. Rareté : légendaire. 🃏
+- Alerte holo ! @Name est là. ✨
+- Notre nouvelle pièce de collection : @Name. Pas à vendre. ❤️
 
 ## Italiano
-- Benvenuto/a in famiglia, @Name! 🃏
-- Qui nessuno colleziona da solo, @Name!
+- @Name è uscito/a dalla bustina. Rarità: leggendaria. 🃏
+- Allarme holo! È arrivato/a @Name. ✨
+- Il nostro nuovo pezzo da collezione: @Name. Non in vendita. ❤️
 
 ## Nederlands
-- Welkom in de familie, @Name! 🃏
-- Hier verzamelt niemand alleen, @Name!
+- @Name is getrokken. Zeldzaamheid: legendarisch. 🃏
+- Holo-alarm! @Name is er. ✨
+- Ons nieuwste verzamelstuk: @Name. Niet te koop. ❤️
 
 ## Polski
-- Witaj w rodzinie, @Name! 🃏
+- @Name wyciągnięty/a z boostera. Rzadkość: legendarna. 🃏
 
 ## Português
-- Bem-vindo/a à família, @Name! 🃏
+- @Name saiu do booster. Raridade: lendária. 🃏
