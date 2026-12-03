@@ -181,3 +181,35 @@ SHOT 6 (5.0–8.0 s): HARD CUT. Hero shot: the card snaps to a stop perfectly ce
 
 Sound: hard bass thuds on every jolt from the first frame, crackling foil and electric arcs, a rising whoosh, a long violent foil rip with a massive boom and glass-like crack when the pack tears in two, two fast whooshes as the halves fly left and right, roaring wind of the light storm with rattling cabinet glass, a jet-like whoosh as the card rockets up, everything cuts to near silence on the slow-motion peak, then one huge shimmering impact chime when the card snaps into place. No music, no voice, no speech.
 No hands, no people, no other text, no subtitles, no watermark, no extra logos. The card text is never warped, mirrored or misspelled.
+
+## Welcome-Karte Reveal auf Podest (8 s, 9:16), aufgebaut auf Kartenreveal Fassung 4
+
+Referenz: Bild 1 = packopening-ref/welcome_card_acryl.webp (Vorder- und Rückseite identisch)
+
+High-end cinematic product commercial, 8 seconds, vertical 9:16, 24 fps, shot on ARRI Alexa 65 with macro and anamorphic lenses, razor-sharp focus, strong natural motion blur on fast moves, subtle film grain. Aggressive, energetic action editing: hard cuts exactly on the beat, crash zooms, snap zooms, whip pans and bold Dutch angles tilted 20 to 30 degrees, alternating left and right from shot to shot. Dark studio, deep black background, a small round glossy black podium with a thin glowing turquoise rim, turquoise and cool white accent lights, light haze in the air. No people, no hands. No added text, no letters and no logos anywhere except what is printed on the card itself.
+
+The card: the acrylic welcome card from image 1, a thick, crystal-clear, highly polished acrylic card with smooth bevelled glossy edges, a glowing mint-teal holographic frame, a dark centre with teal light rays, the logo symbol at the top, the word "WELCOME" in large outlined letters in the middle and the "cardmarket.pro" wordmark at the bottom. The front and the back of the card are exactly identical: both sides show the same full design with "WELCOME", readable the right way round from both sides, never mirrored. Every detail, colour and letter identical to image 1, spelled exactly. The card never bends or deforms.
+
+Sound: a tight, modern action-trailer sound design, no music, no voice: a deep sub-bass hit on every cut, fast whooshes on every zoom and whip pan, crisp glass and acrylic clicks, one heavy impact when the card lands, a rising riser into the final shot and one big deep boom at the end.
+
+0–0.6 s — Hard cut in, Dutch angle tilted left: extreme macro on the glowing mint-teal holographic frame of the card, a beam of light sweeps fast across it and splits into rainbow colours in the acrylic. Sound: sub-bass hit, shimmering sweep.
+
+0.6–1.2 s — Hard cut, Dutch angle tilted right: crash zoom onto the top corner of the acrylic card, a sharp glint races along the polished bevelled edge. Sound: hit, glassy whoosh.
+
+1.2–1.8 s — Hard cut, steep tilt left: snap zoom onto the logo symbol at the top of the card, rack focus from blur to razor-sharp, teal light rays flaring behind it. Sound: hit, click.
+
+1.8–2.4 s — Whip pan into a low, tilted wide shot: the card drops from above and slams down upright onto the black podium, a burst of haze and glowing turquoise particles blasts outward from the impact, the turquoise rim light flares. Sound: whoosh down, heavy impact, sub-bass thump.
+
+2.4–3.4 s — The camera rockets around the card in a fast 180-degree orbit while rolling its horizon, the card spins on the podium and turns to its back side, which looks exactly like the front: the same "WELCOME" design catches the light, readable and not mirrored. Sound: big rotating whoosh, spinning acrylic sound.
+
+3.4–3.9 s — Hard cut, Dutch angle tilted right: crash zoom straight into the word "WELCOME", the outlined letters ignite one after another with a teal glow from left to right, a lens flare slashes across them. Sound: hit, bright chime.
+
+3.9–4.5 s — Hard cut, extreme low tilted macro: a glint of light races along the glowing frame and the bevelled acrylic edge like a fuse, throwing tiny rainbow refractions. Sound: hit, fast fizzing sweep.
+
+4.5–5.2 s — The card spins back to the front in one fast turn while the camera does a quick 90-degree barrel roll around it. Sound: whoosh, hit.
+
+5.2–5.8 s — Hard cut, Dutch angle tilted left: snap zoom onto the "cardmarket.pro" wordmark at the bottom of the card, a sharp highlight wipes across it, razor-sharp and correctly spelled. Sound: hit, sharp metallic ring.
+
+5.8–6.3 s — Hard cut: violent snap zoom out from the card to a medium shot, motion blur streaks. Sound: reverse whoosh.
+
+6.3–8 s — The hero shot: the camera glides back to a wide, low angle and the horizon swings level. The acrylic welcome card stands upright and perfectly straight on the glowing podium, facing the camera, "WELCOME" glowing softly, turquoise rim light, haze and a few turquoise particles still drifting, a soft reflection of the card on the glossy podium. The camera settles and holds completely still for the last 0.8 seconds. Sound: rising riser, then one deep boom as the camera settles, then a soft fading hum.
