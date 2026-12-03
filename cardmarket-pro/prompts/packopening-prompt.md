@@ -103,3 +103,17 @@ Vertical 9:16, 8 seconds, photorealistic, cinematic, no hands and no people at a
 
 Sound: low magical hum while the pack floats, crackling foil and rising tension during the trembling, a crisp tearing burst with a deep whoosh when the seal flies off, a sparkling shimmer as the card rises, a soft airy swoosh on each spin, and one clean bright chime when the card stops and "WELCOME" flashes. No music, no voice, no speech.
 No hands, no people, no other text, no subtitles, no watermark, no extra logos. The card text is never warped, mirrored or misspelled, and the card design and the pack design never change.
+
+## Video-Prompt Welcome-Reveal, Hook-Idee 3 „Pack zittert sofort“ (8 s, 9:16)
+
+Referenzen: Bild 1 = packopening-ref/pack_final.webp (Startbild), Bild 2 = packopening-ref/welcome_card_acryl.webp
+
+Vertical 9:16, 8 seconds, photorealistic, cinematic, no hands and no people at any time. Start exactly from reference image 1, but closer: the glossy holographic silver booster pack fills almost the entire frame, with the large embossed mint-teal logo symbol, the teal starburst, the fan of teal cards at the bottom, the teal diagonal swooshes and the crimped zigzag seals. The pack design stays exactly identical the whole time.
+
+0–1 s: From the very first frame the pack is already shaking violently, rattling and jolting as if something inside is trying to break out. The rectangular outline of a card pushes the foil outward from inside and glows bright mint-teal through the silver, the holographic foil flickers in rainbow colors, light leaks out of the crimped top seal. Quick tiny camera shakes on every jolt.
+1–3 s: The glowing outline pushes harder, the foil stretches and cracks along the top seal with lines of teal light, the pack lifts slightly into the air. At 2.5 s the top seal bursts off with a bright flash: the strip tears away and spins out of frame, a shockwave of teal light and tiny silver foil sparks explodes out of the opening. The camera pulls back quickly to show the whole floating pack.
+3–6 s: The acrylic welcome card from reference image 2 shoots straight up out of the pack in a beam of teal light, rises above it and spins once around its vertical axis in mid-air, flashing rainbow refractions on its thick glossy acrylic edges. The pack below sinks softly out of frame.
+6–8 s: The card stops, perfectly centered and facing the camera, floating gently. It is exactly the card from reference image 2: thick crystal-clear acrylic with a glowing mint-teal frame, the logo symbol at the top, the word "WELCOME" in large outlined letters in the middle and the "cardmarket.pro" wordmark at the bottom, all sharp and spelled exactly like the reference. A bright light streak sweeps diagonally across the acrylic and "WELCOME" flashes with a teal glow. A glossy dark floor appears beneath it with a soft mirror reflection of the card. Floating teal particles drift around it. Hold calmly until the end.
+
+Sound: from the very first frame heavy rattling foil and deep thuds on every jolt, a rising magical hum building tension, a crisp tearing burst with a deep boom and whoosh when the seal flies off, a sparkling shimmer as the card rises, a soft airy swoosh on the spin, and one clean bright chime when the card stops and "WELCOME" flashes. No music, no voice, no speech.
+No hands, no people, no other text, no subtitles, no watermark, no extra logos. The card text is never warped, mirrored or misspelled, and the card design and the pack design never change.
