@@ -18,3 +18,13 @@ Vertical 9:16, 10 seconds, photorealistic, cinematic macro, one continuous shot 
 
 Sound: crinkling foil, one crisp tearing sound, a soft paper slide as the card comes out, a delicate shimmer when the card faces the camera. No music, no voice, no speech.
 No other text anywhere, no subtitles, no watermark, no extra logos. Hands natural with five fingers each, no extra fingers, no third hand. The logo symbol is never warped, mirrored or changed.
+
+## Bild-Prompt (freies Design, für viele Varianten)
+
+Vertical 9:16 macro product photo of a single sealed trading card booster pack standing upright on a dark surface, slightly angled toward the camera. The pack has the shape and build of a real trading card game booster pack: a tall, narrow, flat rectangle, slightly thicker in the middle from the cards inside, with crimped, ridged heat seals and zigzag-cut edges at the top and bottom. The material is glossy, high-shine metallic silver foil like real TCG packs, catching bright reflections and highlights.
+
+The design of the pack is completely up to you: be bold, creative and surprising, and design it like a limited-edition collectible that people want to rip open. Any art direction is welcome, for example futuristic, graffiti, retro arcade, fantasy, minimal luxury, cosmic, anime-inspired, vaporwave, cyberpunk, Japanese ink, comic halftone, holographic glitch, or something entirely new. Free choice of patterns, illustrations, textures, light effects, color accents and composition, as long as silver foil stays the base material.
+
+The only fixed element: the logo symbol from reference image 1 (a slightly tilted mint-teal card shape with a bold black "C" and a small dark-teal parallelogram in its top right corner) appears clearly on the front, sharp, correct and not distorted. Size, placement and treatment of the symbol (embossed, glowing, foil-stamped, integrated into the artwork) are free.
+
+No lettering, no words and no writing on the pack, no other brand logos, no existing characters or artwork from any existing card game, no price, no barcode. Photorealistic, ultra-detailed, cinematic lighting, shallow depth of field, premium product shot.
