@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Teckelklub Helmstedt – Aushang A4</title>
+<style>
+  @page { size: A4; margin: 0; }
+  @font-face { font-family: "Fraunces"; font-weight: 900; src: url(assets/fraunces-latin-900-normal.woff2); }
+  @font-face { font-family: "Fraunces"; font-weight: 600; src: url(assets/fraunces-latin-600-normal.woff2); }
+  @font-face { font-family: "Fraunces"; font-weight: 600; font-style: italic; src: url(assets/fraunces-latin-600-italic.woff2); }
+  @font-face { font-family: "Hand"; font-weight: 700; src: url(assets/caveat-latin-700-normal.woff2); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/inter-latin-500-normal.woff2); }
+  :root { --paper: #f6efe1; --card: #fdf9f0; --red: #b8322c; --green: #24452f; --ink: #2b2420; --muted: #6b5f55; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 210mm; height: 297mm; background: var(--paper); }
+  body { position: relative; overflow: hidden; color: var(--ink); font-family: "Inter", sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Papierstruktur */
+  .grain { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .36  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .torn { position: absolute; background: var(--card); box-shadow: 0 1.2mm 3mm rgba(70,45,20,.18); }
+  .tape { position: absolute; width: 34mm; height: 9mm; background: rgba(232,214,170,.85); }
+
+  /* Kopf */
+  .kicker { position: absolute; top: 18mm; left: 0; width: 210mm; text-align: center; font-family: "Inter"; font-weight: 500;
+    font-size: 10pt; letter-spacing: .35em; text-transform: uppercase; color: var(--muted); }
+  .title { position: absolute; top: 27mm; left: 0; width: 210mm; text-align: center; }
+  .title .a { font-family: "Hand"; font-size: 34pt; color: var(--red); line-height: 1; }
+  .title .b { font-family: "Fraunces"; font-weight: 900; font-size: 50pt; color: var(--green); line-height: 1; letter-spacing: -.01em; margin-top: 2mm; }
+  .rule { width: 60mm; height: 1.4mm; background: var(--red); margin: 5mm auto 0; border-radius: 1mm; }
+
+  /* Bild */
+  .pic { position: absolute; left: 25mm; top: 74mm; width: 160mm; height: 104mm; display: flex; align-items: center; justify-content: center; }
+  .pic img { max-width: 100%; max-height: 100%; display: block; mix-blend-mode: multiply; }
+  .pic .ph { width: 100%; height: 100%; border: .6mm dashed #c9b79c; display: flex; align-items: center; justify-content: center;
+    font-family: "Hand"; font-size: 22pt; color: #b09a7c; }
+
+  /* Text */
+  .text { position: absolute; left: 24mm; width: 162mm; top: 186mm; text-align: center; }
+  .text p { font-family: "Fraunces"; font-weight: 600; font-size: 15pt; line-height: 1.45; }
+  .text p.sub { font-style: italic; font-size: 13pt; color: var(--muted); margin-top: 3mm; }
+
+  /* Infos */
+  .info { position: absolute; left: 26mm; top: 226mm; width: 158mm; padding: 7mm 9mm 6mm; }
+  .row { display: flex; gap: 6mm; padding: 2.4mm 0; border-bottom: .3mm solid #e2d6c2; font-size: 11.5pt; }
+  .row:last-child { border-bottom: 0; }
+  .row b { width: 34mm; flex: none; font-family: "Inter"; font-weight: 500; font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; color: var(--red); padding-top: .8mm; }
+  .row span { font-family: "Fraunces"; font-weight: 600; }
+  .ph-t { color: #a08a6c; }
+  .foot { position: absolute; bottom: 11mm; left: 0; width: 210mm; text-align: center; font-family: "Hand"; font-size: 17pt; color: var(--green); }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="kicker">Bekanntmachung</div>
+  <div class="title">
+    <div class="a">In Helmstedt gibt es den</div>
+    <div class="b">Teckelklub Helmstedt</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="pic" id="pic">
+    <!-- Bild aus Higgsfield hier einsetzen: <img src="assets/dackel.png" /> -->
+    <div class="ph">Bild folgt – Dackel im Papierstil</div>
+  </div>
+
+  <div class="text">
+    <p>Ein Verein für Dackelfreunde aus Helmstedt und Umgebung.</p>
+    <p class="sub">Wer Teckel mag oder selbst einen hat, ist herzlich eingeladen,<br />uns kennenzulernen.</p>
+  </div>
+
+  <div class="torn info" id="info">
+    <div class="row"><b>Treffpunkt</b><span class="ph-t">[Ort / Adresse]</span></div>
+    <div class="row"><b>Treffen</b><span class="ph-t">[z. B. jeden 1. Sonntag im Monat, 10 Uhr]</span></div>
+    <div class="row"><b>Kontakt</b><span class="ph-t">[Name · Telefon · E-Mail]</span></div>
+  </div>
+
+  <div class="tape" style="left:19mm;top:222mm;transform:rotate(-12deg)"></div>
+  <div class="tape" style="left:157mm;top:222mm;transform:rotate(10deg)"></div>
+
+  <div class="foot">Teckelklub Helmstedt</div>
+
+  <script>
+    // ausgerissene Kanten für die Infokarte (deterministisch)
+    let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    document.querySelectorAll(".torn").forEach((el) => {
+      const w = el.offsetWidth, h = el.offsetHeight, p = [], st = 10, a = 5;
+      for (let x = 0; x <= w; x += st) p.push([x, r() * a]);
+      for (let y = 0; y <= h; y += st) p.push([w - r() * a, y]);
+      for (let x = w; x >= 0; x -= st) p.push([x, h - r() * a]);
+      for (let y = h; y >= 0; y -= st) p.push([r() * a, y]);
+      el.style.clipPath = "polygon(" + p.map(([x, y]) => `${(x / w * 100).toFixed(2)}% ${(y / h * 100).toFixed(2)}%`).join(",") + ")";
+    });
+  </script>
+</body>
+</html>
